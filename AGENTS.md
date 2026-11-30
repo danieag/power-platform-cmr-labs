@@ -19,19 +19,29 @@ copyable prompt. Whenever the user sends a short lab-navigation prompt—such as
 
 1. Load and follow `skills/lab-navigator/SKILL.md` immediately.
 2. Check whether `.lab-state.json` exists in the repository root:
-   - If missing, start at **Section 0** (`labs/00-setup-and-solution/`) to verify
-     the learner's environment connection (**soft check:** `power-platform-router`
-     and `power-platform-connect` are recommended, never hard blockers — if they
-     are not installed, clearly mention that they are recommended and offer
-     **Continue anyway** using the learner's own routing setup or existing
-     CLI/MCP connections), confirm one target environment alias/label, one custom
-     publisher prefix (never `new`), and one unmanaged Dataverse solution name
-     (default: `ContosoEquipmentHub`), and save those **token-free** preferences
-     to `.lab-state.json` (gitignored).
-   - If present, read `envAlias`, `solutionName`, `publisherPrefix`,
-     `routingMode`, and `completedChapters` from `.lab-state.json` and substitute
-     `<YOUR_ENV_ALIAS>`, `<YOUR_SOLUTION_NAME>`, and `<YOUR_PREFIX>`
-     automatically into the chapter's prompt.
+   - If missing, start at **Section 0** (`labs/00-setup-and-solution/`) with a
+     **lightweight, non-blocking** preflight:
+     - `power-platform-router` and `power-platform-connect` are recommended,
+       never hard blockers — always offer **Continue anyway**.
+     - If no saved router or PAC profile exists yet, ask for the learner's
+       sign-in email and offer **`pac auth create --deviceCode`** (showing the
+       device-login URL and code directly in your prompt), then run
+       **`pac env list`** and show **all available environments with their Type
+       next to them** (e.g., `Demo (Trial)`, `Dev (Developer)`, `Lab (Sandbox)`,
+       `Default (Default)`). Allow Developer, Sandbox, Trial / Subscription-based
+       Trial, and Default environments freely — **block only `Production`
+       environments** as a safety guardrail.
+     - Do not force up-front login to every CLI/MCP in Lab 0.1; let individual
+       later chapters sign into Azure CLI, Dataverse CLI/MCP, `pa`, `ms`, or
+       specific MCPs just in time when needed.
+     - Save the learner's chosen environment, custom publisher prefix (never
+       `new`), and single unmanaged solution name (default:
+       `ContosoEquipmentHub`) to gitignored `.lab-state.json`.
+   - If present, read `envAlias`, `environmentUrl`, `environmentId`,
+     `solutionName`, `publisherPrefix`, `routingMode`, and `completedChapters`
+     from `.lab-state.json` and substitute `<YOUR_ENV_ALIAS>`,
+     `<YOUR_SOLUTION_NAME>`, and `<YOUR_PREFIX>` automatically into the
+     chapter's prompt.
 3. **Never bypass or reimplement the installed official plugins.** The entire
    point of these labs is to test the real installed skills (`dataverse`,
    `model-apps`, `power-automate`, `canvas-apps`, `code-apps-preview`,

@@ -1,53 +1,56 @@
-# Lab 0.1 — Preflight & Verify Target Environment
+# Lab 0.1 — Pick Your Target Environment & Quick Preflight
 
 > **Section:** 0 · Setup & Solution Anchor | **Time:** ~5 min | **Track:** Core | **Mode:** Foundation (required first)
-> **Plugins & Skills:** `power-platform-router`, `power-platform-connect` *(recommended, optional soft check)*
+> **Plugins & Skills:** `power-platform-router` *(recommended, optional soft check)* or `pac` CLI
 
 ## Goal
 
-Verify your installed Power Platform / CMR plugins and confirm the **one
-non-production Power Platform environment** you will use across this lab series.
-If you installed `power-platform-router` and `power-platform-connect` from
-[`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup),
-this step reuses your saved connection automatically; if you already have your
-own custom environment router or CLI/MCP logins configured, this step runs as a
-**soft check** and lets you **Continue anyway**.
+Pick the **one Power Platform environment** you will use throughout this lab
+series with minimal friction:
+- If you installed `power-platform-router` (or have your own custom router /
+  existing `pac auth` profile), reuse it right away.
+- If not, sign in quickly via **`pac auth create --deviceCode`** (the agent
+  displays the device-login URL and code directly in the prompt), view **all
+  your accessible environments with their Type right next to them**, and choose
+  whichever environment you want to build in.
 
 ## Prerequisites
 
-- Official plugins installed for the lab tracks you want to test (via `danieag/power-platform-cmr-setup` or manually).
-- *(Recommended, optional)* `power-platform-connect` and `power-platform-router` installed and enabled for automatic environment routing — **not required** if you already manage connections yourself.
-- Access to a **non-production** Power Platform developer or sandbox environment with System Customizer or System Administrator permissions.
+- Official plugins installed for the lab tracks you want to test (via [`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup) or manually).
+- *(Recommended, optional)* `power-platform-connect` and `power-platform-router` for automatic cross-session environment routing — **not required** if you already manage connections yourself or want to sign in directly with PAC CLI.
+- Access to a non-Production Power Platform environment with System Customizer or System Administrator permissions (**Developer**, **Sandbox**, **Trial / Subscription-based Trial**, or **Default** environments are all supported; only **Production** environments are blocked as a safety guardrail).
 
 ## Copy Prompt
 
 > **Shortcut (inside this repo):** type `Start lab` or `Run Lab 0.1`.
 
 ```text
-Run a read-only preflight check for my target lab environment <YOUR_ENV_ALIAS> (without mutating any cloud resources):
-1. Soft check: check whether power-platform-router / power-platform-connect (and saved bindings in %LOCALAPPDATA%\PowerPlatformSetup\connections\) are installed.
-   - If installed, inspect my saved connections and confirm <YOUR_ENV_ALIAS> (or let me pick one).
-   - If NOT installed, DO NOT block the lab: note that we recommend installing power-platform-connect and power-platform-router via danieag/power-platform-cmr-setup, detect any existing environment setup I already have (custom router skills, active Dataverse/FlowAgent/Copilot Studio MCP servers, or signed-in pac / dataverse / az / ms profiles), and offer me a "Continue anyway" option to confirm my target environment right now.
-2. Summarize which Power Platform, Dataverse, Copilot Managed Runtime, and Copilot Studio plugins/MCP servers/CLIs are ready in this session.
-3. Once I confirm my target environment (or choose "Continue anyway"), save my non-sensitive envAlias and routingMode ("power-platform-router" or "custom-or-direct") into local gitignored .lab-state.json, and give me the exact prompt for Lab 0.2.
+Run a lightweight, non-blocking preflight to pick my target lab environment <YOUR_ENV_ALIAS>:
+
+1. Soft check (never block): check if power-platform-router / power-platform-connect is installed. If not, briefly mention they are recommended from danieag/power-platform-cmr-setup and immediately offer to Continue anyway.
+2. Check for existing saved environments (from power-platform-router, my own custom router/registry, or existing pac auth list profiles).
+   - If I am not signed into PAC CLI yet (or want a different account), ask for my sign-in email and run pac auth create --deviceCode, displaying BOTH the login URL (https://microsoft.com/devicelogin) and the exact device code directly inside your question so I can sign in and confirm.
+3. List ALL environments available to my signed-in account (for example via pac env list) with the environment Type shown right next to each name — e.g., "Contoso Demo (Trial)", "My Dev (Developer)", "Lab Env (Sandbox)", "Default (Default)". Allow Developer, Sandbox, Trial / Subscription-based Trial, and Default environments freely; block only Production environments as a safety guardrail.
+4. Select my chosen environment (pac env select when using PAC CLI), summarize briefly what CLIs/MCPs are already active (without forcing extra logins up front — later sections will handle Azure CLI or specific MCP sign-ins just in time), save envAlias, environmentUrl, environmentId, and routingMode to local gitignored .lab-state.json, and show me Lab 0.2.
 ```
 
 ## What to Expect & Approvals
 
-- **Soft check, never a hard block:** if `power-platform-router` / `power-platform-connect` are not installed, the agent briefly recommends them and immediately offers **Continue anyway** using your existing custom router or active CLI/MCP sign-ins.
-- If `power-platform-router` *is* installed, it reads your token-free binding records in `%LOCALAPPDATA%\PowerPlatformSetup\connections\*.json` and proposes your saved environment(s) for confirmation.
-- No cloud resources are created or modified in this chapter.
+- **Soft check, never a hard block:** missing `power-platform-router` / `power-platform-connect` shows a brief recommendation and lets you **Continue anyway** immediately.
+- **Environment-type guardrail (Production only):** every accessible environment appears with its `(Type)` label (`Developer`, `Sandbox`, `Trial`, `SubscriptionBasedTrial`, `Default`, `Production`). You can freely pick any non-Production environment (including Trial/demo tenants); only `Production` is blocked.
+- **Just-in-time sign-in:** getting PAC CLI connected to your chosen environment is enough to move straight into Lab 0.2 — you won't be forced to sign into Azure CLI, `pa`, `ms`, or optional MCPs until you reach a section that actually needs them.
 
 ## Verify It Worked
 
-- [ ] Your target non-production developer/sandbox environment (`<YOUR_ENV_ALIAS>`) is confirmed (either via `power-platform-router` or via **Continue anyway** with your existing setup).
-- [ ] You can see which CLIs and MCP servers (PAC, Azure CLI, Dataverse CLI/MCP, FlowAgent MCP, Copilot Studio MCP, `ms` CLI) are ready for the tracks you want to run.
-- [ ] If running inside this repo, `.lab-state.json` exists locally (with `envAlias` and `routingMode`) and is ignored by `git status`.
+- [ ] Your chosen target environment (`<YOUR_ENV_ALIAS>`) is confirmed and selected (and `pac env who` / your router reflects it).
+- [ ] You have a brief summary of active plugins/CLIs/MCPs without being blocked by unused workloads.
+- [ ] If running inside this repo, `.lab-state.json` exists locally (with `envAlias`, `environmentUrl`, `environmentId`, and `routingMode`) and is ignored by `git status`.
 
 ## Troubleshooting
 
-- **Want to use `power-platform-connect` / `power-platform-router` in GitHub Copilot Desktop App, but they didn't appear?** Fully quit Copilot via **Task Manager (`Ctrl+Shift+Esc`) → End task on GitHub Copilot**, reopen the app, and confirm both skills are toggled **on** under **Customize > Installed > Skills** — or choose **Continue anyway** to use your own routing/CLI setup.
-- **Expired token on one CLI:** Re-authenticate only that single CLI (`pac auth create`, `dataverse auth create`, or `az login`) — never run `auth clear` or delete working profiles.
+- **Device-code prompt expired before you signed in:** Simply ask the agent to run `pac auth create --deviceCode` again for a fresh code.
+- **Want to use `power-platform-connect` / `power-platform-router` in GitHub Copilot Desktop App, but they didn't appear?** Fully quit Copilot via **Task Manager (`Ctrl+Shift+Esc`) → End task on GitHub Copilot**, reopen the app, and confirm both skills are toggled **on** under **Customize > Installed > Skills** — or choose **Continue anyway**.
+- **Expired token on one CLI later:** Re-authenticate only that single CLI (`pac auth create`, `dataverse auth create`, or `az login`) — never run `auth clear` or delete working profiles.
 
 ## Next Step
 

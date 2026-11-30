@@ -33,34 +33,55 @@ work is performed by the learner's installed official plugin skills**.
    `generate-codeful-mcp-tool`, `generate-mcp-app-ui`, `create-mobile-app`,
    `add-native`, `setup-offline-profile`, `investigate-process`, and Copilot
    Studio MCP skills — plus `power-platform-router` when installed).
-2. **`power-platform-router` and `power-platform-connect` are a SOFT CHECK — NEVER a hard blocker.**
-   Many experienced users already have their own custom environment router,
-   personal skills, or signed-in CLI/MCP connections (`pac`, `az`, `dataverse`,
-   `ms`, Dataverse MCP, FlowAgent MCP, Copilot Studio MCP).
-   - If `power-platform-router` / `power-platform-connect` are **not** found:
-     1. Show a short friendly recommendation: *"We recommend installing
-        `power-platform-connect` and `power-platform-router` via
-        `danieag/power-platform-cmr-setup` for automatic environment routing."*
-     2. Inspect what IS already connected/available in this session (active
-        MCP servers, custom user router/skills, or read-only `pac auth list` /
-        `dataverse auth who` / `ms auth status`).
-     3. Always offer the user a clear choice (e.g. via `ask_user` / prompt):
-        - **Continue anyway** with your existing routing/CLI/MCP setup (and ask
-          which target environment alias/name to record in `.lab-state.json`
-          with `"routingMode": "custom-or-direct"` so later chapters proceed
-          smoothly without re-blocking or nagging), OR
-        - **Pause to run `danieag/power-platform-cmr-setup`** first.
-   - **Never refuse to start or block Lab 0.1 solely because
-     `power-platform-router` or `power-platform-connect` is absent.**
+2. **Keep onboarding lightweight — `power-platform-router` and `power-platform-connect` are a SOFT CHECK, never a blocker.**
+   Many users already have their own custom environment router, signed-in PAC
+   CLI / MCP sessions, or prefer signing in directly.
+   - **Never refuse to start or block Lab 0.1** because `power-platform-router`
+     or `power-platform-connect` is absent.
+   - **Environment-type guardrail (block Production only):**
+     Allow **Developer**, **Sandbox**, **Trial** / **SubscriptionBasedTrial**,
+     and **Default** environments freely (do NOT restrict labs to only
+     Developer or Sandbox — trial/demo tenants are very common for hands-on
+     labs!). **Only block `Production` environments** so learners never
+     accidentally create lab tables or apps in a live production org.
+   - **Environment discovery flow (Lab 0.1):**
+     1. Check for `power-platform-router` saved connections or an existing
+        custom router/registry. If absent, briefly mention that
+        `power-platform-connect` + `power-platform-router` from
+        `danieag/power-platform-cmr-setup` are recommended, and offer
+        **Continue anyway** right away.
+     2. Check existing `pac auth list` profiles (and active MCP servers).
+     3. **If PAC CLI is not signed in yet (or the user wants a different account):**
+        ask for their sign-in email (optional) and offer to sign in with
+        **`pac auth create --deviceCode`**. Start the command, capture the
+        device-login URL (`https://microsoft.com/devicelogin`) and code, and
+        **display BOTH the URL and the exact device code directly inside your
+        question/prompt** so the user can complete sign-in and confirm.
+     4. Run **`pac env list`** (or list environments from their active router)
+        and display **all available environments with their exact Type next to
+        each name** — e.g. `Contoso Demo (Trial)`, `My Dev (Developer)`,
+        `Lab Env (Sandbox)`, `Default (Default)`, `Corp Live (Production — blocked)`.
+        Let the user pick any non-Production environment (Developer, Sandbox,
+        Trial, or Default); refuse only `Production` environments.
+     5. Select the chosen environment (`pac env select --environment <id-or-url>`
+        when using PAC CLI) and save non-sensitive `envAlias`,
+        `environmentUrl`, `environmentId`, and `routingMode` into local
+        gitignored `.lab-state.json`.
+   - **Just-in-time auth for other tools:** Once PAC CLI is connected to the
+     chosen environment, do NOT force up-front sign-in to every other tool in
+     Lab 0.1. Briefly note what is already signed in and let individual
+     sections prompt for Azure CLI (`az login`), Dataverse CLI/MCP, `pa`, `ms`,
+     FlowAgent MCP, Canvas MCP, or Copilot Studio MCP only when the learner
+     actually reaches those sections.
 3. **Never invent or bypass approvals.** Keep every confirmation gate required
    by the product plugins before live writes, deploys, publishes, shares, or
    deletes.
 4. **Never write secrets or identities to tracked files.** Store only
    non-sensitive lab preferences in `.lab-state.json` (which is gitignored):
-   `envAlias`, `routingMode`, `solutionName`, `publisherName`,
-   `publisherPrefix`, `completedChapters`, `currentChapter`, and optional
-   `notes`. Never store tokens, passwords, client secrets, or raw tenant/account
-   credentials.
+   `envAlias`, `environmentUrl`, `environmentId`, `routingMode`,
+   `solutionName`, `publisherName`, `publisherPrefix`, `completedChapters`,
+   `currentChapter`, and optional `notes`. Never store tokens, passwords,
+   client secrets, or raw credentials.
 5. **Isolate generated code.** Place every local scaffolded app/project inside
    `workspaces/<chapter-or-app-slug>/` (gitignored) so the lab repo stays clean.
 
@@ -125,6 +146,8 @@ Check the repo root for `.lab-state.json`:
 ```json
 {
   "envAlias": "my-lab-env",
+  "environmentUrl": "https://<your-org>.crm.dynamics.com",
+  "environmentId": "<environment-guid>",
   "routingMode": "power-platform-router",
   "solutionName": "ContosoEquipmentHub",
   "publisherName": "Contoso Lab",
