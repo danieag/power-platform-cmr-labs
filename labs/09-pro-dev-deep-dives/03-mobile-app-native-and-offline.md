@@ -23,7 +23,7 @@ signal!
 > **Shortcut (inside this repo):** type `Run Lab 9.3`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>), then use the mobile-app plugin inside a fresh empty folder workspaces/contoso-field-mobile:
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the mobile-app plugin inside a fresh empty folder workspaces/contoso-field-mobile:
 
 1. Start /create-mobile-app using the recommended "Screens first" build order for a native field technician app named "Contoso Field Mobile":
    - Screen 1: Equipment Assets list with search, condition score indicators, and a "Scan Asset Tag" button.

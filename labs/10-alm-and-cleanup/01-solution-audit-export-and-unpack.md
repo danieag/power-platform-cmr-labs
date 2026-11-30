@@ -17,7 +17,7 @@ solution with `pac solution unpack` into clean git-ready XML/source files.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 10.1`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME>, then use the Dataverse dv-solution skill (and PAC CLI):
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the Dataverse dv-solution skill (and PAC CLI):
 
 1. Query and display a clean grouped inventory of every component currently inside unmanaged solution <YOUR_SOLUTION_NAME> (tables, columns, relationships, alternate keys, forms, views, charts, security roles, Model-Driven App, Generative Pages, Business Process Flows, Cloud Flows, Canvas Apps, Power Pages components, PCF controls).
 2. Remind me which workloads built in this lab live outside Dataverse solution membership (such as the Section 5 Code App hosted via pa app push and Section 6 Managed App hosted via ms app deploy) and how they deploy separately in CI/CD.

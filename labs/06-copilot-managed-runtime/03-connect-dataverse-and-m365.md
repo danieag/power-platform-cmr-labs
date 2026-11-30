@@ -16,7 +16,7 @@ manager using `/add-office365-users`.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 6.3`.
 
 ```text
-Inside workspaces/technician-shift-workbench, use the copilot-managed-runtime connector skills (and power-platform-router to look up the EnvironmentId of <YOUR_ENV_ALIAS> for our existing lab Dataverse tables):
+Inside workspaces/technician-shift-workbench, use the copilot-managed-runtime connector skills (using power-platform-router if installed, or my active environment setup to resolve <YOUR_ENV_ALIAS>'s EnvironmentId for our existing lab Dataverse tables):
 
 1. Run /list-connectors to inspect available connectors in my CMR environment and confirm which connectors are allowed vs. blocked by organization policy (check Dataverse, Office 365 Users, Teams, Work IQ, Copilot Studio).
 2. Use /add-office365-users (shared_office365users, action mode) to display my signed-in technician profile, job title, and manager in the Workbench header.

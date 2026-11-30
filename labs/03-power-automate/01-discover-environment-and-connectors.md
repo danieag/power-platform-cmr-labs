@@ -15,7 +15,7 @@ operation schemas (`get_connector` + `get_operation_details`) before authoring.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 3.1`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME>, then use the power-automate /route-environments and /browse-flows skills (read-only) to:
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the power-automate /route-environments and /browse-flows skills (read-only) to:
 1. Verify my FlowAgent MCP identity (whoami) and select environment <YOUR_ENV_ALIAS> automatically using its saved EnvironmentId.
 2. List existing flows in <YOUR_ENV_ALIAS> (following pagination cursors if any) and check my active connections (list_connections) for Microsoft Dataverse (shared_commondataserviceforapps), Office 365 Outlook, and Microsoft Teams.
 3. Inspect the exact Dataverse connector operations (get_connector + get_operation_details) for listing rows and updating a row so we never guess parameter names in Lab 3.2.

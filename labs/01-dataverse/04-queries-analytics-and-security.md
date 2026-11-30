@@ -14,7 +14,7 @@ Dataverse components belong cleanly to `<YOUR_SOLUTION_NAME>`.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 1.4`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>), then use the Dataverse dv-query and dv-security skills (read-only) to:
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the Dataverse dv-query and dv-security skills (read-only) to:
 1. Run FetchXML aggregation queries showing:
    - Count of Service Requests and total Estimated Cost grouped by Site Location and Priority.
    - Average Condition Score and asset count grouped by Asset Category.

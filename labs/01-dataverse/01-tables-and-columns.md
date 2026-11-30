@@ -15,7 +15,7 @@ workflow in `dv-metadata`.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 1.1`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (publisher prefix <YOUR_PREFIX>), then use the Dataverse dv-overview and dv-metadata skills to create these 4 custom tables in dependency-tier order inside solution <YOUR_SOLUTION_NAME> (check first whether any already exist so creation is idempotent; match the column definitions in assets/sample-data/standalone-seed-schema.json):
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (publisher prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the Dataverse dv-overview and dv-metadata skills to create these 4 custom tables in dependency-tier order inside solution <YOUR_SOLUTION_NAME> (check first whether any already exist so creation is idempotent; match the column definitions in assets/sample-data/standalone-seed-schema.json):
 
 - Tier 0: Asset Category (<YOUR_PREFIX>_assetcategory) — Primary Name: Name; columns: Category Code (Text, required), Description (Multiline text), Default Inspection Days (Whole Number).
 - Tier 0: Site Location (<YOUR_PREFIX>_sitelocation) — Primary Name: Name; columns: Site Code (Text, required), City (Text), Region (Choice: Nordics, Western Europe, Central Europe, North America), Site Manager Email (Email).

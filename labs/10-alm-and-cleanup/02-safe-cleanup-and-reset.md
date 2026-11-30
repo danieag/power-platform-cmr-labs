@@ -15,7 +15,7 @@ unrelated apps/solutions.
 > **Shortcut (inside this repo):** type `Run Lab 10.2` (read-only plan first — nothing is deleted until you explicitly confirm each item).
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> to prepare a SAFE, READ-ONLY teardown checklist first (do NOT delete anything until I explicitly approve each individual item):
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup) to prepare a SAFE, READ-ONLY teardown checklist first (do NOT delete anything until I explicitly approve each individual item):
 
 1. List what exists from this lab so I can choose what to keep vs. remove:
    - Unmanaged solution <YOUR_SOLUTION_NAME> (note: deleting an unmanaged solution only removes the solution container — deleting the custom tables/apps/flows themselves requires explicit per-component removal in reverse dependency order, starting with apps/flows/BPF before tables).

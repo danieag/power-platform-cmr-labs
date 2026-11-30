@@ -21,7 +21,7 @@ performance, process variants, root-cause drivers, and cohort comparisons.
 > **Shortcut (inside this repo):** type `Run Lab 9.4`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS>, then use the process-intelligence plugin (/setup if not yet initialized, followed by /investigate-process):
+Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the process-intelligence plugin (/setup if not yet initialized, followed by /investigate-process):
 
 1. Discover available Process Mining processes and views in <YOUR_ENV_ALIAS> and ask me which process to investigate.
 2. Run a structured, read-only evidence investigation answering: "Which process variants and rework loops contribute most to long case durations, and do high-cost / high-priority cases behave differently from standard cases?"

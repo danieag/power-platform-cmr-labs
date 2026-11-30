@@ -16,7 +16,7 @@ and confirm the flow runs green again.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 3.4`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS>, then walk me through a controlled Break -> Diagnose -> Repair drill using power-automate /debug-flow and /diagnose-flow on "Contoso Service Request Escalation Summary":
+Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then walk me through a controlled Break -> Diagnose -> Repair drill using power-automate /debug-flow and /diagnose-flow on "Contoso Service Request Escalation Summary":
 
 1. Ask my approval to make a deliberate, reversible defect via surgical edit_flow (for example: introduce an invalid expression such as int('not-a-number') or an invalid OData filter field name inside one action so a downstream Compose action is skipped).
 2. Run the flow with wait: true so we capture a genuine Failed run ID.

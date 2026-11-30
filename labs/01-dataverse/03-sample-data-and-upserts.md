@@ -15,7 +15,7 @@ the N:N relationship, and prove **idempotent upsert** behavior using the
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 1.3`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>), then use the Dataverse dv-data skill (Python SDK or Dataverse CLI — never Node.js) to:
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the Dataverse dv-data skill (Python SDK or Dataverse CLI — never Node.js) to:
 1. Load the 4 CSV datasets in foreign-key dependency order from assets/sample-data/:
    - assets/sample-data/asset-categories.csv -> <YOUR_PREFIX>_assetcategory (5 rows)
    - assets/sample-data/site-locations.csv -> <YOUR_PREFIX>_sitelocation (5 rows)

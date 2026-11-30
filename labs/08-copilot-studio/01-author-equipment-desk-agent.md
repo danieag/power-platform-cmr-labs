@@ -17,7 +17,7 @@ tools.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 8.1`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS>, verify copilot_studio_status and select <YOUR_ENV_ALIAS>'s EnvironmentId automatically with copilot_studio_select_environment, then use the Copilot Studio MCP agent-authoring skill (MCP-first cloud authoring — do NOT try to clone classic agent.mcs.yml files) to create a saved draft agent named "Contoso Equipment Desk Agent":
+Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active Copilot Studio MCP setup), verify copilot_studio_status and select <YOUR_ENV_ALIAS>'s EnvironmentId automatically with copilot_studio_select_environment, then use the Copilot Studio MCP agent-authoring skill (MCP-first cloud authoring — do NOT try to clone classic agent.mcs.yml files) to create a saved draft agent named "Contoso Equipment Desk Agent":
 
 1. Clear system instructions: act as the Contoso Equipment & Service Hub operations assistant; triage equipment condition & warranty risks, enforce our approval rule (service requests estimated over 1,000 require an Approval Justification before repair), and provide concise, actionable checklists for field technicians.
 2. Discover available connections/tools in <YOUR_ENV_ALIAS> (discover_resources) and propose attaching relevant read/query capabilities for our Equipment Assets & Service Requests data (only attaching verified bindings after my approval).

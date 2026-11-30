@@ -16,7 +16,7 @@ colors, inspect the idempotent dry-run diff, and redeploy cleanly.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 2.2`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME>, then use the model-apps /app-builder skill to edit my existing "Contoso Operations Console" Model-Driven App (download its live state into an editable App Spec under workspaces/operations-console if needed):
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the model-apps /app-builder skill to edit my existing "Contoso Operations Console" Model-Driven App (download its live state into an editable App Spec under workspaces/operations-console if needed):
 
 1. Add a modern command-bar button on the Equipment Asset Main form labeled "Flag Needs Service" backed by a JavaScript web resource (taking primaryControl and resolving the "Needs Service" Choice option dynamically by label via getOptions() — never hardcoding Choice integers) that sets Status to "Needs Service" and saves the record.
 2. Add an explicit app theme (app.theme) using a clean deep-teal basePaletteColor (#0F6CBD or #0E7490) for the Operations Console header branding.

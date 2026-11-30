@@ -17,7 +17,7 @@ persona security roles.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 2.1`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>), then use the model-apps /app-builder skill in a dedicated local folder under workspaces/operations-console to build a Model-Driven App named "Contoso Operations Console" inside solution <YOUR_SOLUTION_NAME>.
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the model-apps /app-builder skill in a dedicated local folder under workspaces/operations-console to build a Model-Driven App named "Contoso Operations Console" inside solution <YOUR_SOLUTION_NAME>.
 
 Requirements:
 1. Reuse my existing 4 Dataverse tables (<YOUR_PREFIX>_assetcategory, <YOUR_PREFIX>_sitelocation, <YOUR_PREFIX>_equipmentasset, <YOUR_PREFIX>_servicerequest) — or create and seed them from assets/sample-data/standalone-seed-schema.json if I skipped Section 1.

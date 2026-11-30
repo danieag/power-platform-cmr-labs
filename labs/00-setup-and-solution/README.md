@@ -8,10 +8,12 @@ publisher prefix** that every Dataverse-backed lab will reuse.
 
 ## Why One Environment & One Solution?
 
-- **`power-platform-router`** reads your saved binding in
-  `%LOCALAPPDATA%\PowerPlatformSetup\connections\<alias>.json`, so you confirm
-  **Environment X + Solution Y** once instead of repeatedly looking up URLs,
-  Environment IDs, or Tenant IDs.
+- *(Recommended, optional)* **`power-platform-router`** reads your saved
+  binding in `%LOCALAPPDATA%\PowerPlatformSetup\connections\<alias>.json`, so
+  you confirm **Environment X + Solution Y** once instead of repeatedly looking
+  up URLs, Environment IDs, or Tenant IDs. If you already use your own custom
+  routing skill or direct CLI/MCP logins, Lab 0.1 treats this as a **soft
+  check** and lets you **Continue anyway**.
 - Keeping every table, form, view, Model-Driven App, Generative Page, Cloud
   Flow, Canvas App, Power Pages site, and PCF control inside **one unmanaged
   solution** (`ContosoEquipmentHub`) mirrors real Power Platform ALM and makes
@@ -23,7 +25,7 @@ publisher prefix** that every Dataverse-backed lab will reuse.
 
 | Chapter | Topic | Time | Skills Exercised |
 | --- | --- | --- | --- |
-| [0.1](01-preflight-and-environment.md) | Preflight & Verify Saved Environment | ~5 min | `power-platform-router`, `power-platform-connect` |
+| [0.1](01-preflight-and-environment.md) | Preflight & Verify Target Environment | ~5 min | `power-platform-router` *(recommended / optional)*, active CLI/MCP checks |
 | [0.2](02-create-publisher-and-solution.md) | Create Custom Publisher & Single Lab Solution | ~10 min | `dv-solution` (or `pac` fallback), `lab-navigator` |
 
 ---

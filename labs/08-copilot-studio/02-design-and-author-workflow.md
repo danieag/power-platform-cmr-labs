@@ -15,7 +15,7 @@ using verified connector bindings.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 8.2`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> (selecting <YOUR_ENV_ALIAS> on Copilot Studio MCP), then use the Copilot Studio MCP workflow-design skill followed by workflow-authoring:
+Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed or selecting <YOUR_ENV_ALIAS> on Copilot Studio MCP), then use the Copilot Studio MCP workflow-design skill followed by workflow-authoring:
 
 1. Plan a concise, reliable Copilot Studio workflow named "Equipment Triage Digest Workflow" that takes an equipment asset tag and issue description (or queries open high-priority requests), uses an AI summarization step to generate a structured 3-bullet technician triage brief (Risk Level, Approval Needed Yes/No for cost > 1000, Recommended Next Action), and returns the formatted output cleanly.
 2. Present the workflow design plan (steps, data coverage, AI usage, verified connection bindings) for my approval first.

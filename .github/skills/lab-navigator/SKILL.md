@@ -5,9 +5,11 @@ description: >-
   Labs repository. Trigger on "Start lab", "Next step", "Continue lab", "Lab
   status", "Run Lab X.Y", "Jump to Section X", or when the user pastes a lab
   chapter prompt inside this repository. Reads gitignored .lab-state.json to
-  auto-fill the learner's single environment alias, unmanaged solution name, and
-  publisher prefix, then hands off directly to power-platform-router and the
-  installed official Power Platform / Dataverse / CMR / Copilot Studio skills.
+  auto-fill the learner's single environment alias/label, unmanaged solution name,
+  and publisher prefix, then hands off directly to the installed official Power
+  Platform / Dataverse / CMR / Copilot Studio skills (using power-platform-router
+  when installed, or seamlessly continuing with the learner's own routing or
+  CLI/MCP setup after a soft recommendation).
 ---
 
 # Lab Navigator (Power Platform & CMR Hands-On Labs)
@@ -19,27 +21,47 @@ work is performed by the learner's installed official plugin skills**.
 ## Non-negotiable rules
 
 1. **Never reimplement product skills.** Always invoke/delegate to the
-   installed official skills named in the active chapter (`power-platform-router`,
-   `dv-solution`, `dv-metadata`, `dv-data`, `dv-query`, `dv-security`,
-   `app-builder`, `genpage`, `create-flow`, `manage-flows`, `debug-flow`,
-   `diagnose-flow`, `configure-canvas-mcp`, `add-data-source`, `canvas-app`,
-   `create-code-app`, `add-dataverse`, `add-office365`, `add-teams`,
-   `add-workiq`, `add-mcscopilot`, `add-connector`, `deploy`, `create-app`,
-   `state`, `dev`, `play`, `share`, `share-link`, `create-site`,
-   `integrate-webapi`, `add-cloud-flow`, `add-ai-webapi`, `audit-permissions`,
-   `security-review`, `deploy-site`, `activate-site`, `test-site`, `pcf`,
+   installed official skills named in the active chapter (`dv-solution`,
+   `dv-metadata`, `dv-data`, `dv-query`, `dv-security`, `app-builder`,
+   `genpage`, `create-flow`, `manage-flows`, `debug-flow`, `diagnose-flow`,
+   `configure-canvas-mcp`, `add-data-source`, `canvas-app`, `create-code-app`,
+   `add-dataverse`, `add-office365`, `add-teams`, `add-workiq`,
+   `add-mcscopilot`, `add-connector`, `deploy`, `create-app`, `state`, `dev`,
+   `play`, `share`, `share-link`, `create-site`, `integrate-webapi`,
+   `add-cloud-flow`, `add-ai-webapi`, `audit-permissions`, `security-review`,
+   `deploy-site`, `activate-site`, `test-site`, `pcf`,
    `generate-codeful-mcp-tool`, `generate-mcp-app-ui`, `create-mobile-app`,
    `add-native`, `setup-offline-profile`, `investigate-process`, and Copilot
-   Studio MCP skills).
-2. **Never invent or bypass approvals.** Keep every confirmation gate required
-   by `power-platform-router` and the product plugins before live writes,
-   deploys, publishes, shares, or deletes.
-3. **Never write secrets or identities to tracked files.** Store only
+   Studio MCP skills — plus `power-platform-router` when installed).
+2. **`power-platform-router` and `power-platform-connect` are a SOFT CHECK — NEVER a hard blocker.**
+   Many experienced users already have their own custom environment router,
+   personal skills, or signed-in CLI/MCP connections (`pac`, `az`, `dataverse`,
+   `ms`, Dataverse MCP, FlowAgent MCP, Copilot Studio MCP).
+   - If `power-platform-router` / `power-platform-connect` are **not** found:
+     1. Show a short friendly recommendation: *"We recommend installing
+        `power-platform-connect` and `power-platform-router` via
+        `danieag/power-platform-cmr-setup` for automatic environment routing."*
+     2. Inspect what IS already connected/available in this session (active
+        MCP servers, custom user router/skills, or read-only `pac auth list` /
+        `dataverse auth who` / `ms auth status`).
+     3. Always offer the user a clear choice (e.g. via `ask_user` / prompt):
+        - **Continue anyway** with your existing routing/CLI/MCP setup (and ask
+          which target environment alias/name to record in `.lab-state.json`
+          with `"routingMode": "custom-or-direct"` so later chapters proceed
+          smoothly without re-blocking or nagging), OR
+        - **Pause to run `danieag/power-platform-cmr-setup`** first.
+   - **Never refuse to start or block Lab 0.1 solely because
+     `power-platform-router` or `power-platform-connect` is absent.**
+3. **Never invent or bypass approvals.** Keep every confirmation gate required
+   by the product plugins before live writes, deploys, publishes, shares, or
+   deletes.
+4. **Never write secrets or identities to tracked files.** Store only
    non-sensitive lab preferences in `.lab-state.json` (which is gitignored):
-   `envAlias`, `solutionName`, `publisherName`, `publisherPrefix`,
-   `completedChapters`, `currentChapter`, and optional `notes`. Never store
-   tokens, passwords, client secrets, or raw tenant/account credentials.
-4. **Isolate generated code.** Place every local scaffolded app/project inside
+   `envAlias`, `routingMode`, `solutionName`, `publisherName`,
+   `publisherPrefix`, `completedChapters`, `currentChapter`, and optional
+   `notes`. Never store tokens, passwords, client secrets, or raw tenant/account
+   credentials.
+5. **Isolate generated code.** Place every local scaffolded app/project inside
    `workspaces/<chapter-or-app-slug>/` (gitignored) so the lab repo stays clean.
 
 ---
@@ -103,6 +125,7 @@ Check the repo root for `.lab-state.json`:
 ```json
 {
   "envAlias": "my-lab-env",
+  "routingMode": "power-platform-router",
   "solutionName": "ContosoEquipmentHub",
   "publisherName": "Contoso Lab",
   "publisherPrefix": "clab",
@@ -112,33 +135,40 @@ Check the repo root for `.lab-state.json`:
 ```
 
 - If the user says **"Lab status"** or **"Where am I?"**: print a concise
-  table of completed chapters, active settings (`envAlias`, `solutionName`,
-  `publisherPrefix`), and the next recommended chapter with a copyable prompt.
+  table of completed chapters, active settings (`envAlias`, `routingMode`,
+  `solutionName`, `publisherPrefix`), and the next recommended chapter with a
+  copyable prompt.
 - If `.lab-state.json` does **not** exist yet and the user says **"Start lab"**
   or **"Next step"**: open `labs/00-setup-and-solution/01-preflight-and-environment.md`
-  and guide them through Section 0 first.
+  and guide them through Section 0 first (remembering the soft check — never
+  hard-block if `power-platform-router` / `power-platform-connect` is absent!).
 - If the user jumps straight to a later section (e.g., **"Run Lab 5.1"**) without
-  `.lab-state.json`: confirm their saved environment alias (via
-  `power-platform-router`), solution name, and publisher prefix once, save
-  `.lab-state.json`, and check whether that section's prerequisite Dataverse
-  tables exist (offering the standalone seed in `assets/sample-data/` if they
-  skipped Section 1).
+  `.lab-state.json`: confirm their target environment (via `power-platform-router`
+  if installed, or via their active CLI/MCP/custom router setup), solution name,
+  and publisher prefix once, save `.lab-state.json`, and check whether that
+  section's prerequisite Dataverse tables exist (offering the standalone seed in
+  `assets/sample-data/` if they skipped Section 1).
 
 ### 2. Run the Selected Chapter
 
 1. Read the target chapter Markdown file completely.
-2. Check its **Prerequisites / Required Plugins** section. If a required plugin
-   or CLI is missing, tell the user clearly and point them to
-   `danieag/power-platform-cmr-setup` rather than improvising an unsupported
-   workaround.
+2. Check its **Prerequisites / Required Plugins** section:
+   - Missing **`power-platform-router` / `power-platform-connect`** is NEVER a
+     blocker — if `routingMode` is already `"custom-or-direct"` (or the user
+     chose **Continue anyway**), use their existing custom router or active
+     CLI/MCP environment context seamlessly without nagging.
+   - If a chapter's **core workload plugin** (for example `model-apps` in
+     Section 2 or `canvas-apps` in Section 4) is missing, tell the user clearly
+     and point them to `danieag/power-platform-cmr-setup` rather than
+     improvising an unsupported workaround.
 3. Take the chapter's **Copy Prompt** block and substitute:
    - `<YOUR_ENV_ALIAS>` -> `envAlias`
    - `<YOUR_SOLUTION_NAME>` -> `solutionName`
    - `<YOUR_PREFIX>` -> `publisherPrefix`
-4. Load `power-platform-router` first (whenever the chapter targets a Power
-   Platform / Dataverse / Copilot Studio environment) and then execute the
-   chapter through the **installed official product skill(s)** listed in the
-   chapter.
+4. If `power-platform-router` is installed, load it first; otherwise use the
+   learner's active custom router or CLI/MCP environment bindings for
+   `envAlias`. Then execute the chapter through the **installed official product
+   skill(s)** listed in the chapter.
 5. Follow the chapter's **Verify It Worked** checklist and report concrete,
    observed outcomes only.
 

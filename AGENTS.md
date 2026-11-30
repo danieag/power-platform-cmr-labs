@@ -20,20 +20,25 @@ copyable prompt. Whenever the user sends a short lab-navigation prompt—such as
 1. Load and follow `skills/lab-navigator/SKILL.md` immediately.
 2. Check whether `.lab-state.json` exists in the repository root:
    - If missing, start at **Section 0** (`labs/00-setup-and-solution/`) to verify
-     the learner's saved connection via `power-platform-router`, confirm one
-     target environment alias, one custom publisher prefix (never `new`), and
-     one unmanaged Dataverse solution name (default: `ContosoEquipmentHub`),
-     and save those **token-free** preferences to `.lab-state.json` (gitignored).
-   - If present, read `envAlias`, `solutionName`, `publisherPrefix`, and
-     `completedChapters` from `.lab-state.json` and substitute
+     the learner's environment connection (**soft check:** `power-platform-router`
+     and `power-platform-connect` are recommended, never hard blockers — if they
+     are not installed, clearly mention that they are recommended and offer
+     **Continue anyway** using the learner's own routing setup or existing
+     CLI/MCP connections), confirm one target environment alias/label, one custom
+     publisher prefix (never `new`), and one unmanaged Dataverse solution name
+     (default: `ContosoEquipmentHub`), and save those **token-free** preferences
+     to `.lab-state.json` (gitignored).
+   - If present, read `envAlias`, `solutionName`, `publisherPrefix`,
+     `routingMode`, and `completedChapters` from `.lab-state.json` and substitute
      `<YOUR_ENV_ALIAS>`, `<YOUR_SOLUTION_NAME>`, and `<YOUR_PREFIX>`
      automatically into the chapter's prompt.
 3. **Never bypass or reimplement the installed official plugins.** The entire
-   point of these labs is to test the real installed skills (`power-platform-router`,
-   `dataverse`, `model-apps`, `power-automate`, `canvas-apps`, `code-apps-preview`,
+   point of these labs is to test the real installed skills (`dataverse`,
+   `model-apps`, `power-automate`, `canvas-apps`, `code-apps-preview`,
    `copilot-managed-runtime`, `power-pages`, `pcf`, `mcp-apps`, `mobile-app`,
-   `process-intelligence`, and `copilot-studio` MCP). Hand off cleanly to the
-   installed product skill named in the chapter.
+   `process-intelligence`, and `copilot-studio` MCP — alongside optional
+   `power-platform-router` or the learner's own environment router). Hand off
+   cleanly to the installed product skill named in the chapter.
 4. **Keep one environment and one solution throughout.** Every Dataverse-backed
    workload (tables, Model-Driven App, Generative Pages, Power Automate flows,
    Canvas App, Power Pages site, PCF control) must target the learner's single

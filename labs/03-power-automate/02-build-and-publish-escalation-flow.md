@@ -17,7 +17,7 @@ solution `<YOUR_SOLUTION_NAME>`.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 3.2`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>), then use the power-automate /create-flow wizard to create and publish a cloud flow named "Contoso Service Request Escalation Summary":
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the power-automate /create-flow wizard to create and publish a cloud flow named "Contoso Service Request Escalation Summary":
 
 1. Use a manual Button trigger (so we can trigger and test it on demand immediately in Lab 3.3, and optionally trigger it from Power Pages later) with one optional text input: "SiteCodeFilter" (default empty = all sites).
 2. Query my Dataverse table <YOUR_PREFIX>_servicerequest using the verified Microsoft Dataverse OpenApiConnection operation (list rows) to retrieve Service Requests where Estimated Cost is greater than 500 (or top 10 rows sorted by Estimated Cost descending).

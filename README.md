@@ -34,9 +34,11 @@ first using:
 
 At minimum, install:
 1. The plugins for the lab sections you plan to run.
-2. The two personal routing skills (`power-platform-connect` and
-   `power-platform-router`) so your saved environment alias works across every
-   chapter.
+2. *(Recommended, optional)* The two personal routing skills
+   (`power-platform-connect` and `power-platform-router`) for automatic
+   environment & MCP routing across sessions. Already have your own environment
+   router or CLI/MCP logins configured? Lab 0.1 treats these skills as a **soft
+   check** and lets you **Continue anyway** with your existing setup.
 
 ---
 

@@ -15,7 +15,7 @@ and verify the build + deployment pipeline with a baseline `pa app push`.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 5.1`.
 
 ```text
-Use power-platform-router to resolve the saved EnvironmentId and EnvironmentUrl for <YOUR_ENV_ALIAS> (so you don't need to ask me for a make.powerapps.com link), then use the code-apps-preview /create-code-app skill to scaffold and initialize a new Power Apps Code App named "Contoso Equipment Portal" in folder workspaces/contoso-equipment-codeapp.
+Resolve the EnvironmentId and EnvironmentUrl for <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/custom environment setup), then use the code-apps-preview /create-code-app skill to scaffold and initialize a new Power Apps Code App named "Contoso Equipment Portal" in folder workspaces/contoso-equipment-codeapp.
 
 For this first chapter:
 1. Validate Node.js 22+ and Git, scaffold via npx degit microsoft/PowerAppsCodeApps/templates/vite, install npm dependencies plus project-local @microsoft/power-apps-cli@^1.3.0.

@@ -15,7 +15,7 @@ artifacts under `workspaces/equipment-mcp-app`:
 > **Shortcut (inside this repo):** type `Run Lab 9.2`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> (prefix <YOUR_PREFIX>), then use the mcp-apps plugin inside workspaces/equipment-mcp-app:
+Target environment <YOUR_ENV_ALIAS> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the mcp-apps plugin inside workspaces/equipment-mcp-app:
 
 1. Invoke /generate-codeful-mcp-tool to build a read-only Dataverse-backed codeful MCP tool named "equipment-health-summary":
    - Verify exact table logical names and schema from <YOUR_ENV_ALIAS> via PAC CLI (pac model list-tables / type generation in a temp folder) for <YOUR_PREFIX>_equipmentasset, <YOUR_PREFIX>_servicerequest, and <YOUR_PREFIX>_sitelocation.

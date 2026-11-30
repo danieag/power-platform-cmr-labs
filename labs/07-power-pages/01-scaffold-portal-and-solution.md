@@ -16,7 +16,7 @@ with your existing unmanaged solution `<YOUR_SOLUTION_NAME>` using
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 7.1`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME>, then use the power-pages /create-site skill to create a new React SPA Power Pages code site named "Contoso Service Portal" in workspaces/contoso-service-portal.
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the power-pages /create-site skill to create a new React SPA Power Pages code site named "Contoso Service Portal" in workspaces/contoso-service-portal.
 
 Requirements:
 1. Target audience: External service partners and site coordinators who check equipment warranty/service status and submit maintenance requests.

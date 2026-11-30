@@ -15,7 +15,7 @@ definition), and inspect FlowAgent's automatic backup trail (`list_backups`).
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 3.3`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS>, then use the power-automate /manage-flows skill and FlowAgent editing tools on "Contoso Service Request Escalation Summary":
+Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the power-automate /manage-flows skill and FlowAgent editing tools on "Contoso Service Request Escalation Summary":
 
 1. Trigger a live test run (run_flow with wait: true) and show me the run duration, every action's status, and the Compose summary output.
 2. Preview a surgical edit (preview_update / edit_flow — do NOT rewrite the entire flow from scratch) that adds a Condition or Compose step classifying the escalation severity as "CRITICAL_BUDGET" when the top request's Estimated Cost exceeds 1000, or "STANDARD_REVIEW" otherwise.

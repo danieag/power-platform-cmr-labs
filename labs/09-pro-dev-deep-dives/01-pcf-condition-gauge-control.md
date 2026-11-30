@@ -18,7 +18,7 @@ every manifest/lint/unit-test/build quality gate, deploy via `pac pcf push` into
 > **Shortcut (inside this repo):** type `Run Lab 9.1`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>), then use the pcf /pcf skill (working directory workspaces/pcf-condition-gauge, with --out as a fresh empty subfolder inside it) to build, verify, and deploy a React virtual PCF field control named "ConditionGaugeControl" (namespace: ContosoLab):
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the pcf /pcf skill (working directory workspaces/pcf-condition-gauge, with --out as a fresh empty subfolder inside it) to build, verify, and deploy a React virtual PCF field control named "ConditionGaugeControl" (namespace: ContosoLab):
 
 1. Run pcf-doctor.js and check-auth.js --env <EnvironmentUrl> --require-pac first.
 2. Design a Whole.None (0-100 integer) field control targeting model-driven apps that renders a clean Fluent UI v9 gauge bar with dynamic status badges (< 50 Critical Red, 50-79 Service Watch Amber, 80-100 Healthy Green) and supports read-only & interactive editing.

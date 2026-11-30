@@ -16,7 +16,7 @@ Dataverse tables **plus** the built-in Dataverse `WhoAmI` function.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 2.3`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME>, then use the model-apps /genpage skill (Create flow, working directory under workspaces/fleet-command-center) to create and deploy a new Generative Page named "Fleet Health & SLA Command Center" inside my existing "Contoso Operations Console" Model-Driven App in solution <YOUR_SOLUTION_NAME>.
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the model-apps /genpage skill (Create flow, working directory under workspaces/fleet-command-center) to create and deploy a new Generative Page named "Fleet Health & SLA Command Center" inside my existing "Contoso Operations Console" Model-Driven App in solution <YOUR_SOLUTION_NAME>.
 
 Data & UI requirements:
 1. Bind via type-safe Dataverse RuntimeTypes to my existing tables: <YOUR_PREFIX>_equipmentasset, <YOUR_PREFIX>_servicerequest, and <YOUR_PREFIX>_sitelocation (do not create duplicate tables).

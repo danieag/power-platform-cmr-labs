@@ -16,7 +16,7 @@ will build inside.
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 0.2`.
 
 ```text
-Use power-platform-router for my saved environment <YOUR_ENV_ALIAS>, then use the Dataverse dv-solution skill (or PAC CLI if the dataverse plugin is not installed) to:
+Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the Dataverse dv-solution skill (or PAC CLI if the dataverse plugin is not installed) to:
 1. List existing non-Microsoft publishers and visible unmanaged solutions in <YOUR_ENV_ALIAS>.
 2. Ask me to confirm whether to reuse an existing custom publisher or create a new publisher named "Contoso Lab" with prefix <YOUR_PREFIX> (never use "new").
 3. After my approval, create the unmanaged Dataverse solution "<YOUR_SOLUTION_NAME>" (Display Name: "Contoso Equipment Hub", version 1.0.0.0) linked to that publisher — or confirm it if it already exists.

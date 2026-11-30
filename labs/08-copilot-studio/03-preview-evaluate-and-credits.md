@@ -15,7 +15,7 @@ be called straight from your Section 5 Power Apps Code App (`/add-mcscopilot`)!
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 8.3`.
 
 ```text
-Use power-platform-router for environment <YOUR_ENV_ALIAS>, then use the Copilot Studio MCP testing-and-credits skill on "Contoso Equipment Desk Agent" and "Equipment Triage Digest Workflow":
+Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the Copilot Studio MCP testing-and-credits skill on "Contoso Equipment Desk Agent" and "Equipment Triage Digest Workflow":
 
 1. Run 3 realistic preview test prompts against "Contoso Equipment Desk Agent" (for example: asking what to do for a Critical gas detector drift with estimated cost 1,450; asking for a low-cost 150 firmware update; and asking how warranty expiry risk is triaged).
 2. Test "Equipment Triage Digest Workflow" with a sample input (Asset Tag: EQ-1002, Estimated Cost: 1450, Issue: O2 sensor drift on cold storage test) and inspect the actual returned triage brief.
