@@ -10,9 +10,15 @@ layout → control/data discovery → `.pa.yaml` authoring → live `compile_can
 watch a polished, responsive two-screen **Field Technician Check-In** app
 materialize directly inside your open Power Apps Studio window!
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Clean YAML workspace & sync (`canvas-apps` `/canvas-app` CREATE):** Creates a dedicated `.pa.yaml`-only folder (`workspaces/field-checkin-canvas`) and pulls live app state with `sync_canvas`.
+2. **5-stage experience design:** Orchestrates `canvas-create-functionality`, `canvas-create-screens`, `canvas-create-layout`, `canvas-create-discovery` (`list_controls` / `describe_control`), and `canvas-create-builder` after your design plan approval.
+3. **Live compilation (`compile_canvas`):** Compiles both responsive screens (Asset Directory + Quick Service Request `Patch()` form) directly into your open Power Apps Studio canvas.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 4.3`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 4.3` also works as a shortcut).
 
 ```text
 Use the canvas-apps /canvas-app skill (CREATE workflow) with a dedicated clean YAML-only working directory at workspaces/field-checkin-canvas (containing no non-.pa.yaml files before sync_canvas) to build "Contoso Field Check-In" in my connected Power Apps Studio session.
@@ -47,4 +53,4 @@ Experience requirements:
 
 ## Next Step
 
-- Continue to **[Lab 4.4 — Targeted Edit, Accessibility & App Diagnostics](04-edit-screens-and-check-accessibility.md)** or type `Next step`.
+- Continue to **[Lab 4.4 — Targeted Edit, Accessibility & App Diagnostics](04-edit-screens-and-check-accessibility.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

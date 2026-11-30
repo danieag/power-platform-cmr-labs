@@ -18,9 +18,15 @@ signal!
 
 - `mobile-app` plugin enabled (Private Preview — requires Node 24 LTS, Azure CLI, Git Bash/WSL on Windows, and Power Apps Mobile Preview for device QR testing).
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Screens-first mobile build (`mobile-app` `/create-mobile-app`):** Checks release compatibility (`resolve-mobile-release.js`), plans & renders interactive Expo/React Native screens on sample data first, then transitions to real Dataverse services via `/add-dataverse`.
+2. **Release-matched native wrapper (`/add-native`):** Generates a typed camera/QR scanner wrapper under `src/native/` while strictly obeying the fixed-base rule (never running `expo install` or editing `app.config.js`).
+3. **Offline design & footprint preview (`/setup-offline-profile` + `/preview-offline-scope`):** Runs the 3-gate Dataverse Mobile Offline Profile wizard and estimates device download size/sync cost read-only before assigning users.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Run Lab 9.3`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 9.3` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the mobile-app plugin inside a fresh empty folder workspaces/contoso-field-mobile:
@@ -54,4 +60,4 @@ Pause at every approval gate (screens, architecture/data model, offline profile)
 
 ## Next Step
 
-- Continue to **[Lab 9.4 — Process Intelligence Investigation](04-process-intelligence-investigation.md)** or wrap up in **[Section 10 · ALM Export & Cleanup](../10-alm-and-cleanup/README.md)** — or type `Next step`.
+- Continue to **[Lab 9.4 — Process Intelligence Investigation](04-process-intelligence-investigation.md)** or wrap up in **[Section 10 · ALM Export & Cleanup](../10-alm-and-cleanup/README.md)** — — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

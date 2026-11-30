@@ -10,9 +10,15 @@ Code App under `workspaces/contoso-equipment-codeapp`, initialize it directly
 against your saved environment ID from `power-platform-router` (`pa app init`),
 and verify the build + deployment pipeline with a baseline `pa app push`.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Prerequisite & template scaffold (`code-apps-preview` `/create-code-app`):** Verifies Node 22+ and Git, scaffolds the official React/Vite template via `npx degit microsoft/PowerAppsCodeApps/templates/vite`, and installs project-local `@microsoft/power-apps-cli@^1.3.0` (`pa`).
+2. **Environment initialization (`pa app init`):** Binds `power.config.json` directly to `<YOUR_ENV_ALIAS>`'s `EnvironmentId` (triggering one browser sign-in on first run).
+3. **Baseline build & push (`pa app push`):** Verifies the hosting pipeline end to end before wiring connectors and records project metadata in `memory-bank.md`.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 5.1`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 5.1` also works as a shortcut).
 
 ```text
 Resolve the EnvironmentId and EnvironmentUrl for <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/custom environment setup), then use the code-apps-preview /create-code-app skill to scaffold and initialize a new Power Apps Code App named "Contoso Equipment Portal" in folder workspaces/contoso-equipment-codeapp.
@@ -44,4 +50,4 @@ For this first chapter:
 
 ## Next Step
 
-- Continue to **[Lab 5.2 — Connect Lab Dataverse Tables & Build CRUD UI](02-connect-dataverse-tables.md)** or type `Next step`.
+- Continue to **[Lab 5.2 — Connect Lab Dataverse Tables & Build CRUD UI](02-connect-dataverse-tables.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

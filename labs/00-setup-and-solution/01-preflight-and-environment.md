@@ -20,9 +20,16 @@ series with minimal friction:
 - *(Recommended, optional)* `power-platform-connect` and `power-platform-router` for automatic cross-session environment routing — **not required** if you already manage connections yourself or want to sign in directly with PAC CLI.
 - Access to a non-Production Power Platform environment with System Customizer or System Administrator permissions (**Developer**, **Sandbox**, **Trial / Subscription-based Trial**, or **Default** environments are all supported; only **Production** environments are blocked as a safety guardrail).
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Soft check for routing skills (`lab-navigator` + optional `power-platform-router`):** Checks whether `power-platform-connect` / `power-platform-router` is installed; if not, recommends them gently and immediately lets you **Continue anyway**.
+2. **Sign-in & environment discovery (`pac` CLI / custom router):** Reuses an existing signed-in profile, or runs `pac auth create --deviceCode` (showing the login URL and code directly in chat) followed by `pac env list` displaying every environment with its exact `(Type)`.
+3. **Production-only safety guardrail:** Allows `Developer`, `Sandbox`, `Trial` / `SubscriptionBasedTrial`, and `Default` environments freely while blocking `Production` environments.
+4. **Local state handoff (`.lab-state.json`):** Selects the chosen environment via `pac env select` and saves non-sensitive `envAlias`, `environmentUrl`, `environmentId`, and `routingMode` locally (gitignored) without touching any cloud resources.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Start lab` or `Run Lab 0.1`.
+> **How to run:** Open this Markdown guide alongside your AI agent, then copy the prompt below into chat (or simply type `Start lab` inside this repo).
 
 ```text
 Run a lightweight, non-blocking preflight to pick my target lab environment <YOUR_ENV_ALIAS>:
@@ -55,4 +62,5 @@ Run a lightweight, non-blocking preflight to pick my target lab environment <YOU
 
 ## Next Step
 
-- Continue to **[Lab 0.2 — Create Custom Publisher & Single Lab Solution](02-create-publisher-and-solution.md)** or type `Next step`.
+- **Path A (Full Build — tests the Dataverse plugin):** Open **[Lab 0.2 — Create Custom Publisher & Single Lab Solution](02-create-publisher-and-solution.md)** and copy its full prompt into your agent (the agent will also print it pre-filled for you).
+- **Path B (Fast-Track Starter Solution — skip building 4 tables):** Open **[Fast-Track Starter Solution Guide](../../assets/starter-solution/README.md)** to import the unmanaged starter solution and jump straight to Lab 1.3 + Sections 2–7.

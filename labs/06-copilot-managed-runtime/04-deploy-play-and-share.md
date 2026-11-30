@@ -11,9 +11,15 @@ inspect your environment's app catalog with `/list-apps`, and test tenant-wide
 JIT share link lifecycle management (`create`, `list`, `revoke`) via
 `/share-link`.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Git sync & cloud deploy (`copilot-managed-runtime` `/deploy`):** Verifies build, commits & pushes changes to Git, asks explicit confirmation, and runs `ms app deploy`.
+2. **Live launch & inventory (`/play`, `/list-apps`):** Opens the cloud-hosted app (`ms app play`) and verifies its listing via `ms app list --json`.
+3. **JIT share-link lifecycle (`/share-link`):** Demonstrates `ms app share link create`, `list`, and `revoke` (leaving tenant-wide sharing tidy when finished).
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 6.4`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 6.4` also works as a shortcut).
 
 ```text
 Inside workspaces/technician-shift-workbench, run the full Copilot Managed Runtime release & sharing lifecycle:
@@ -42,4 +48,4 @@ Inside workspaces/technician-shift-workbench, run the full Copilot Managed Runti
 
 ## Next Step
 
-- Section 6 complete! Continue to **[Section 7 · Power Pages](../07-power-pages/README.md)** → **[Lab 7.1 — Scaffold Portal & Solution](../07-power-pages/01-scaffold-portal-and-solution.md)** or type `Next step`.
+- Section 6 complete! Continue to **[Section 7 · Power Pages](../07-power-pages/README.md)** → **[Lab 7.1 — Scaffold Portal & Solution](../07-power-pages/01-scaffold-portal-and-solution.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

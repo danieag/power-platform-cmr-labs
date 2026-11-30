@@ -11,9 +11,14 @@ learning an important real-world Canvas Authoring boundary: data sources are
 added interactively in Power Apps Studio and then **verified and inspected via
 MCP** (`list_data_sources` + `get_data_source_schema`).
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Guided Studio data binding (`canvas-apps` `/add-data-source`):** Clearly explains why Canvas data sources must be added via Studio's **Data → Add data** UI and walks you through adding `Equipment Assets`, `Service Requests`, and `Site Locations`.
+2. **Live MCP schema verification:** Calls `list_data_sources` and `get_data_source_schema` directly against your open coauthoring session to capture exact Power Fx table/column metadata before Lab 4.3 writes any YAML.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 4.2`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 4.2` also works as a shortcut).
 
 ```text
 Use the canvas-apps /add-data-source skill to guide me in adding my lab Dataverse tables (Equipment Asset, Service Request, and Site Location — prefix <YOUR_PREFIX>) to my open Power Apps Studio session for "Contoso Field Check-In".
@@ -37,4 +42,4 @@ Once I confirm I've added them in the Studio Data panel, verify all three tables
 
 ## Next Step
 
-- Continue to **[Lab 4.3 — Generate Multi-Screen Field Check-In Experience](03-generate-field-checkin-screens.md)** or type `Next step`.
+- Continue to **[Lab 4.3 — Generate Multi-Screen Field Check-In Experience](03-generate-field-checkin-screens.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

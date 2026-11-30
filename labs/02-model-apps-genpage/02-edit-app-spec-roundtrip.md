@@ -11,9 +11,16 @@ modern command-bar button (`Mark Needs Service` using safe label lookup via
 `getOptions()`, never hardcoded Choice integers) plus custom app header theme
 colors, inspect the idempotent dry-run diff, and redeploy cleanly.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Live spec download (`model-apps` `/app-builder` edit):** Downloads the deployed **Contoso Operations Console** back into an editable App Spec JSON so your existing forms, Business Rules, and BPF stay intact.
+2. **Modern command-bar action + safe JS web resource:** Adds a **Flag Needs Service** button with a `function(primaryControl)` handler that resolves the Choice integer dynamically via `getOptions()` (never hardcoding publisher-specific option values).
+3. **Custom app theme (`app.theme`):** Adds an explicit brand palette to the app header and warns that app publication publishes all pending app customizations together.
+4. **Idempotent dry-run & redeploy:** Diffs only the new button, web resource, and theme, then publishes and verifies API state.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 2.2`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 2.2` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the model-apps /app-builder skill to edit my existing "Contoso Operations Console" Model-Driven App (download its live state into an editable App Spec under workspaces/operations-console if needed):
@@ -42,4 +49,4 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using pow
 
 ## Next Step
 
-- Continue to **[Lab 2.3 — Create a Data-Bound Generative Page](03-create-generative-page.md)** or type `Next step`.
+- Continue to **[Lab 2.3 — Create a Data-Bound Generative Page](03-create-generative-page.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

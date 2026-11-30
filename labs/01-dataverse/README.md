@@ -24,6 +24,24 @@ custom publisher prefix (`<YOUR_PREFIX>_`).
 
 - `dataverse` *(opt-in plugin from `danieag/power-platform-cmr-setup`)*
 
+## Fast-Track Alternative
+
+Already comfortable with Dataverse schema creation and want to jump straight to
+Apps & Flows? See
+[`assets/starter-solution/README.md`](../../assets/starter-solution/README.md)
+to import the unmanaged starter solution zip in ~30 seconds, run **Lab 1.3** to
+seed sample records, and jump directly to Section 2+.
+
+## Skills You'll Test in This Section
+
+| Installed Skill | What It Does Behind the Scenes |
+| --- | --- |
+| `dv-overview` | Selects the right Dataverse surface (MCP, Dataverse CLI, or Python SDK — never Node.js or hand-edited solution XML) and enforces casing/prefix safety rules. |
+| `dv-metadata` | Authors and publishes custom tables, Choice columns, 1:N lookups, N:N relationships, and Alternate Keys scoped to your single unmanaged solution. |
+| `dv-data` | Runs FK-ordered bulk loads from CSV, resolves Choice labels dynamically from metadata, performs idempotent Alternate-Key upserts, and associates N:N records. |
+| `dv-query` | Executes server-side FetchXML aggregations (`GROUP BY`, `SUM`, `AVG`) and N:N `link-entity` joins directly against Dataverse. |
+| `dv-security` | Inspects user security roles and verifies every created schema component belongs cleanly to your unmanaged solution. |
+
 ## Chapters
 
 | Chapter | Topic | Time | Skills Exercised |
@@ -35,4 +53,4 @@ custom publisher prefix (`<YOUR_PREFIX>_`).
 
 ---
 
-Start with **[Lab 1.1 — Custom Tables, Columns & Choice Sets](01-tables-and-columns.md)** or type `Run Lab 1.1`.
+Open **[Lab 1.1 — Custom Tables, Columns & Choice Sets](01-tables-and-columns.md)** to read the step-by-step guide and copy its prompt into your agent.

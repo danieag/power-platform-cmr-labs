@@ -11,9 +11,15 @@ copy (or temporary edit) of your flow, trigger a real failure, watch FlowAgent
 distinguish **root failure** from **cascading skips**, apply a surgical repair,
 and confirm the flow runs green again.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Controlled fault injection (`edit_flow` + `run_flow`):** With your approval, introduces a reversible expression/parameter defect so a live run fails cleanly and leaves downstream actions skipped.
+2. **Deep root-cause diagnosis (`power-automate` `/debug-flow` + `/diagnose-flow`):** Runs `diagnose_run`, `get_run_actions`, and `get_run_action_content`, constructing the `runAfter` dependency graph to separate **Root Failure** from **Cascading Skips**.
+3. **Surgical repair & verification:** Fixes the exact defect via `edit_flow` (or rolls back via `restore_backup`) and confirms a clean `Succeeded` run.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 3.4`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 3.4` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then walk me through a controlled Break -> Diagnose -> Repair drill using power-automate /debug-flow and /diagnose-flow on "Contoso Service Request Escalation Summary":
@@ -41,4 +47,4 @@ Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, o
 
 ## Next Step
 
-- Section 3 complete! Continue to **[Section 4 · Canvas Apps](../04-canvas-apps/README.md)** → **[Lab 4.1 — Create App & Connect Live Studio Coauthoring](../04-canvas-apps/01-create-app-and-connect-coauthoring.md)** or type `Next step`.
+- Section 3 complete! Continue to **[Section 4 · Canvas Apps](../04-canvas-apps/README.md)** → **[Lab 4.1 — Create App & Connect Live Studio Coauthoring](../04-canvas-apps/01-create-app-and-connect-coauthoring.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

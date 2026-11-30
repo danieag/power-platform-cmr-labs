@@ -19,6 +19,14 @@ installed by `danieag/power-platform-cmr-setup`.
 - `@microsoft/copilot-studio-mcp@latest` registered via `danieag/power-platform-cmr-setup` (`MCP` stage) and linked to `<YOUR_ENV_ALIAS>` via `power-platform-router`.
 - **Standalone capable:** works completely standalone, and once published in Lab 8.3 it also unlocks `/add-mcscopilot` inside your Section 5 Power Apps Code App!
 
+## Skills You'll Test in This Section
+
+| Installed Skill | What It Does Behind the Scenes |
+| --- | --- |
+| `agent-authoring` | Authors revision-protected saved Copilot Studio agent drafts directly in the cloud via Copilot Studio MCP (`discover_resources`, verified bindings, explicit publish gate) — no local `agent.mcs.yml` clone needed. |
+| `workflow-design`, `workflow-authoring` | Plans clean, reliable Copilot Studio workflows (steps, data coverage, AI usage, destination outputs) and saves validated workflow drafts with verified bindings. |
+| `testing-and-credits` | Previews draft agents, runs workflow tests, and reports real Copilot Credits capacity & consumption via `get_consumption` without assuming zero usage. |
+
 ## Chapters
 
 | Chapter | Topic | Time | Skills Exercised |
@@ -29,4 +37,4 @@ installed by `danieag/power-platform-cmr-setup`.
 
 ---
 
-Start with **[Lab 8.1 — Author the Equipment Desk Agent Draft](01-author-equipment-desk-agent.md)** or type `Run Lab 8.1`.
+Open **[Lab 8.1 — Author the Equipment Desk Agent Draft](01-author-equipment-desk-agent.md)** to read the full step breakdown and copy its prompt into your agent.

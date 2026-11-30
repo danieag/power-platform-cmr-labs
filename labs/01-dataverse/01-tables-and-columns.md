@@ -10,9 +10,16 @@ in dependency-tier order inside solution `<YOUR_SOLUTION_NAME>` using your
 custom publisher prefix `<YOUR_PREFIX>`, following the environment-first schema
 workflow in `dv-metadata`.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Tool selection (`dv-overview`):** Chooses the optimal managed Dataverse surface (Python SDK `PowerPlatform-Dataverse-Client` / Dataverse CLI / Dataverse MCP) — never Node.js or hand-authored XML.
+2. **Idempotent schema inspection (`dv-metadata`):** Checks whether any of the 4 tables (`assetcategory`, `sitelocation`, `equipmentasset`, `servicerequest`) already exist before proposing creation.
+3. **Tiered table & column authoring (`dv-metadata`):** Creates Tier 0 reference tables first, then Tier 1 (`Equipment Asset`) and Tier 2 (`Service Request`), passing `solution="<YOUR_SOLUTION_NAME>"` on every write and configuring exact Currency, DateOnly, Choice, Memo, and Boolean columns.
+4. **Publish & verify:** Publishes the new tables and verifies live logical names and column types via `dataverse data describe` / metadata queries.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 1.1`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 1.1` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (publisher prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the Dataverse dv-overview and dv-metadata skills to create these 4 custom tables in dependency-tier order inside solution <YOUR_SOLUTION_NAME> (check first whether any already exist so creation is idempotent; match the column definitions in assets/sample-data/standalone-seed-schema.json):
@@ -44,4 +51,4 @@ Show me the proposed table & column plan for approval before writing to Datavers
 
 ## Next Step
 
-- Continue to **[Lab 1.2 — Relationships & Alternate Keys](02-relationships-and-alternate-keys.md)** or type `Next step`.
+- Continue to **[Lab 1.2 — Relationships & Alternate Keys](02-relationships-and-alternate-keys.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

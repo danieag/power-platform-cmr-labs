@@ -12,9 +12,15 @@ Dataverse, formats an escalation summary, and (if an Outlook or Teams connection
 is connected) notifies the operator — then ensure the flow is linked into
 solution `<YOUR_SOLUTION_NAME>`.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Guided flow design (`power-automate` `/create-flow`):** Builds a clean `Button`-triggered flow querying `<YOUR_PREFIX>_servicerequest` (`Estimated Cost > 500`) and composing a structured escalation digest (plus optional Outlook email if connected).
+2. **Modern schema enforcement & preflight:** Uses strict `OpenApiConnection` syntax with `$authentication` and `$connections` parameters, then runs `validate_flow` and `preflight_flow` before creating anything.
+3. **Safe staged publish:** Creates the flow in `Stopped` state first, publishes via `publish_flow` only after your confirmation, and ensures the flow is added to `<YOUR_SOLUTION_NAME>`.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 3.2`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 3.2` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the power-automate /create-flow wizard to create and publish a cloud flow named "Contoso Service Request Escalation Summary":
@@ -45,4 +51,4 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
 
 ## Next Step
 
-- Continue to **[Lab 3.3 — Test Run, Surgical Edit & Backup Safety](03-test-surgical-edit-and-backups.md)** or type `Next step`.
+- Continue to **[Lab 3.3 — Test Run, Surgical Edit & Backup Safety](03-test-surgical-edit-and-backups.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

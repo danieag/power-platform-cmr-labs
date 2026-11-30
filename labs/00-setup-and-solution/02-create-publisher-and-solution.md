@@ -11,9 +11,16 @@ let you either pick an existing publisher/solution **or create a brand-new
 publisher and unmanaged solution (`ContosoEquipmentHub`) on the spot** — without
 ever falling into the built-in `Default` solution or `new_` prefix trap.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Read-only live discovery (`dv-solution` / Dataverse MCP / CLI / `pac`):** Queries Dataverse for all existing non-Microsoft custom publishers (with exact prefixes) and visible unmanaged solutions (excluding `Default`, `Active`, `Basic`, and system `Cr*` containers).
+2. **Clickable publisher & solution selection:** Presents real clickable options — reuse an existing publisher/solution or create **`Contoso Lab` (`clab_`)** and **`ContosoEquipmentHub`** on the spot — preventing the built-in `Default` solution or `new_` prefix trap.
+3. **Approval-gated write:** Creates only what you explicitly approve (`publisher` and/or `solution` record at version `1.0.0.0`).
+4. **State persistence:** Saves `solutionName`, `publisherName`, and `publisherPrefix` to local gitignored `.lab-state.json` so every remaining lab prompt is pre-filled automatically.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 0.2`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 0.2` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the Dataverse dv-solution skill (or Dataverse MCP / CLI / PAC CLI if the dataverse plugin is not installed) to:
@@ -48,4 +55,4 @@ When verified, confirm the active publisher prefix and solution unique name, and
 
 ## Next Step
 
-- Continue to **[Section 1 · Dataverse](../01-dataverse/README.md)** → **[Lab 1.1 — Custom Tables & Columns](../01-dataverse/01-tables-and-columns.md)** or type `Next step`.
+- Continue to **[Section 1 · Dataverse](../01-dataverse/README.md)** → **[Lab 1.1 — Custom Tables & Columns](../01-dataverse/01-tables-and-columns.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

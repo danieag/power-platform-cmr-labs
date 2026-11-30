@@ -11,9 +11,15 @@ existing bindings or control names, run the built-in **`check_accessibility`**
 and **`check_app`** diagnostics, fix any issues found, and publish your Canvas
 App inside `<YOUR_SOLUTION_NAME>`.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Fresh sync & edit routing (`canvas-apps` `/canvas-app` EDIT):** Runs `sync_canvas` first, then `assess_edit_execution` to choose Direct, Partitioned, or Planned editing while preserving existing control names and live bindings.
+2. **Targeted UI enhancement:** Adds quick Status filter pills and an at-risk KPI banner to Screen 1 without disturbing Screen 2 navigation.
+3. **Applied-app diagnostics (`check_accessibility` + `check_app`):** Scans the live compiled app for missing `AccessibleLabel`/`TabIndex` attributes and Power Fx warnings, repairs findings, and ends on a green `compile_canvas`.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 4.4`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 4.4` also works as a shortcut).
 
 ```text
 Use the canvas-apps /canvas-app skill (EDIT workflow) on my connected "Contoso Field Check-In" app in workspaces/field-checkin-canvas:
@@ -45,4 +51,4 @@ Use the canvas-apps /canvas-app skill (EDIT workflow) on my connected "Contoso F
 
 ## Next Step
 
-- Section 4 complete! Continue to **[Section 5 · Power Apps Code Apps](../05-code-apps/README.md)** → **[Lab 5.1 — Scaffold, Init & Baseline Push](../05-code-apps/01-scaffold-init-and-baseline-push.md)** or type `Next step`.
+- Section 4 complete! Continue to **[Section 5 · Power Apps Code Apps](../05-code-apps/README.md)** → **[Lab 5.1 — Scaffold, Init & Baseline Push](../05-code-apps/01-scaffold-init-and-baseline-push.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

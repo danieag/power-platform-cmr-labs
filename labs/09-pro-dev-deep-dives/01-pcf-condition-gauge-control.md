@@ -13,9 +13,15 @@ every manifest/lint/unit-test/build quality gate, deploy via `pac pcf push` into
 **Equipment Asset** Main form in **Contoso Operations Console**, and run
 `verify` + `inventory`!
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Preflight & auth (`pcf` `/pcf`):** Runs `pcf-doctor.js` and `check-auth.js --require-pac`, then renders `pcf-plan.md` in Plan Mode for approval before scaffolding.
+2. **Pinned scaffold & quality gates:** Scaffolds a React virtual field control (`Whole.None`) into an empty `--out` subfolder, implements the Fluent UI v9 gauge + unit tests, and passes manifest lint, host lint, source checks, lint, unit tests, and production build.
+3. **Deploy, bind & verify (`pac pcf push`):** Pushes into `<YOUR_SOLUTION_NAME>` after explicit consent, guides form binding onto `<YOUR_PREFIX>_conditionscore`, and runs `verify-pcf.js` / `pcf-inventory.js`.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Run Lab 9.1`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 9.1` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the pcf /pcf skill (working directory workspaces/pcf-condition-gauge, with --out as a fresh empty subfolder inside it) to build, verify, and deploy a React virtual PCF field control named "ConditionGaugeControl" (namespace: ContosoLab):
@@ -45,4 +51,4 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
 
 ## Next Step
 
-- Continue to **[Lab 9.2 — Codeful MCP Tool & HTML Widget](02-mcp-apps-tool-and-widget.md)** or jump to **[Section 10 · ALM Export & Cleanup](../10-alm-and-cleanup/README.md)** — or type `Next step`.
+- Continue to **[Lab 9.2 — Codeful MCP Tool & HTML Widget](02-mcp-apps-tool-and-widget.md)** or jump to **[Section 10 · ALM Export & Cleanup](../10-alm-and-cleanup/README.md)** — — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

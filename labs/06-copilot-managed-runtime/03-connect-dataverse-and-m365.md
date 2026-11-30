@@ -11,9 +11,15 @@ Inspect organization connector DLP policy right from the CLI with
 `table` mode), and enrich the workbench header with your Microsoft 365 profile &
 manager using `/add-office365-users`.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **DLP policy check (`copilot-managed-runtime` `/list-connectors`):** Lists connectors available in your CMR environment alongside org allow/block policy status.
+2. **M365 user context (`/add-office365-users`):** Delegates to `/add-data-source` (`shared_office365users`, action mode) to display your signed-in profile and manager.
+3. **Existing Dataverse binding (`/add-dataverse`):** Delegates to `/add-data-source` (`shared_commondataserviceforapps`, `table` mode — binding existing lab tables without creating tables) to power the live Equipment Snapshot tab.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 6.3`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 6.3` also works as a shortcut).
 
 ```text
 Inside workspaces/technician-shift-workbench, use the copilot-managed-runtime connector skills (using power-platform-router if installed, or my active environment setup to resolve <YOUR_ENV_ALIAS>'s EnvironmentId for our existing lab Dataverse tables):
@@ -42,4 +48,4 @@ Inside workspaces/technician-shift-workbench, use the copilot-managed-runtime co
 
 ## Next Step
 
-- Continue to **[Lab 6.4 — Git Sync, Cloud Deploy, Play & Share Links](04-deploy-play-and-share.md)** or type `Next step`.
+- Continue to **[Lab 6.4 — Git Sync, Cloud Deploy, Play & Share Links](04-deploy-play-and-share.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

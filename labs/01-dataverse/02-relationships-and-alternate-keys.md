@@ -10,9 +10,16 @@ between `Equipment Asset` and the standard `Contact` table (for authorized
 operators), and create **Alternate Keys** on the natural business codes so
 Lab 1.3 can run idempotent upserts without creating duplicates.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **1:N Lookup creation (`dv-metadata`):** Adds strongly typed lookups (`Category` and `Site Location` on `Equipment Asset`; `Equipment Asset` and `Site Location` on `Service Request`) scoped to `<YOUR_SOLUTION_NAME>`.
+2. **N:N relationship (`dv-metadata`):** Links `Equipment Asset` many-to-many with standard `Contact` (`Authorized Operators`) to demonstrate Dataverse intersect tables.
+3. **Alternate Keys (`dv-metadata`):** Creates unique natural-key indexes (`categorycode`, `sitecode`, `assettag`, `requestcode`) and polls until Dataverse's async index job reaches **`Active`** status.
+4. **Case-sensitive Navigation Property capture:** Prints exact mixed-case `ReferencingEntityNavigationPropertyName` values from `$metadata` so downstream OData `@odata.bind` and `$expand` calls never hit HTTP 400 errors.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 1.2`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 1.2` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the Dataverse dv-metadata skill to wire up relationships and alternate keys inside solution <YOUR_SOLUTION_NAME>:
@@ -51,4 +58,4 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
 
 ## Next Step
 
-- Continue to **[Lab 1.3 — Sample Data & Idempotent Upserts](03-sample-data-and-upserts.md)** or type `Next step`.
+- Continue to **[Lab 1.3 — Sample Data & Idempotent Upserts](03-sample-data-and-upserts.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

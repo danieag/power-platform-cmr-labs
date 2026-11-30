@@ -10,9 +10,16 @@ across all four tables using `dv-data`, associate sample `Contact` records via
 the N:N relationship, and prove **idempotent upsert** behavior using the
 `Asset Tag` alternate key.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Dynamic Choice resolution (`dv-data`):** Reads live `PicklistAttributeMetadata` so Choice labels (`Active`, `Critical`, `Nordics`, etc.) map to your publisher's actual integer values rather than hardcoded numbers.
+2. **FK-ordered CSV loading (`dv-data` Python SDK / Dataverse CLI):** Loads `asset-categories.csv` (5 rows) and `site-locations.csv` (5 rows) first, then `equipment-assets.csv` (12 rows) and `service-requests.csv` (8 rows), resolving parent lookups cleanly.
+3. **Idempotent Alternate-Key upsert (`dv-data`):** Re-upserts `EQ-1002` by its `assettag` Alternate Key (`Condition Score = 58`) to prove updates never create duplicate records.
+4. **N:N record association (`dataverse data associate`):** Associates sample `Contact` records with `EQ-1001` and `EQ-1002` across the `Authorized Operators` relationship.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 1.3`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 1.3` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the Dataverse dv-data skill (Python SDK or Dataverse CLI — never Node.js) to:
@@ -47,4 +54,4 @@ Show me the load plan for approval first, then report exact row counts verified 
 
 ## Next Step
 
-- Continue to **[Lab 1.4 — FetchXML Analytics & Security Check](04-queries-analytics-and-security.md)** or type `Next step`.
+- Continue to **[Lab 1.4 — FetchXML Analytics & Security Check](04-queries-analytics-and-security.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

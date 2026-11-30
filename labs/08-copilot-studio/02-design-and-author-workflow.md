@@ -10,9 +10,14 @@ reliable escalation workflow with **`workflow-design`**, then author and save a
 validated, revision-protected workflow draft with **`workflow-authoring`**
 using verified connector bindings.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Structured workflow planning (`copilot-studio` MCP `workflow-design`):** Designs a simple, reliable triage workflow (inputs, AI summarization prompt, structured 3-bullet output, verified connections) for your approval before authoring.
+2. **Validated draft creation (`workflow-authoring`):** Saves the complete workflow definition with verified bindings and revision protection (keeping activation/publish as an explicit gate).
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 8.2`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 8.2` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed or selecting <YOUR_ENV_ALIAS> on Copilot Studio MCP), then use the Copilot Studio MCP workflow-design skill followed by workflow-authoring:
@@ -38,4 +43,4 @@ Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed or
 
 ## Next Step
 
-- Continue to **[Lab 8.3 — Preview, Evaluate, Check Credits & Publish](03-preview-evaluate-and-credits.md)** or type `Next step`.
+- Continue to **[Lab 8.3 — Preview, Evaluate, Check Credits & Publish](03-preview-evaluate-and-credits.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

@@ -11,9 +11,14 @@ external portal (**Contoso Vendor & Service Portal**) under
 with your existing unmanaged solution `<YOUR_SOLUTION_NAME>` using
 `/setup-solution`.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **SPA discovery & live preview (`power-pages` `/create-site`):** Launches a React SPA dev server early with `public/scaffold-status.json`, builds all 3 pages with per-page Git checkpoints, and runs a Playwright visual critique pass.
+2. **Solution alignment (`/setup-solution`):** Registers the Power Pages code site against your existing publisher (`<YOUR_PREFIX>`) and unmanaged solution `<YOUR_SOLUTION_NAME>` instead of creating a duplicate solution.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 7.1`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 7.1` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the power-pages /create-site skill to create a new React SPA Power Pages code site named "Contoso Service Portal" in workspaces/contoso-service-portal.
@@ -45,4 +50,4 @@ Requirements:
 
 ## Next Step
 
-- Continue to **[Lab 7.2 — Web Roles, Dataverse Web API & Permission Grading](02-webroles-webapi-and-permission-audit.md)** or type `Next step`.
+- Continue to **[Lab 7.2 — Web Roles, Dataverse Web API & Permission Grading](02-webroles-webapi-and-permission-audit.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

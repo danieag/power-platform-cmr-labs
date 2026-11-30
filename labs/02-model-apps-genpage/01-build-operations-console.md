@@ -12,9 +12,15 @@ with sub-grids, visual grid rendering (`RadialDial`), Choice charts, a
 declarative Business Rule, a Business Process Flow, custom SVG table icons, and
 persona security roles.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Interactive App Spec authoring (`model-apps` `/app-builder`):** Runs in the main conversation loop, inspects your 4 existing Dataverse tables (or creates them if standalone), and drafts a declarative App Spec JSON under `workspaces/operations-console`.
+2. **Wireframes & dry-run plan:** Prints ASCII preview wireframes and a dry-run build plan verbatim in chat for your explicit Plan Mode approval before mutating Dataverse.
+3. **Deterministic build (`cds-maker-sdk`):** Deploys adaptive Main forms with related sub-grids, enriched views with `RadialDial` condition score rendering, Choice charts, custom SVG table icons, a declarative **Business Rule** (Estimated Cost > 1,000 requires Approval Justification), an Active linear 4-stage **Business Process Flow**, modern shell (`newLook: true`), and 2 persona security roles — all inside `<YOUR_SOLUTION_NAME>`.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 2.1`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 2.1` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the model-apps /app-builder skill in a dedicated local folder under workspaces/operations-console to build a Model-Driven App named "Contoso Operations Console" inside solution <YOUR_SOLUTION_NAME>.
@@ -51,4 +57,4 @@ Walk me through the interactive preview wireframes and dry-run build plan in cha
 
 ## Next Step
 
-- Continue to **[Lab 2.2 — Round-Trip Edit: Command Button & App Branding](02-edit-app-spec-roundtrip.md)** or type `Next step`.
+- Continue to **[Lab 2.2 — Round-Trip Edit: Command Button & App Branding](02-edit-app-spec-roundtrip.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

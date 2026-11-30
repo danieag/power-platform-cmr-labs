@@ -9,9 +9,15 @@ Add two high-value Power Pages backend capabilities on top of your SPA portal:
 1. **`/add-cloud-flow`** — connect your Section 3 Power Automate flow (`Contoso Service Request Escalation Summary`) so authorized portal users can trigger an escalation summary with CSRF-authenticated client code.
 2. **`/add-ai-webapi`** *(Preview)* — add Power Pages **Data Summarization API** (`POST /_api/summarization/data/v1.0/...`) to render an instant AI-generated executive overview on any Service Request detail view!
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Baseline site upload check (`/deploy-site`):** Ensures `.powerpages-site` exists before registering flow metadata.
+2. **Cloud Flow wiring (`power-pages` `/add-cloud-flow`):** Presents an HTML plan mapping web roles, creates `adx_cloudflowconsumer` metadata YAML, and generates CSRF-authenticated trigger code.
+3. **AI Data Summarization (`/add-ai-webapi` — Preview):** Displays Microsoft's preview disclaimer, validates underlying Web API settings, creates `Summarization/Data/Enable` and `Summarization/prompt/service_request_summary`, and wires the AI summary card into the Service Request detail page.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 7.3`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 7.3` also works as a shortcut).
 
 ```text
 Inside workspaces/contoso-service-portal (environment <YOUR_ENV_ALIAS>, solution <YOUR_SOLUTION_NAME>, prefix <YOUR_PREFIX>):
@@ -38,4 +44,4 @@ Inside workspaces/contoso-service-portal (environment <YOUR_ENV_ALIAS>, solution
 
 ## Next Step
 
-- Continue to **[Lab 7.4 — Security Review, Deploy, Activate & Runtime Test](04-security-review-deploy-and-test.md)** or type `Next step`.
+- Continue to **[Lab 7.4 — Security Review, Deploy, Activate & Runtime Test](04-security-review-deploy-and-test.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

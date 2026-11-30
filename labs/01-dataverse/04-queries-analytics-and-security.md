@@ -9,9 +9,15 @@ Exercise `dv-query` for real FetchXML aggregations and N:N joins over your new
 data, and use `dv-security` to verify your user security role and confirm all
 Dataverse components belong cleanly to `<YOUR_SOLUTION_NAME>`.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Server-side FetchXML analytics (`dv-query`):** Runs `client.query.fetchxml()` aggregations (`GROUP BY`, `SUM`, `AVG`, date filtering) directly in Dataverse instead of pulling raw tables client-side.
+2. **N:N join read (`dv-query`):** Queries the `Authorized Operators` intersect relationship via FetchXML `link-entity` / `$expand` to list contacts assigned to each equipment asset.
+3. **Security & solution audit (`dv-security`):** Checks your current user's security roles and inspects every schema component registered inside `<YOUR_SOLUTION_NAME>`.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 1.4`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 1.4` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the Dataverse dv-query and dv-security skills (read-only) to:
@@ -42,4 +48,4 @@ Present the results as clean summary tables.
 
 ## Next Step
 
-- Section 1 complete! Continue to **[Section 2 · Model-Driven Apps & Generative Pages](../02-model-apps-genpage/README.md)** → **[Lab 2.1 — Build the Operations Console](../02-model-apps-genpage/01-build-operations-console.md)** or type `Next step`.
+- Section 1 complete! Continue to **[Section 2 · Model-Driven Apps & Generative Pages](../02-model-apps-genpage/README.md)** → **[Lab 2.1 — Build the Operations Console](../02-model-apps-genpage/01-build-operations-console.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

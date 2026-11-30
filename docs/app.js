@@ -227,6 +227,7 @@
 
       ${ch.goal ? `<section class="card prose"><h3>Goal</h3>${renderMarkdownBlock(interpolate(ch.goal))}</section>` : ""}
       ${ch.prereq ? `<section class="card prose"><h3>Prerequisites</h3>${renderMarkdownBlock(interpolate(ch.prereq))}</section>` : ""}
+      ${ch.howItWorks ? `<section class="card prose"><h3>How It Works (Step-by-Step &amp; Skills Breakdown)</h3>${renderMarkdownBlock(interpolate(ch.howItWorks))}</section>` : ""}
       ${ch.studioPrep ? `<section class="card callout-warn prose"><h3>One-Time Studio Prep (Before Running the Prompt)</h3>${renderMarkdownBlock(interpolate(ch.studioPrep))}</section>` : ""}
 
       <section class="card prompt-card">

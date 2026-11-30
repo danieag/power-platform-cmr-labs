@@ -12,9 +12,16 @@ table), and add an interactive **inline Dataverse write action** (one-click
 "Advance Status" button on a Service Request) — proving how teams iterate on
 Generative Pages safely without starting over.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Download & edit planning (`model-apps` `/genpage` Edit flow + `genpage-edit-planner`):** Pulls the live page source and config, isolates your exact `## Requested Changes`, and presents an edit plan before touching any code.
+2. **Schema expansion (`RuntimeTypes.ts`):** Adds `<YOUR_PREFIX>_assetcategory` to the generated DataAPI types alongside your existing tables.
+3. **Targeted UI + write action:** Adds the Asset Category condition breakdown, the 180-day Warranty Risk Watchlist, and an inline **Advance Status** DataAPI update button using exact typed Choice values.
+4. **Redeploy & verify:** Publishes the updated page back into **Contoso Operations Console** while keeping existing filters, `WhoAmI`, and D3.js charts intact.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 2.4`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 2.4` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the model-apps /genpage skill (Edit flow) to update my existing "Fleet Health & SLA Command Center" Generative Page in "Contoso Operations Console":
@@ -47,4 +54,4 @@ Show me the edit plan for approval before modifying and redeploying the page.
 
 ## Next Step
 
-- Section 2 complete! Continue to **[Section 3 · Power Automate](../03-power-automate/README.md)** → **[Lab 3.1 — Discover Environment & Connectors](../03-power-automate/01-discover-environment-and-connectors.md)** or type `Next step`.
+- Section 2 complete! Continue to **[Section 3 · Power Automate](../03-power-automate/README.md)** → **[Lab 3.1 — Discover Environment & Connectors](../03-power-automate/01-discover-environment-and-connectors.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

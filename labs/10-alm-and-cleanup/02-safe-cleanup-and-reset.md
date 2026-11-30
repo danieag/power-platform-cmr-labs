@@ -10,9 +10,15 @@ lab resources so your developer/sandbox environment stays tidy — without ever
 touching your saved connection profile (`%LOCALAPPDATA%\PowerPlatformSetup\`) or
 unrelated apps/solutions.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Read-only teardown inventory (`power-platform-router` + `dv-solution`):** Lists every lab resource across Dataverse, Code Apps, Managed Apps (`/delete-app`), Copilot Studio, and local `workspaces/` without deleting anything yet.
+2. **Reverse-dependency explanation:** Clarifies why deleting an unmanaged solution container alone leaves custom tables and apps behind, and outlines safe reverse-dependency removal order.
+3. **Item-by-item approval:** Removes only items you explicitly confirm while keeping all saved `power-platform-connect` profiles and CLI logins untouched.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Run Lab 10.2` (read-only plan first — nothing is deleted until you explicitly confirm each item).
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 10.2` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup) to prepare a SAFE, READ-ONLY teardown checklist first (do NOT delete anything until I explicitly approve each individual item):

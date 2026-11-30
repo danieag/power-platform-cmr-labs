@@ -10,9 +10,15 @@ Copilot Managed Runtime personal developer environment (`ms auth login`),
 scaffold **Technician Shift Workbench** with `/create-app`, and see it running
 live in the local App Player via `ms app dev`.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Toolchain & auth check (`copilot-managed-runtime` `/create-app`):** Verifies Node `24.11.0+`, Git Credential Manager, `@microsoft/cmr-cli` (`ms`) freshness, and `ms auth status` / `ms auth login` to your personal CMR developer environment.
+2. **Managed App scaffold (`ms app create`):** Initializes a Git-backed React/Vite app (`ms.config.json`) under `workspaces/technician-shift-workbench` implementing the full requested UI upfront.
+3. **Local-dev-first launch (`/dev`):** Starts `ms app dev` and surfaces the live local App Player URL with hot reload (without deploying to cloud yet).
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 6.1`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 6.1` also works as a shortcut).
 
 ```text
 Use the copilot-managed-runtime /create-app skill (using the ms CLI — do NOT substitute Power Apps Code Apps / pa) to scaffold a new Microsoft Managed App named "Technician Shift Workbench" inside workspaces/technician-shift-workbench.
@@ -45,4 +51,4 @@ Requirements:
 
 ## Next Step
 
-- Continue to **[Lab 6.2 — Built-in App State & Local Gateway Testing](02-built-in-state-and-local-gateway.md)** or type `Next step`.
+- Continue to **[Lab 6.2 — Built-in App State & Local Gateway Testing](02-built-in-state-and-local-gateway.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

@@ -11,9 +11,15 @@ case-sensitive `Webapi/<table>/fields`, never wildcard `*`), and then run
 **`/audit-permissions`** to generate a deterministic **1–5 scored HTML audit
 report** across security, usability, and correctness!
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Web roles (`power-pages` `/create-webroles`):** Creates least-privilege web roles (separating Authenticated Service Partners from Anonymous visitors).
+2. **Least-privilege Web API (`/integrate-webapi`):** Queries exact Dataverse column LogicalNames, writes explicit `Webapi/<table>/fields` site settings (never `*`), generates Table Permissions YAML, and wires CSRF-protected React services.
+3. **Deterministic permission grading (`/audit-permissions`):** Compares actual frontend code against YAML permissions and Dataverse metadata, outputting a reproducible 1–5 scored HTML audit report across 3 categories (9 dimensions).
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 7.2`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 7.2` also works as a shortcut).
 
 ```text
 Inside workspaces/contoso-service-portal (environment <YOUR_ENV_ALIAS>, solution <YOUR_SOLUTION_NAME>, prefix <YOUR_PREFIX>), run the Power Pages data & security integration workflow:
@@ -43,4 +49,4 @@ Inside workspaces/contoso-service-portal (environment <YOUR_ENV_ALIAS>, solution
 
 ## Next Step
 
-- Continue to **[Lab 7.3 — Wire Cloud Flow & AI Data Summarization](03-cloud-flow-and-ai-summarization.md)** or type `Next step`.
+- Continue to **[Lab 7.3 — Wire Cloud Flow & AI Data Summarization](03-cloud-flow-and-ai-summarization.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

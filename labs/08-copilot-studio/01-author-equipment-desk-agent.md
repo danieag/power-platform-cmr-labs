@@ -12,9 +12,14 @@ triage equipment issues, explains warranty & cost-approval thresholds (> 1,000
 requires approval justification), and connects to your Dataverse / operational
 tools.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **MCP environment binding (`copilot-studio` MCP):** Verifies `copilot_studio_status` and binds your environment directly via `copilot_studio_select_environment` (no local `agent.mcs.yml` clone needed).
+2. **Cloud draft authoring (`agent-authoring`):** Uses `discover_resources` to inspect real tools/connections, authors instructions enforcing Contoso's > 1,000 approval rule, and saves a revision-protected **draft** agent without publishing prematurely.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 8.1`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 8.1` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active Copilot Studio MCP setup), verify copilot_studio_status and select <YOUR_ENV_ALIAS>'s EnvironmentId automatically with copilot_studio_select_environment, then use the Copilot Studio MCP agent-authoring skill (MCP-first cloud authoring — do NOT try to clone classic agent.mcs.yml files) to create a saved draft agent named "Contoso Equipment Desk Agent":
@@ -41,4 +46,4 @@ Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, o
 
 ## Next Step
 
-- Continue to **[Lab 8.2 — Plan & Author a Copilot Studio Workflow](02-design-and-author-workflow.md)** or type `Next step`.
+- Continue to **[Lab 8.2 — Plan & Author a Copilot Studio Workflow](02-design-and-author-workflow.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

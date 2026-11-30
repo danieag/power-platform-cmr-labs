@@ -20,6 +20,15 @@ the exact same lab Dataverse tables.
 - `copilot-managed-runtime` *(from `microsoft/Copilot-Managed-Runtime` — requires Git with Credential Manager, **Node.js 24.11.0+**, and `@microsoft/cmr-cli` (`ms`))*
 - **Standalone capable:** works completely standalone with `/state` and M365 connectors even if you skipped Section 1!
 
+## Skills You'll Test in This Section
+
+| Installed Skill | What It Does Behind the Scenes |
+| --- | --- |
+| `/create-app`, `/dev` | Validates Node `24.11.0+`, Git Credential Manager, and `@microsoft/cmr-cli` (`ms`), scaffolds a React/Vite Managed App (`ms app create`), and launches live local dev (`ms app dev` + App Player). |
+| `/state` | Checks `ms feature status --name state --json` while signed in, defines typed NoSQL collections via `ms project state`, generates TypeScript clients, and enables `copilotManagedRuntime({ devMode: 'localGateway' })`. |
+| `/list-connectors`, `/add-dataverse`, `/add-office365-users` | Inspects org DLP allow/block status, binds existing Dataverse tables (`shared_commondataserviceforapps`, table mode — never creates tables), and adds Office 365 Users action bindings. |
+| `/deploy`, `/play`, `/share`, `/share-link`, `/list-apps` | Syncs Git (`add`/`commit`/`push`), ships to cloud via `ms app deploy`, opens live URL (`ms app play`), inspects inventory, and manages JIT tenant share links (`create`, `list`, `revoke`). |
+
 ## Chapters
 
 | Chapter | Topic | Time | Skills Exercised |
@@ -31,4 +40,4 @@ the exact same lab Dataverse tables.
 
 ---
 
-Start with **[Lab 6.1 — Sign In, Scaffold & Run Local App Player](01-scaffold-and-local-dev.md)** or type `Run Lab 6.1`.
+Open **[Lab 6.1 — Sign In, Scaffold & Run Local App Player](01-scaffold-and-local-dev.md)** to read the full step breakdown and copy its prompt into your agent.

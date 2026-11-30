@@ -205,7 +205,14 @@ Check the repo root for `.lab-state.json`:
 ### 2. Run the Selected Chapter
 
 1. Read the target chapter Markdown file completely.
-2. Check its **Prerequisites / Required Plugins** section:
+2. **Surface the Markdown guide for the learner:**
+   - When entering a new Section, share a clickable link to the Section's
+     `README.md` AND the active chapter's `.md` guide so the learner can open it
+     beside chat to see what each step does and which installed skills are used.
+   - If the host exposes an `editor` canvas (`open_canvas` with
+     `canvasId: "editor"`), you may open the active chapter `.md` file in the
+     side panel (without blocking progress if unavailable).
+3. Check its **Prerequisites / Required Plugins** section:
    - Missing **`power-platform-router` / `power-platform-connect`** is NEVER a
      blocker — if `routingMode` is already `"custom-or-direct"` (or the user
      chose **Continue anyway**), use their existing custom router or active
@@ -214,24 +221,49 @@ Check the repo root for `.lab-state.json`:
      Section 2 or `canvas-apps` in Section 4) is missing, tell the user clearly
      and point them to `danieag/power-platform-cmr-setup` rather than
      improvising an unsupported workaround.
-3. Take the chapter's **Copy Prompt** block and substitute:
+4. Take the chapter's **Copy Prompt** block and substitute:
    - `<YOUR_ENV_ALIAS>` -> `envAlias`
    - `<YOUR_SOLUTION_NAME>` -> `solutionName`
    - `<YOUR_PREFIX>` -> `publisherPrefix`
-4. If `power-platform-router` is installed, load it first; otherwise use the
+5. If `power-platform-router` is installed, load it first; otherwise use the
    learner's active custom router or CLI/MCP environment bindings for
    `envAlias`. Then execute the chapter through the **installed official product
    skill(s)** listed in the chapter.
-5. Follow the chapter's **Verify It Worked** checklist and report concrete,
+6. Follow the chapter's **Verify It Worked** checklist and report concrete,
    observed outcomes only.
 
-### 3. Advance & Hand Off to the Next Chapter
+### 3. Advance & Hand Off with the FULL Personalized Prompt (Never Opaque `Next step`)
 
 Only after the chapter's verification succeeds:
 
 1. Update `.lab-state.json` (append the chapter ID to `completedChapters` and
    set `currentChapter` to the next chapter ID).
-2. Summarize what was built/verified in 2–4 bullets.
-3. Show the **Next Step** link and a clean copyable fenced prompt block for the
-   next chapter (either `Next step` if continuing in the same repo session, or
-   the pre-filled full prompt if they prefer starting a fresh chat!).
+2. Summarize what was built/verified in 2–4 concise bullets.
+3. **Present the next chapter transparently so the learner learns real prompt craft:**
+   - Share a clickable Markdown link to the **next chapter's `.md` guide** (and
+     to the next **Section `README.md`** when crossing into a new section) and
+     invite the learner to click/open it to review what each step does and which
+     installed skills run.
+   - Give a 1–2 sentence preview of what the next chapter builds and which
+     official skill(s) it exercises.
+   - **Print the FULL, personalized Copy Prompt** from the next chapter's
+     `## Copy Prompt` block inside a fenced ` ```text ` code block — with
+     `<YOUR_ENV_ALIAS>`, `<YOUR_SOLUTION_NAME>`, and `<YOUR_PREFIX>` already
+     replaced from `.lab-state.json`!
+   - **Do NOT print a bare `Next step` code block as the primary handoff.** The
+     learner should always see and copy the real prompt (which works both in
+     this chat and in a fresh session). Keep accepting `"Next step"` or
+     `"Run Lab X.Y"` only as convenience shortcuts if the user types them.
+
+### 4. Fast-Track Unmanaged Starter Solution Option (After Lab 0.1)
+
+After Lab 0.1 confirms the target environment, briefly offer learners two paths:
+- **Path A — Build from Scratch (recommended when testing the Dataverse plugin):**
+  Continue to Lab 0.2 and Section 1 (`Labs 1.1–1.4`).
+- **Path B — Fast-Track Starter Solution (jump straight to Apps & Flows):**
+  Check `assets/starter-solution/` — if `ContosoEquipmentHub_Starter_Unmanaged.zip`
+  is present, offer to import it (with approval) via `pac solution import`, set
+  `solutionName: "ContosoEquipmentHub"` and `publisherPrefix: "clab"` in
+  `.lab-state.json`, seed `assets/sample-data/*.csv` (Lab 1.3), and jump straight
+  into Section 2, 3, 4, 5, 6, or 7! (See `assets/starter-solution/README.md` for
+  creating or exporting the starter zip once.)

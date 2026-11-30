@@ -16,9 +16,15 @@ performance, process variants, root-cause drivers, and cohort comparisons.
 - `process-intelligence` plugin enabled (requires Git, Node.js, Azure CLI).
 - At least one ingested Process Mining process/view in `<YOUR_ENV_ALIAS>` (or any environment you select). *(If you don't have a Process Mining dataset yet, upload a sample event log in Power Automate → Process Mining first, or skip directly to Section 10.)*
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Process discovery (`process-intelligence` `/setup` + `/investigate-process`):** Connects read-only to your Process Mining environment and lets you choose an ingested process/view.
+2. **Specialist routing (`/analyze-performance`, `/analyze-variants`, `/analyze-drivers`, `/compare-cohorts`):** Freezes baseline filters, builds separately labeled comparison filters, and tests rework/bottleneck hypotheses.
+3. **Disciplined evidence reporting:** Labels every finding strictly as `observation`, `supported-within-scope`, `contradicted`, or `inconclusive` — never overstating correlation as causation.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Run Lab 9.4`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 9.4` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the process-intelligence plugin (/setup if not yet initialized, followed by /investigate-process):
@@ -44,4 +50,4 @@ Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, o
 
 ## Next Step
 
-- Continue to **[Section 10 · ALM Export & Cleanup](../10-alm-and-cleanup/README.md)** → **[Lab 10.1 — Solution Audit, Export & Unpack](../10-alm-and-cleanup/01-solution-audit-export-and-unpack.md)** or type `Next step`.
+- Continue to **[Section 10 · ALM Export & Cleanup](../10-alm-and-cleanup/README.md)** → **[Lab 10.1 — Solution Audit, Export & Unpack](../10-alm-and-cleanup/01-solution-audit-export-and-unpack.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

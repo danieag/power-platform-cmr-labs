@@ -90,6 +90,7 @@ foreach ($secDir in $sectionDirs) {
         $promptText = Get-FirstCodeBlock -Text $copySection
 
         $goal = Get-SectionContent -Markdown $raw -Heading 'Goal'
+        $howItWorks = Get-SectionContent -Markdown $raw -Heading 'How It Works (Step-by-Step & Skills Breakdown)'
         $prereq = Get-SectionContent -Markdown $raw -Heading 'Prerequisites'
         $studioPrep = Get-SectionContent -Markdown $raw -Heading 'One-Time Studio Prep (Before Running the Prompt)'
         $expect = Get-SectionContent -Markdown $raw -Heading 'What to Expect & Approvals'
@@ -115,6 +116,7 @@ foreach ($secDir in $sectionDirs) {
             mode         = if ($modeMatch.Success) { $modeMatch.Groups[1].Value.Trim() } else { "" }
             skills       = if ($skillsMatch.Success) { $skillsMatch.Groups[1].Value.Trim() } else { "" }
             goal         = $goal
+            howItWorks   = $howItWorks
             prereq       = $prereq
             studioPrep   = $studioPrep
             prompt       = $promptText

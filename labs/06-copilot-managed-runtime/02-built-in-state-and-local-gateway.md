@@ -11,9 +11,15 @@ define a typed `ShiftCheckItem` collection via `ms project state` CLI commands,
 generate the TypeScript client (`ms project state generate-code`), enable
 `devMode: 'localGateway'` in `vite.config.ts`, and verify persistence locally!
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Signed-in feature gate (`copilot-managed-runtime` `/state`):** Verifies `ms auth status`, then evaluates `ms feature status --name state --json` (halting cleanly with connector recommendations if disabled in your org).
+2. **CLI-driven schema & codegen:** Defines the `ShiftCheckItem` collection exclusively via `ms project state` commands (never hand-editing schema JSON) and runs `ms project state generate-code`.
+3. **Local gateway wiring (`vite.config.ts`):** Configures `copilotManagedRuntime({ devMode: 'localGateway' })` via `@microsoft/cmr-apps-vite-plugin@^1.0.0` so built-in NoSQL persistence works locally across browser refreshes.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 6.2`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 6.2` also works as a shortcut).
 
 ```text
 Inside workspaces/technician-shift-workbench, use the copilot-managed-runtime /state skill:
@@ -44,4 +50,4 @@ Inside workspaces/technician-shift-workbench, use the copilot-managed-runtime /s
 
 ## Next Step
 
-- Continue to **[Lab 6.3 — Connector Policy Check, Dataverse & M365 Users](03-connect-dataverse-and-m365.md)** or type `Next step`.
+- Continue to **[Lab 6.3 — Connector Policy Check, Dataverse & M365 Users](03-connect-dataverse-and-m365.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

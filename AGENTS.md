@@ -73,9 +73,13 @@ copyable prompt. Whenever the user sends a short lab-navigation prompt—such as
    gitignored) so the lab documentation repo stays clean.
 7. **After each verified chapter:** update `.lab-state.json`, report what was
    verified, and present both:
-   - The link to the next chapter markdown file, and
-   - A short copyable next-step prompt (`Next step` or the full next chapter's
-     prompt pre-filled with the learner's environment and solution).
+   - Clickable Markdown link(s) to open the next chapter's guide (and Section
+     `README.md` when starting a new section) so the learner can read what each
+     step does and which installed skills are exercised, and
+   - The **full, personalized copyable prompt** for the next chapter (pre-filled
+     with the learner's exact environment, solution, and prefix — **never** a
+     bare opaque `Next step` box as the main handoff!) so the learner sees and
+     learns the real prompt and can paste it here or in a fresh session.
 
 ## Maintaining this repository
 

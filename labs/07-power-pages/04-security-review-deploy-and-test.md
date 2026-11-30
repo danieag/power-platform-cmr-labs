@@ -11,9 +11,15 @@ PAC CLI deployment (`/deploy-site`), portal activation (`/activate-site`), and
 automated Playwright browser crawling & `/_api/` runtime verification
 (`/test-site`).
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Pre-deploy security review (`power-pages` `/scan-code`, `/security-review`):** Statically scans SPA code, dependencies, and portal settings before upload.
+2. **Upload & provisioning (`/deploy-site`, `/activate-site`):** Builds and uploads the SPA via PAC CLI (with explicit consent before any environment setting change) and activates the live Power Pages URL.
+3. **Automated runtime crawl (`/test-site`):** Uses Playwright read-only to crawl pages, pause for interactive sign-in if needed, verify `/_api/` network responses, and output a categorized test report.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 7.4`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 7.4` also works as a shortcut).
 
 ```text
 Inside workspaces/contoso-service-portal (environment <YOUR_ENV_ALIAS>, solution <YOUR_SOLUTION_NAME>):
@@ -42,4 +48,4 @@ Inside workspaces/contoso-service-portal (environment <YOUR_ENV_ALIAS>, solution
 
 ## Next Step
 
-- Section 7 complete! Continue to **[Section 8 · Copilot Studio](../08-copilot-studio/README.md)** → **[Lab 8.1 — Author the Equipment Desk Agent](../08-copilot-studio/01-author-equipment-desk-agent.md)** or type `Next step`.
+- Section 7 complete! Continue to **[Section 8 · Copilot Studio](../08-copilot-studio/README.md)** → **[Lab 8.1 — Author the Equipment Desk Agent](../08-copilot-studio/01-author-equipment-desk-agent.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

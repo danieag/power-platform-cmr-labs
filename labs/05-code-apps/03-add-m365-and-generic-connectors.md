@@ -12,9 +12,15 @@ and **Microsoft Teams** (`/add-teams`) for real-world escalation actions, and
 use the generic **`/add-connector`** fallback (for example **Office 365 Users**
 to show the signed-in operator's profile and manager).
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Connection discovery (`code-apps-preview` `/list-connections`):** Lists active connections in `<YOUR_ENV_ALIAS>` before wiring new connectors.
+2. **Dedicated M365 skills (`/add-office365`, `/add-teams`):** Runs `pa app add data-source` with CLI 1.3+ inline connection support to add Outlook dispatch email and Teams channel escalation UI actions.
+3. **Generic connector fallback (`/add-connector` / `/add-datasource`):** Demonstrates adding a connector without a dedicated skill (`shared_office365users`) to display the signed-in operator's profile in the header.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 5.3`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 5.3` also works as a shortcut).
 
 ```text
 Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>), showcase the Code Apps connector skills step by step:
@@ -46,4 +52,4 @@ Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>), show
 
 ## Next Step
 
-- Continue to **[Lab 5.4 — AI & Agent Integration: Work IQ & Copilot Studio](04-add-workiq-and-copilot-studio.md)** or type `Next step`.
+- Continue to **[Lab 5.4 — AI & Agent Integration: Work IQ & Copilot Studio](04-add-workiq-and-copilot-studio.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

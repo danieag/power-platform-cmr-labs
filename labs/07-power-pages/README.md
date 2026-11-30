@@ -18,6 +18,15 @@ If you skipped Section 1, `/setup-datamodel` + `/add-sample-data` in the
 `power-pages` plugin can create and seed the Dataverse tables directly from
 `assets/sample-data/standalone-seed-schema.json`.
 
+## Skills You'll Test in This Section
+
+| Installed Skill | What It Does Behind the Scenes |
+| --- | --- |
+| `/create-site`, `/setup-solution` | Scaffolds a React SPA Power Pages site with live local preview (`scaffold-status.json`), visual Playwright critique, per-page git checkpoints, and links site metadata to your existing unmanaged solution. |
+| `/create-webroles`, `/integrate-webapi`, `/audit-permissions` | Configures least-privilege web roles, exact case-sensitive `Webapi/<table>/fields` (zero `*` wildcards), CSRF-safe client code, and generates a deterministic 1–5 scored HTML permission audit report (3 categories / 9 dimensions). |
+| `/add-cloud-flow`, `/add-ai-webapi` | Registers Power Automate flows (`adx_cloudflowconsumer`) with role-scoped CSRF triggers and integrates the preview Power Pages **Data Summarization API** (`Summarization/*` site settings). |
+| `/scan-code`, `/security-review`, `/deploy-site`, `/activate-site`, `/test-site` | Runs static security scanning, uploads & provisions the live portal via PAC CLI, and crawls pages + `/_api/` network responses with Playwright. |
+
 ## Chapters
 
 | Chapter | Topic | Time | Skills Exercised |
@@ -29,4 +38,4 @@ If you skipped Section 1, `/setup-datamodel` + `/add-sample-data` in the
 
 ---
 
-Start with **[Lab 7.1 — Scaffold SPA Portal & Package in Solution](01-scaffold-portal-and-solution.md)** or type `Run Lab 7.1`.
+Open **[Lab 7.1 — Scaffold SPA Portal & Package in Solution](01-scaffold-portal-and-solution.md)** to read the full step breakdown and copy its prompt into your agent.

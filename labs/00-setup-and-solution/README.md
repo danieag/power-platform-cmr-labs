@@ -37,6 +37,23 @@ in time** only when you reach a section that uses them:
 | **Managed Runtime CLI (`ms`)** | Section 6 (`copilot-managed-runtime`) | `ms auth login` in Lab 6.1 |
 | **Workload MCPs** | Section 3 (FlowAgent), Section 4 (Canvas Studio tab), Section 8 (Copilot Studio) | Host-managed sign-in when you open that section |
 
+## Two Ways to Set Up Your Lab Tables (Path A vs. Path B)
+
+After **Lab 0.1** confirms your target environment, choose the pace that fits
+your goal:
+
+- **Path A — Full Build (Tests the Dataverse plugin):** Complete **Lab 0.2** and
+  **[Section 1 · Dataverse](../01-dataverse/README.md)** (`Labs 1.1–1.4`) to
+  build the publisher, unmanaged solution, 4 custom tables, relationships,
+  alternate keys, and sample data hands-on with `dv-solution`, `dv-metadata`,
+  `dv-data`, `dv-query`, and `dv-security`.
+- **Path B — Fast-Track Starter Solution (~2 min):** Import the pre-built
+  unmanaged starter solution (see
+  [`assets/starter-solution/README.md`](../../assets/starter-solution/README.md))
+  and seed the CSVs in Lab 1.3 — then jump straight into **Model-Driven Apps +
+  Generative Pages**, **Power Automate**, **Canvas Apps**, **Code Apps**,
+  **Copilot Managed Runtime**, or **Power Pages**!
+
 ## Chapters
 
 | Chapter | Topic | Time | Skills Exercised |
@@ -46,4 +63,4 @@ in time** only when you reach a section that uses them:
 
 ---
 
-Start with **[Lab 0.1 — Preflight & Verify Saved Environment](01-preflight-and-environment.md)** or type `Start lab`.
+Open **[Lab 0.1 — Pick Your Target Environment & Quick Preflight](01-preflight-and-environment.md)** to read the step breakdown and copy its prompt, or type `Start lab`.

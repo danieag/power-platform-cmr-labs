@@ -10,9 +10,15 @@ it to your saved environment `<YOUR_ENV_ALIAS>` via `power-platform-router`,
 browse existing flows and connections, and inspect exact Dataverse connector
 operation schemas (`get_connector` + `get_operation_details`) before authoring.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Identity & environment binding (`power-automate` `/route-environments`):** Calls FlowAgent MCP `whoami` and activates your target environment via `set_current_env` without making you browse an environment picker.
+2. **Paginated flow & connection discovery (`/browse-flows`):** Follows cursors on `list_flows` and checks `list_connections` to report which Dataverse, Outlook, and Teams connections are already `Connected`.
+3. **Live operation schema lookup (`get_connector` + `get_operation_details`):** Inspects the exact Dataverse `OpenApiConnection` action IDs and parameter contracts so Lab 3.2 never guesses field names.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 3.1`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 3.1` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the power-automate /route-environments and /browse-flows skills (read-only) to:
@@ -40,4 +46,4 @@ Summarize what connections are already Connected vs. what needs a connection bef
 
 ## Next Step
 
-- Continue to **[Lab 3.2 — Build, Validate & Publish an Escalation Flow](02-build-and-publish-escalation-flow.md)** or type `Next step`.
+- Continue to **[Lab 3.2 — Build, Validate & Publish an Escalation Flow](02-build-and-publish-escalation-flow.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

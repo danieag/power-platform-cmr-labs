@@ -12,9 +12,15 @@ Cloud Flow, Canvas App, Power Pages site, PCF control), export both unmanaged
 and managed `.zip` artifacts under `workspaces/alm-export/`, and unpack the
 solution with `pac solution unpack` into clean git-ready XML/source files.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Solution component audit (`dataverse` `dv-solution` + `pac`):** Queries and groups every component accumulated inside `<YOUR_SOLUTION_NAME>` across all completed sections, while contrasting externally hosted apps (Section 5 Code App & Section 6 Managed App).
+2. **Dual ALM export (`pac solution export`):** Exports both unmanaged and managed `.zip` packages into gitignored `workspaces/alm-export/`.
+3. **Source-control unpack (`pac solution unpack`):** Unpacks the unmanaged archive into clean, inspectable XML folders (`Entities/`, `AppModules/`, `Workflows/`).
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 10.1`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 10.1` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the Dataverse dv-solution skill (and PAC CLI):
@@ -44,4 +50,4 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using pow
 
 ## Next Step
 
-- Continue to **[Lab 10.2 — Optional Safe Teardown & Environment Reset](02-safe-cleanup-and-reset.md)** (only if you want to clean up your sandbox) or type `Next step`.
+- Continue to **[Lab 10.2 — Optional Safe Teardown & Environment Reset](02-safe-cleanup-and-reset.md)** (only if you want to clean up your sandbox) — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

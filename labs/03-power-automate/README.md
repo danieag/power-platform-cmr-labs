@@ -15,6 +15,15 @@ agent in Lab 3.2 to query standard Dataverse `accounts` or run a pure Compose +
 notification flow so you can still test validation, surgical edits, backups, and
 failed-run diagnosis end to end.
 
+## Skills You'll Test in This Section
+
+| Installed Skill | What It Does Behind the Scenes |
+| --- | --- |
+| `/route-environments`, `/browse-flows` | Verifies FlowAgent MCP identity (`whoami`), selects your target environment, lists flows with pagination cursors, checks active connections, and inspects real connector operation schemas (`get_connector`, `get_operation_details`). |
+| `/create-flow` | Enforces modern `OpenApiConnection` definitions (`$authentication` + `$connections`), validates with `validate_flow` and `preflight_flow`, creates in `Stopped` state, and enables via `publish_flow` only after approval. |
+| `/manage-flows` & `edit_flow` | Runs flows live with `run_flow (wait: true)`, previews targeted JSON diffs (`preview_update`), edits one branch surgically without rewriting the whole flow, and maintains rollback backups (`list_backups`, `restore_backup`). |
+| `/debug-flow`, `/diagnose-flow` | Runs `diagnose_run` + `get_run_actions` + `get_run_action_content`, maps the `runAfter` dependency graph, separates **Root Failures** from **Cascading Skips**, and applies surgical repairs. |
+
 ## Chapters
 
 | Chapter | Topic | Time | Skills Exercised |
@@ -26,4 +35,4 @@ failed-run diagnosis end to end.
 
 ---
 
-Start with **[Lab 3.1 — Discover Environment, Connections & Operations](01-discover-environment-and-connectors.md)** or type `Run Lab 3.1`.
+Open **[Lab 3.1 — Discover Environment, Connections & Operations](01-discover-environment-and-connectors.md)** to read the full step breakdown and copy its prompt into your agent.

@@ -44,36 +44,47 @@ At minimum, install:
 
 ## How to Run These Labs
 
-### Option A — Guided Mode Inside Your AI Agent (Fastest)
+### Option A — Open the Repo in Your AI Agent (Recommended)
 
 1. Clone or download this repository and open/attach the folder in **GitHub
    Copilot** (desktop app, VS Code, or CLI) or **Claude Code**.
-2. Type one short prompt:
+2. Type:
 
 ```text
 Start lab
 ```
 
-The bundled workspace skill (`lab-navigator`) walks you through Section 0,
-saves your chosen environment alias, publisher prefix, and solution name into a
-local gitignored `.lab-state.json`, delegates all real work to your installed
-Power Platform / CMR plugins, and after each chapter lets you type:
+The bundled workspace skill (`lab-navigator`) runs Lab 0.1 to pick your target
+environment, links you to each section & chapter **Markdown guide** so you can
+read what each step does and which installed skills run, and after every chapter
+gives you the **full, personalized prompt** (pre-filled with your exact
+environment, solution, and prefix) to copy and paste — either right in the same
+chat or in a fresh session! *(You can also open any chapter `.md` file directly
+and copy its prompt block yourself.)*
 
-```text
-Next step
-```
+### Option B — Fast-Track Starter Solution (Skip Building Dataverse Tables)
 
-*(You can also jump directly to any chapter with `Run Lab 2.3`, `Run Lab 5.1`,
-or check progress with `Lab status`.)*
+Want to jump straight into **Model-Driven Apps + Generative Pages**, **Power
+Automate**, **Canvas Apps**, **Code Apps**, **Managed Apps**, or **Power
+Pages** without spending ~10 minutes creating the 4 Dataverse tables from
+scratch?
 
-### Option B — Copy & Paste Prompts from GitHub or the Interactive Portal
+- **Path A (Full Build — includes Dataverse plugin test):** Complete **Section
+  0 + Section 1** (`Labs 1.1–1.4`) to test `dv-metadata`, `dv-data`, `dv-query`,
+  and `dv-security`.
+- **Path B (Fast-Track Starter — ~2 min):** Follow
+  [`assets/starter-solution/README.md`](assets/starter-solution/README.md) to
+  import the unmanaged starter solution (`ContosoEquipmentHub`) + seed the
+  sample CSVs, then jump directly to Section 2, 3, 4, 5, 6, or 7!
 
-- Browse any chapter below on GitHub and click the **Copy** icon in the
-  top-right corner of its **Copy Prompt** box.
-- Or open **`docs/index.html`** (locally in your browser, or via GitHub Pages
-  when enabled), enter your **Environment Alias**, **Solution Name**, and
-  **Publisher Prefix** once in the top bar, and every **Copy Prompt** button
-  across all 40 chapters updates automatically with zero placeholder editing.
+### Option C — Interactive Web Portal (Copy Pre-Filled Prompts in Browser)
+
+- Open the live interactive portal at
+  **[danieag.github.io/power-platform-cmr-labs](https://danieag.github.io/power-platform-cmr-labs/)**
+  *(or open `docs/index.html` locally)*, enter your **Environment Alias**,
+  **Solution Name**, and **Publisher Prefix** once in the top bar, and every
+  **Copy Prompt** button across all 40 chapters updates automatically with zero
+  placeholder editing.
 
 ---
 

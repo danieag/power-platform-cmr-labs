@@ -17,6 +17,15 @@ If you skipped Section 1, you can still run Labs 4.1, 4.3, and 4.4 using
 in-memory sample data (or connect any existing Dataverse/SharePoint table in
 Lab 4.2).
 
+## Skills You'll Test in This Section
+
+| Installed Skill | What It Does Behind the Scenes |
+| --- | --- |
+| `/configure-canvas-mcp` | Parses `ENV_ID`, `APP_ID`, and `ENVIRONMENT_CATEGORY` from your open Power Apps Studio URL and connects the `.NET 10` Canvas Authoring MCP server to your live coauthoring tab. |
+| `/add-data-source` | Guides you through adding Dataverse tables inside Power Apps Studio's Data panel (since coding agents cannot add Canvas connections programmatically) and verifies live schemas via `list_data_sources` + `get_data_source_schema`. |
+| `/canvas-app` (CREATE) | Syncs into a clean `.pa.yaml`-only directory (`sync_canvas`), runs 5 staged design specialists (`functionality` → `screens` → `layout` → `discovery` → `builder`), and compiles live into Studio (`compile_canvas`). |
+| `/canvas-app` (EDIT) | Pulls fresh YAML state, selects Direct/Partitioned/Planned edits while preserving control names and live bindings, and runs `check_accessibility` and `check_app` diagnostics. |
+
 ## Chapters
 
 | Chapter | Topic | Time | Skills Exercised |
@@ -28,4 +37,4 @@ Lab 4.2).
 
 ---
 
-Start with **[Lab 4.1 — Create Solution Canvas App & Connect MCP](01-create-app-and-connect-coauthoring.md)** or type `Run Lab 4.1`.
+Open **[Lab 4.1 — Create Solution Canvas App & Connect MCP](01-create-app-and-connect-coauthoring.md)** to read the full step breakdown and copy its prompt into your agent.

@@ -71,7 +71,7 @@ $chapterFiles = Get-ChildItem -LiteralPath (Join-Path $RepoRoot 'labs') -Recurse
 foreach ($cf in $chapterFiles) {
     $rel = $cf.FullName.Substring($RepoRoot.Length).TrimStart('\','/')
     $text = Get-Content -LiteralPath $cf.FullName -Raw -Encoding UTF8
-    foreach ($req in @('## Goal', '## Copy Prompt', '## What to Expect & Approvals', '## Verify It Worked')) {
+    foreach ($req in @('## Goal', '## How It Works (Step-by-Step & Skills Breakdown)', '## Copy Prompt', '## What to Expect & Approvals', '## Verify It Worked')) {
         if ($text -notmatch ("(?m)^" + [regex]::Escape($req))) {
             Add-Failure "Missing '$req' heading in $rel"
         }

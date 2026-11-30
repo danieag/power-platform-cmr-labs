@@ -10,9 +10,15 @@ Digest Workflow**, inspect real **Copilot Credits** consumption and capacity
 with **`testing-and-credits`**, and (optionally) publish your agent so it can
 be called straight from your Section 5 Power Apps Code App (`/add-mcscopilot`)!
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Draft preview & workflow testing (`copilot-studio` MCP `testing-and-credits`):** Runs 3 realistic conversation tests against the draft agent and executes a live test payload against the workflow.
+2. **Copilot Credits inspection (`get_consumption`):** Reports real Copilot Credits usage and capacity honestly without claiming zero consumption.
+3. **Optional publish (`agent-authoring`):** Publishes the agent only if you approve — immediately unlocking `/add-mcscopilot` inside your Section 5 Power Apps Code App.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 8.3`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 8.3` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the Copilot Studio MCP testing-and-credits skill on "Contoso Equipment Desk Agent" and "Equipment Triage Digest Workflow":
@@ -41,4 +47,4 @@ Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, o
 
 ## Next Step
 
-- Section 8 complete! Explore **[Section 9 · Pro-Dev & Preview Deep Dives](../09-pro-dev-deep-dives/README.md)** (PCF, MCP Apps, Native Mobile, Process Intelligence) or finish up with **[Section 10 · ALM Export & Cleanup](../10-alm-and-cleanup/README.md)** — or type `Next step`.
+- Section 8 complete! Explore **[Section 9 · Pro-Dev & Preview Deep Dives](../09-pro-dev-deep-dives/README.md)** (PCF, MCP Apps, Native Mobile, Process Intelligence) or finish up with **[Section 10 · ALM Export & Cleanup](../10-alm-and-cleanup/README.md)** — — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

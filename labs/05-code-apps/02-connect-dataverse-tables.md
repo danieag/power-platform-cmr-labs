@@ -11,9 +11,15 @@ generated TypeScript models and services (`src/generated/models/*` &
 `src/generated/services/*`), and build an interactive React Fleet & Service
 Requests dashboard with live CRUD.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Existing-table codegen (`code-apps-preview` `/add-dataverse`):** Runs `pa app add data-source --connector dataverse --table ...` for all 4 lab tables without duplicating schema.
+2. **Generated TypeScript inspection:** Reviews `src/generated/models/*Model.ts` and `src/generated/services/*Service.ts` for exact Choice enums, lookup fields, and formatted values.
+3. **React CRUD UI & build gate:** Builds a responsive Fleet & Service Requests dashboard wired to live `getAll`/`create`/`update` service calls and validates `npm run build`.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 5.2`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 5.2` also works as a shortcut).
 
 ```text
 Inside workspaces/contoso-equipment-codeapp (connected to <YOUR_ENV_ALIAS>, solution <YOUR_SOLUTION_NAME>, prefix <YOUR_PREFIX>), use the code-apps-preview /add-dataverse skill (existing tables path — do NOT create duplicate tables):
@@ -49,4 +55,4 @@ Inside workspaces/contoso-equipment-codeapp (connected to <YOUR_ENV_ALIAS>, solu
 
 ## Next Step
 
-- Continue to **[Lab 5.3 — Connections, Outlook, Teams & Generic Connectors](03-add-m365-and-generic-connectors.md)** or type `Next step`.
+- Continue to **[Lab 5.3 — Connections, Outlook, Teams & Generic Connectors](03-add-m365-and-generic-connectors.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

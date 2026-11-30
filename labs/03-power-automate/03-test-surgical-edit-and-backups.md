@@ -10,9 +10,15 @@ Run your published flow end to end with `/manage-flows` (`run_flow` with
 + `preview_update` — modifying only one branch without rewriting the whole
 definition), and inspect FlowAgent's automatic backup trail (`list_backups`).
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Live run-and-wait test (`power-automate` `/manage-flows`):** Executes `run_flow` with `wait: true` and prints run duration, per-action status, and the Compose digest output.
+2. **Surgical diff preview & edit (`preview_update` + `edit_flow`):** Modifies only the targeted classification branch (`CRITICAL_BUDGET` vs `STANDARD_REVIEW`) without rewriting unrelated flow actions.
+3. **Automatic backup & health check (`list_backups` + `get_run_history`):** Confirms FlowAgent saved a pre-edit rollback snapshot and verifies a 100% pass rate on the re-run.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 3.3`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 3.3` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the power-automate /manage-flows skill and FlowAgent editing tools on "Contoso Service Request Escalation Summary":
@@ -39,4 +45,4 @@ Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, o
 
 ## Next Step
 
-- Continue to **[Lab 3.4 — Break It, Diagnose Root Cause & Repair](04-break-diagnose-and-repair-flow.md)** or type `Next step`.
+- Continue to **[Lab 3.4 — Break It, Diagnose Root Cause & Repair](04-break-diagnose-and-repair-flow.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

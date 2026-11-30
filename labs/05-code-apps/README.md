@@ -19,6 +19,16 @@ If you skipped Section 1, `/add-dataverse` in Lab 5.2 can either create the
 tables from `assets/sample-data/standalone-seed-schema.json` or bind to standard
 `account` / `contact` tables so you can still exercise every Code App skill.
 
+## Skills You'll Test in This Section
+
+| Installed Skill | What It Does Behind the Scenes |
+| --- | --- |
+| `/create-code-app` | Scaffolds official React/Vite template via `npx degit`, installs project-local `@microsoft/power-apps-cli@^1.3.0` (`pa`), initializes `power.config.json`, runs baseline `pa app push`, and creates `memory-bank.md`. |
+| `/add-dataverse` | Runs `pa app add data-source --connector dataverse --table ...` to generate typed TypeScript `*Model.ts` and `*Service.ts` CRUD clients for your existing lab Dataverse tables. |
+| `/list-connections`, `/add-datasource`, `/add-office365`, `/add-teams`, `/add-connector` | Discovers environment connections, wires dedicated M365 connectors (`office365`, `teams`) via inline connection resolution (`PA_INLINE_CONNECTIONS=yes`), and shows the generic `/add-connector` path (`shared_office365users`). |
+| `/add-workiq`, `/add-mcscopilot` | Adds **Work IQ Copilot MCP** (`shared_a365copilotchatmcp`) with a stateless-tolerant JSON-RPC `McpSession` wrapper, and optionally wires **Microsoft Copilot Studio** (`microsoftcopilotstudio`) to invoke your Section 8 agent. |
+| `/deploy` | Validates `npm run build` (blocking deploy on TypeScript errors) and pushes production bundles via `pa app push`. |
+
 ## Chapters
 
 | Chapter | Topic | Time | Skills Exercised |
@@ -31,4 +41,4 @@ tables from `assets/sample-data/standalone-seed-schema.json` or bind to standard
 
 ---
 
-Start with **[Lab 5.1 — Scaffold, Initialize & Baseline Push](01-scaffold-init-and-baseline-push.md)** or type `Run Lab 5.1`.
+Open **[Lab 5.1 — Scaffold, Initialize & Baseline Push](01-scaffold-init-and-baseline-push.md)** to read the full step breakdown and copy its prompt into your agent.

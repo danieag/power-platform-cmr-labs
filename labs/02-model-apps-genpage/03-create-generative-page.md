@@ -11,9 +11,16 @@ Fluent UI v9 + D3.js) inside your existing **Contoso Operations Console**
 Model-Driven App — bound via generated `RuntimeTypes` (`DataAPI`) to your exact
 Dataverse tables **plus** the built-in Dataverse `WhoAmI` function.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Discovery & manifest setup (`model-apps` `/genpage` + `genpage-planner`):** Validates PAC CLI (`> 2.10.0`) & Node 22+, locates your existing tables and **Contoso Operations Console**, and initializes `package.json` + `genpage.d.ts` in `workspaces/fleet-command-center`.
+2. **Built-in Dataverse function binding (`genpage-customapi-builder`):** Discovers and wires the built-in `WhoAmI` Dataverse function into `actions.json` for personalized operator context.
+3. **Type-safe code generation (`RuntimeTypes.ts` + `genpage-page-builder`):** Generates a single-file **React 17 + TypeScript + Fluent UI v9 + D3.js** `.tsx` page bound via `DataAPI` to `Equipment Asset`, `Service Request`, and `Site Location`.
+4. **Deploy & sitemap registration:** Publishes the Generative Page straight into **Contoso Operations Console** inside `<YOUR_SOLUTION_NAME>`.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 2.3`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 2.3` also works as a shortcut).
 
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the model-apps /genpage skill (Create flow, working directory under workspaces/fleet-command-center) to create and deploy a new Generative Page named "Fleet Health & SLA Command Center" inside my existing "Contoso Operations Console" Model-Driven App in solution <YOUR_SOLUTION_NAME>.
@@ -53,4 +60,4 @@ Data & UI requirements:
 
 ## Next Step
 
-- Continue to **[Lab 2.4 — Edit the Generative Page to Add Specific Data & Actions](04-edit-generative-page-data.md)** or type `Next step`.
+- Continue to **[Lab 2.4 — Edit the Generative Page to Add Specific Data & Actions](04-edit-generative-page-data.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

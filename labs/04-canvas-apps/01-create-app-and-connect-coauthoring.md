@@ -17,9 +17,15 @@ to your live browser session using `/configure-canvas-mcp`.
 4. In Power Apps Studio, open **Settings → Updates → New** (or **Preview**), turn **Coauthoring** **On**, and click **Save** (`Ctrl+S`) so the URL receives its `app-id=...` query parameter.
 5. **Keep this browser tab open** and copy the full Studio URL from the browser address bar.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Studio coauthoring setup (manual prep):** Creates `Contoso Field Check-In` inside `<YOUR_SOLUTION_NAME>`, enables **Settings → Updates → Coauthoring**, and saves once so Power Apps Studio assigns an `app-id`.
+2. **URL parsing (`canvas-apps` `/configure-canvas-mcp`):** Extracts `ENV_ID`, `APP_ID`, and `ENVIRONMENT_CATEGORY` from your open Studio URL.
+3. **Live MCP handshake (`canvas-authoring/connect`):** Connects the `.NET 10` Canvas Authoring MCP server to your open Studio tab (handling account-match recovery with `force_account_select` if HTTP 404 occurs).
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 4.1` (and paste your Studio URL when asked).
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 4.1` also works as a shortcut).
 
 ```text
 Use the canvas-apps /configure-canvas-mcp skill to connect the Canvas Authoring MCP server to my open Power Apps Studio coauthoring session for "Contoso Field Check-In" (created inside solution <YOUR_SOLUTION_NAME>).
@@ -44,4 +50,4 @@ Ask me for my Studio URL, extract ENV_ID, APP_ID, and ENVIRONMENT_CATEGORY, call
 
 ## Next Step
 
-- Continue to **[Lab 4.2 — Bind Lab Dataverse Tables in Studio](02-bind-dataverse-tables.md)** or type `Next step`.
+- Continue to **[Lab 4.2 — Bind Lab Dataverse Tables in Studio](02-bind-dataverse-tables.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

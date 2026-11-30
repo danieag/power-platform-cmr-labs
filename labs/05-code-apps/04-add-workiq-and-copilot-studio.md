@@ -10,9 +10,15 @@ Equipment Portal** using the two newest AI skills in `code-apps-preview`:
 - **`/add-workiq`** — connects **Work IQ Copilot MCP** (`shared_a365copilotchatmcp`) with the skill's production `McpSession` JSON-RPC wrapper so technicians can ask natural-language M365 questions across org emails, documents, and chats.
 - **`/add-mcscopilot`** *(optional / pairs with Section 8)* — connects the **Microsoft Copilot Studio** connector (`microsoftcopilotstudio`) so the app can invoke a published Copilot Studio agent directly.
 
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Work IQ Copilot Search (`code-apps-preview` `/add-workiq`):** Adds `shared_a365copilotchatmcp`, generates `WorkIQCopilotMCPService`, and implements the stateless-tolerant JSON-RPC `McpSession` wrapper (omitting `Mcp-Session-Id` on `initialize` and retrying automatically) behind an **Ask Work IQ** panel.
+2. **Copilot Studio integration (`/add-mcscopilot`, optional):** Adds the `microsoftcopilotstudio` connector so the React Code App can send prompts to your Section 8 **Contoso Equipment Desk Agent**.
+3. **Build verification:** Validates clean TypeScript compilation with `npm run build` and updates `memory-bank.md`.
+
 ## Copy Prompt
 
-> **Shortcut (inside this repo):** type `Next step` or `Run Lab 5.4`.
+> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 5.4` also works as a shortcut).
 
 ```text
 Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>), add AI & agent capabilities using the code-apps-preview AI skills:
@@ -40,4 +46,4 @@ Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>), add 
 
 ## Next Step
 
-- Continue to **[Lab 5.5 — Production Build, Deploy & Cross-App Verification](05-deploy-and-verify-end-to-end.md)** or type `Next step`.
+- Continue to **[Lab 5.5 — Production Build, Deploy & Cross-App Verification](05-deploy-and-verify-end-to-end.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).
