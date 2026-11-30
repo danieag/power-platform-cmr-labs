@@ -31,13 +31,14 @@ Run a lightweight, non-blocking preflight to pick my target lab environment <YOU
 2. Check for existing saved environments (from power-platform-router, my own custom router/registry, or existing pac auth list profiles).
    - If I am not signed into PAC CLI yet (or want a different account), ask for my sign-in email and run pac auth create --deviceCode, displaying BOTH the login URL (https://microsoft.com/devicelogin) and the exact device code directly inside your question so I can sign in and confirm.
 3. List ALL environments available to my signed-in account (for example via pac env list) with the environment Type shown right next to each name — e.g., "Contoso Demo (Trial)", "My Dev (Developer)", "Lab Env (Sandbox)", "Default (Default)". Allow Developer, Sandbox, Trial / Subscription-based Trial, and Default environments freely; block only Production environments as a safety guardrail.
-4. Select my chosen environment (pac env select when using PAC CLI), summarize briefly what CLIs/MCPs are already active (without forcing extra logins up front — later sections will handle Azure CLI or specific MCP sign-ins just in time), save envAlias, environmentUrl, environmentId, and routingMode to local gitignored .lab-state.json, and show me Lab 0.2.
+4. Select my chosen environment (pac env select when using PAC CLI), summarize briefly what CLIs/MCPs are already active (without forcing extra logins up front — later sections will handle Azure CLI or specific MCP sign-ins just in time), save envAlias, environmentUrl, environmentId, and routingMode to local gitignored .lab-state.json, and stop here to show me Lab 0.2 (do NOT ask for solution name or publisher prefix yet — Lab 0.2 will query existing publishers & solutions in this environment first).
 ```
 
 ## What to Expect & Approvals
 
 - **Soft check, never a hard block:** missing `power-platform-router` / `power-platform-connect` shows a brief recommendation and lets you **Continue anyway** immediately.
 - **Environment-type guardrail (Production only):** every accessible environment appears with its `(Type)` label (`Developer`, `Sandbox`, `Trial`, `SubscriptionBasedTrial`, `Default`, `Production`). You can freely pick any non-Production environment (including Trial/demo tenants); only `Production` is blocked.
+- **One clean step at a time:** Lab 0.1 only picks and connects your environment; Lab 0.2 automatically queries existing publishers/prefixes and unmanaged solutions in that environment before asking you to pick or create one.
 - **Just-in-time sign-in:** getting PAC CLI connected to your chosen environment is enough to move straight into Lab 0.2 — you won't be forced to sign into Azure CLI, `pa`, `ms`, or optional MCPs until you reach a section that actually needs them.
 
 ## Verify It Worked

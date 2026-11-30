@@ -34,9 +34,16 @@ copyable prompt. Whenever the user sends a short lab-navigation prompt—such as
      - Do not force up-front login to every CLI/MCP in Lab 0.1; let individual
        later chapters sign into Azure CLI, Dataverse CLI/MCP, `pa`, `ms`, or
        specific MCPs just in time when needed.
-     - Save the learner's chosen environment, custom publisher prefix (never
-       `new`), and single unmanaged solution name (default:
-       `ContosoEquipmentHub`) to gitignored `.lab-state.json`.
+     - Keep **Lab 0.1** focused strictly on selecting and saving the target
+       environment (`envAlias`, `environmentUrl`, `environmentId`, `routingMode`)
+       in gitignored `.lab-state.json`.
+     - In **Lab 0.2**, query the selected environment **first** for existing
+       custom publishers (with prefixes) and existing unmanaged solutions, then
+       present **clickable choices** (`Create new solution: ContosoEquipmentHub`,
+       existing unmanaged solutions, existing publishers, or `Create new
+       publisher: Contoso Lab (prefix: clab_)` / custom on the spot) — never
+       use a bare text field with `"Default: ContosoEquipmentHub"` placeholder
+       text that tricks learners into typing `Default`.
    - If present, read `envAlias`, `environmentUrl`, `environmentId`,
      `solutionName`, `publisherPrefix`, `routingMode`, and `completedChapters`
      from `.lab-state.json` and substitute `<YOUR_ENV_ALIAS>`,

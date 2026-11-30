@@ -5,30 +5,35 @@
 
 ## Goal
 
-Discover existing non-Microsoft publishers in your chosen environment, choose
-(or create) **one custom publisher** with a clean 2–8 character prefix (never
-`new`), and create **one unmanaged Dataverse solution** (`<YOUR_SOLUTION_NAME>`,
-default `ContosoEquipmentHub`) that every Dataverse-backed chapter in this lab
-will build inside.
+Automatically discover the **existing custom publishers (and their prefixes)**
+and **existing unmanaged solutions** in your selected environment first, then
+let you either pick an existing publisher/solution **or create a brand-new
+publisher and unmanaged solution (`ContosoEquipmentHub`) on the spot** — without
+ever falling into the built-in `Default` solution or `new_` prefix trap.
 
 ## Copy Prompt
 
 > **Shortcut (inside this repo):** type `Next step` or `Run Lab 0.2`.
 
 ```text
-Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the Dataverse dv-solution skill (or PAC CLI if the dataverse plugin is not installed) to:
-1. List existing non-Microsoft publishers and visible unmanaged solutions in <YOUR_ENV_ALIAS>.
-2. Ask me to confirm whether to reuse an existing custom publisher or create a new publisher named "Contoso Lab" with prefix <YOUR_PREFIX> (never use "new").
-3. After my approval, create the unmanaged Dataverse solution "<YOUR_SOLUTION_NAME>" (Display Name: "Contoso Equipment Hub", version 1.0.0.0) linked to that publisher — or confirm it if it already exists.
-4. Save solutionName and publisherPrefix into local gitignored .lab-state.json (and do not touch any tracked repo files).
-When verified, confirm the publisher prefix and solution unique name, and show me the next step (Lab 1.1).
+Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the Dataverse dv-solution skill (or Dataverse MCP / CLI / PAC CLI if the dataverse plugin is not installed) to:
+1. First query <YOUR_ENV_ALIAS> read-only to automatically list:
+   - All existing custom non-Microsoft publishers with their exact Display Name and customization prefix (excluding MicrosoftCorporation, Microsoftdynamic, none, and new).
+   - All existing visible unmanaged solutions (excluding Default, Active, Basic, and Cr* system containers).
+2. Present me clickable choices (NOT a free-text placeholder saying "Default: ContosoEquipmentHub"):
+   - For Publisher: clickable options for each discovered existing publisher (showing "<FriendlyName> (prefix: <prefix>_)"), PLUS "Create new publisher: Contoso Lab (prefix: clab_)", PLUS a custom option to create my own publisher name & 2-8 character prefix on the spot (never "new").
+   - For Solution: clickable option #1 "Create new unmanaged solution: ContosoEquipmentHub" (recommended), PLUS clickable options for any discovered existing unmanaged solutions, PLUS a custom option to type a new solution unique name on the spot. (Never target the built-in Dataverse "Default" solution.)
+3. After my explicit approval, create the new publisher and/or unmanaged solution on the spot if I chose to create new (or verify the existing one I chose), and save solutionName, publisherName, and publisherPrefix into local gitignored .lab-state.json.
+When verified, confirm the active publisher prefix and solution unique name, and show me the next step (Lab 1.1).
 ```
 
 ## What to Expect & Approvals
 
-- `dv-solution` **always** queries existing publishers first and stops to ask you to confirm the prefix — because publisher prefixes are permanent on every table and column created under them.
-- You will approve creating the publisher (if new) and the unmanaged solution before any write occurs.
-- If you did not install the optional `dataverse` plugin during setup, the agent can create the publisher and solution via `pac` or guide you to create them in `make.powerapps.com` before continuing to Section 2+.
+- The agent queries your environment **first** so you see every existing custom publisher (with its exact prefix) and unmanaged solution before choosing — zero guesswork!
+- You can pick an existing publisher in one click **or** create a brand-new publisher (`Contoso Lab` / `clab_` or your own custom name & prefix) on the spot.
+- You can pick **`Create new unmanaged solution: ContosoEquipmentHub`** in one click (no confusing `"Default: ..."` text placeholder!) or select/name another unmanaged solution.
+- You will approve any publisher or solution creation before a write occurs.
+- If you did not install the optional `dataverse` plugin during setup, the agent can inspect/create via Dataverse MCP, `pac`, or guide you in `make.powerapps.com` before continuing to Section 2+.
 
 ## Verify It Worked
 

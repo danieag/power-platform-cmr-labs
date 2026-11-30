@@ -66,7 +66,37 @@ work is performed by the learner's installed official plugin skills**.
      5. Select the chosen environment (`pac env select --environment <id-or-url>`
         when using PAC CLI) and save non-sensitive `envAlias`,
         `environmentUrl`, `environmentId`, and `routingMode` into local
-        gitignored `.lab-state.json`.
+        gitignored `.lab-state.json`. **Stop Lab 0.1 there — do NOT ask blind
+        free-text questions for solution name or publisher prefix during Lab 0.1**
+        (Lab 0.2 queries live existing publishers and unmanaged solutions first
+        so the learner picks from real clickable choices!).
+   - **Lab 0.2 publisher & solution picker UX rules (CRITICAL):**
+     1. Always query the chosen environment **first** (read-only via Dataverse
+        MCP `read_query`, `dataverse` CLI, Python SDK, or `pac solution list`)
+        to discover:
+        - Existing custom non-Microsoft **publishers** with their exact
+          `friendlyname` and `customizationprefix` (excluding `MicrosoftCorporation`,
+          `Microsoftdynamic`, `none`, and `new`).
+        - Existing visible **unmanaged solutions** (excluding `Default`,
+          `Active`, `Basic`, and system `Cr*` containers).
+     2. Present **clickable choices** (`enum`/`oneOf`), **NEVER** a bare
+        free-text field with `default: "ContosoEquipmentHub"` (in Copilot's UI
+        that renders gray text `"Default: ContosoEquipmentHub"`, tricking users
+        into typing `"Default"`!).
+        - **Publisher question:** list each discovered existing publisher
+          (`Reuse existing: <FriendlyName> (prefix: <prefix>_)`) PLUS
+          `Create new publisher: Contoso Lab (prefix: clab_)` PLUS a freeform
+          option to create another custom publisher/prefix on the spot.
+        - **Solution question:** put `Create new solution: ContosoEquipmentHub`
+          as the first clickable choice, followed by any discovered existing
+          custom unmanaged solutions (`Reuse existing: <FriendlyName> (<UniqueName>)`),
+          plus a freeform option to enter a different custom solution name.
+        - If a user ever types `"default"` or `"use default"`, interpret it as
+          wanting the recommended lab solution **`ContosoEquipmentHub`** (never
+          the built-in Dataverse `Default` solution) and confirm before creating.
+     3. Create the new publisher and/or new unmanaged solution on the spot once
+        approved, then save `solutionName`, `publisherName`, and
+        `publisherPrefix` into `.lab-state.json`.
    - **Just-in-time auth for other tools:** Once PAC CLI is connected to the
      chosen environment, do NOT force up-front sign-in to every other tool in
      Lab 0.1. Briefly note what is already signed in and let individual
