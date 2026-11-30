@@ -1,0 +1,27 @@
+# Local lab state & personal progress (never commit environment/account details)
+.lab-state.json
+.lab-progress.md
+.env
+.env.*
+
+# Local generated lab app workspaces
+workspaces/
+scratch/
+*.zip
+
+# Node / Python / .NET build outputs if learners build inside this folder
+node_modules/
+dist/
+build/
+.vite/
+.expo/
+__pycache__/
+*.pyc
+.venv/
+bin/
+obj/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/settings.json

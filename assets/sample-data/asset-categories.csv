@@ -1,0 +1,6 @@
+category_code,name,description,default_inspection_days
+CAT-DIAG,Diagnostic Instruments,Portable electrical and thermal diagnostic meters,90
+CAT-SAFE,Safety & Monitoring,Gas detectors air monitors and calibration kits,30
+CAT-PUMP,Industrial Pumps,High-pressure transfer and vacuum service pumps,60
+CAT-NET,Field Networking,Ruggedized cellular routers and telemetry gateways,180
+CAT-LIFT,Lifting & Rigging,Calibrated hoists torque wrenches and load cells,45

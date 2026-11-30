@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Power Platform &amp; CMR Hands-On Skills Labs</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">PP</div>
+      <div>
+        <h1>Power Platform &amp; CMR Skills Labs</h1>
+        <p class="subtitle">Contoso Equipment &amp; Service Hub · Copy personalized prompts &amp; auto-advance step by step</p>
+      </div>
+    </div>
+    <div class="personalizer" aria-label="Prompt Personalizer">
+      <label class="field">
+        <span>Environment Alias</span>
+        <input id="envAlias" type="text" placeholder="my-lab-env" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span>Solution Name</span>
+        <input id="solutionName" type="text" placeholder="ContosoEquipmentHub" autocomplete="off" />
+      </label>
+      <label class="field field-sm">
+        <span>Prefix</span>
+        <input id="publisherPrefix" type="text" placeholder="clab" maxlength="8" autocomplete="off" />
+      </label>
+      <div class="progress-pill" title="Completed chapters stored locally in this browser">
+        <span id="progressText">0 / 0 done</span>
+        <div class="progress-bar"><div id="progressFill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="filter-bar">
+        <input id="searchInput" type="search" placeholder="Filter chapters or skills..." aria-label="Filter chapters or skills" />
+        <div class="track-tabs" role="tablist">
+          <button class="track-btn active" data-track="all" type="button">All</button>
+          <button class="track-btn" data-track="Core" type="button">Core</button>
+          <button class="track-btn" data-track="Extended" type="button">Extended</button>
+          <button class="track-btn" data-track="Deep Dive" type="button">Deep Dive</button>
+        </div>
+      </div>
+      <nav id="navTree" class="nav-tree" aria-label="Lab Chapters"></nav>
+      <div class="sidebar-footer">
+        <a id="setupLink" href="https://github.com/danieag/power-platform-cmr-setup" target="_blank" rel="noopener">Prerequisites Setup Repo ↗</a>
+        <button id="resetProgressBtn" class="link-btn" type="button">Reset progress</button>
+      </div>
+    </aside>
+
+    <main id="chapterView" class="content" aria-live="polite"></main>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="labs-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

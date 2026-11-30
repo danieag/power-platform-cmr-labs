@@ -1,0 +1,13 @@
+asset_tag,name,category_code,site_code,status,condition_score,purchase_cost,warranty_expiry
+EQ-1001,Fluke Ti480 Thermal Camera,CAT-DIAG,SITE-OSL,Active,92,8450,2027-06-30
+EQ-1002,Drager X-am 8000 Gas Detector,CAT-SAFE,SITE-OSL,Needs Service,54,3200,2027-01-15
+EQ-1003,Grundfos HydroJet Pump 4B,CAT-PUMP,SITE-STO,Active,81,6100,2027-02-10
+EQ-1004,Sierra RV55 Telemetry Gateway,CAT-NET,SITE-STO,Active,88,1250,2028-04-01
+EQ-1005,Kito 2-Ton Electric Chain Hoist,CAT-LIFT,SITE-AMS,Under Repair,38,4900,2026-12-20
+EQ-1006,Keysight FieldFox RF Analyzer,CAT-DIAG,SITE-AMS,Active,95,12400,2028-09-15
+EQ-1007,MSA Altair 5X Multi-Gas Monitor,CAT-SAFE,SITE-MUN,Needs Service,49,2750,2027-01-28
+EQ-1008,Edwards RV12 Vacuum Pump,CAT-PUMP,SITE-MUN,Active,76,4300,2027-08-31
+EQ-1009,Cradlepoint IBR1700 Field Router,CAT-NET,SITE-SEA,Active,90,1850,2028-03-20
+EQ-1010,Norbar Digital Torque Calibrator,CAT-LIFT,SITE-SEA,Needs Service,61,3650,2027-01-05
+EQ-1011,Fluke 1587 Insulation Multimeter,CAT-DIAG,SITE-OSL,Active,85,1490,2027-11-12
+EQ-1012,Drager Pac 8500 Single-Gas Unit,CAT-SAFE,SITE-AMS,Retired,22,890,2026-08-01

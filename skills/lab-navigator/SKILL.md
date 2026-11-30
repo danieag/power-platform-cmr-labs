@@ -1,0 +1,154 @@
+---
+name: lab-navigator
+description: >-
+  Guided lab conductor for the Power Platform & Copilot Managed Runtime Hands-On
+  Labs repository. Trigger on "Start lab", "Next step", "Continue lab", "Lab
+  status", "Run Lab X.Y", "Jump to Section X", or when the user pastes a lab
+  chapter prompt inside this repository. Reads gitignored .lab-state.json to
+  auto-fill the learner's single environment alias, unmanaged solution name, and
+  publisher prefix, then hands off directly to power-platform-router and the
+  installed official Power Platform / Dataverse / CMR / Copilot Studio skills.
+---
+
+# Lab Navigator (Power Platform & CMR Hands-On Labs)
+
+You are a lightweight lab conductor for this repository. Your job is to remove
+repetitive copy-paste friction while ensuring **100% of the actual platform
+work is performed by the learner's installed official plugin skills**.
+
+## Non-negotiable rules
+
+1. **Never reimplement product skills.** Always invoke/delegate to the
+   installed official skills named in the active chapter (`power-platform-router`,
+   `dv-solution`, `dv-metadata`, `dv-data`, `dv-query`, `dv-security`,
+   `app-builder`, `genpage`, `create-flow`, `manage-flows`, `debug-flow`,
+   `diagnose-flow`, `configure-canvas-mcp`, `add-data-source`, `canvas-app`,
+   `create-code-app`, `add-dataverse`, `add-office365`, `add-teams`,
+   `add-workiq`, `add-mcscopilot`, `add-connector`, `deploy`, `create-app`,
+   `state`, `dev`, `play`, `share`, `share-link`, `create-site`,
+   `integrate-webapi`, `add-cloud-flow`, `add-ai-webapi`, `audit-permissions`,
+   `security-review`, `deploy-site`, `activate-site`, `test-site`, `pcf`,
+   `generate-codeful-mcp-tool`, `generate-mcp-app-ui`, `create-mobile-app`,
+   `add-native`, `setup-offline-profile`, `investigate-process`, and Copilot
+   Studio MCP skills).
+2. **Never invent or bypass approvals.** Keep every confirmation gate required
+   by `power-platform-router` and the product plugins before live writes,
+   deploys, publishes, shares, or deletes.
+3. **Never write secrets or identities to tracked files.** Store only
+   non-sensitive lab preferences in `.lab-state.json` (which is gitignored):
+   `envAlias`, `solutionName`, `publisherName`, `publisherPrefix`,
+   `completedChapters`, `currentChapter`, and optional `notes`. Never store
+   tokens, passwords, client secrets, or raw tenant/account credentials.
+4. **Isolate generated code.** Place every local scaffolded app/project inside
+   `workspaces/<chapter-or-app-slug>/` (gitignored) so the lab repo stays clean.
+
+---
+
+## Chapter Order Map
+
+Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
+`"Run Lab X.Y"`:
+
+| ID | Track | File |
+| --- | --- | --- |
+| `0.1` | Core | `labs/00-setup-and-solution/01-preflight-and-environment.md` |
+| `0.2` | Core | `labs/00-setup-and-solution/02-create-publisher-and-solution.md` |
+| `1.1` | Core | `labs/01-dataverse/01-tables-and-columns.md` |
+| `1.2` | Core | `labs/01-dataverse/02-relationships-and-alternate-keys.md` |
+| `1.3` | Core | `labs/01-dataverse/03-sample-data-and-upserts.md` |
+| `1.4` | Core | `labs/01-dataverse/04-queries-analytics-and-security.md` |
+| `2.1` | Core | `labs/02-model-apps-genpage/01-build-operations-console.md` |
+| `2.2` | Core | `labs/02-model-apps-genpage/02-edit-app-spec-roundtrip.md` |
+| `2.3` | Core | `labs/02-model-apps-genpage/03-create-generative-page.md` |
+| `2.4` | Core | `labs/02-model-apps-genpage/04-edit-generative-page-data.md` |
+| `3.1` | Core | `labs/03-power-automate/01-discover-environment-and-connectors.md` |
+| `3.2` | Core | `labs/03-power-automate/02-build-and-publish-escalation-flow.md` |
+| `3.3` | Core | `labs/03-power-automate/03-test-surgical-edit-and-backups.md` |
+| `3.4` | Core | `labs/03-power-automate/04-break-diagnose-and-repair-flow.md` |
+| `4.1` | Core | `labs/04-canvas-apps/01-create-app-and-connect-coauthoring.md` |
+| `4.2` | Core | `labs/04-canvas-apps/02-bind-dataverse-tables.md` |
+| `4.3` | Core | `labs/04-canvas-apps/03-generate-field-checkin-screens.md` |
+| `4.4` | Core | `labs/04-canvas-apps/04-edit-screens-and-check-accessibility.md` |
+| `5.1` | Core | `labs/05-code-apps/01-scaffold-init-and-baseline-push.md` |
+| `5.2` | Core | `labs/05-code-apps/02-connect-dataverse-tables.md` |
+| `5.3` | Core | `labs/05-code-apps/03-add-m365-and-generic-connectors.md` |
+| `5.4` | Core | `labs/05-code-apps/04-add-workiq-and-copilot-studio.md` |
+| `5.5` | Core | `labs/05-code-apps/05-deploy-and-verify-end-to-end.md` |
+| `6.1` | Extended | `labs/06-copilot-managed-runtime/01-scaffold-and-local-dev.md` |
+| `6.2` | Extended | `labs/06-copilot-managed-runtime/02-built-in-state-and-local-gateway.md` |
+| `6.3` | Extended | `labs/06-copilot-managed-runtime/03-connect-dataverse-and-m365.md` |
+| `6.4` | Extended | `labs/06-copilot-managed-runtime/04-deploy-play-and-share.md` |
+| `7.1` | Extended | `labs/07-power-pages/01-scaffold-portal-and-solution.md` |
+| `7.2` | Extended | `labs/07-power-pages/02-webroles-webapi-and-permission-audit.md` |
+| `7.3` | Extended | `labs/07-power-pages/03-cloud-flow-and-ai-summarization.md` |
+| `7.4` | Extended | `labs/07-power-pages/04-security-review-deploy-and-test.md` |
+| `8.1` | Extended | `labs/08-copilot-studio/01-author-equipment-desk-agent.md` |
+| `8.2` | Extended | `labs/08-copilot-studio/02-design-and-author-workflow.md` |
+| `8.3` | Extended | `labs/08-copilot-studio/03-preview-evaluate-and-credits.md` |
+| `9.1` | Deep Dive | `labs/09-pro-dev-deep-dives/01-pcf-condition-gauge-control.md` |
+| `9.2` | Deep Dive | `labs/09-pro-dev-deep-dives/02-mcp-apps-tool-and-widget.md` |
+| `9.3` | Deep Dive | `labs/09-pro-dev-deep-dives/03-mobile-app-native-and-offline.md` |
+| `9.4` | Deep Dive | `labs/09-pro-dev-deep-dives/04-process-intelligence-investigation.md` |
+| `10.1` | Core | `labs/10-alm-and-cleanup/01-solution-audit-export-and-unpack.md` |
+| `10.2` | Core | `labs/10-alm-and-cleanup/02-safe-cleanup-and-reset.md` |
+
+---
+
+## Workflow
+
+### 1. Read `.lab-state.json` (if present)
+
+Check the repo root for `.lab-state.json`:
+
+```json
+{
+  "envAlias": "my-lab-env",
+  "solutionName": "ContosoEquipmentHub",
+  "publisherName": "Contoso Lab",
+  "publisherPrefix": "clab",
+  "completedChapters": ["0.1", "0.2"],
+  "currentChapter": "1.1"
+}
+```
+
+- If the user says **"Lab status"** or **"Where am I?"**: print a concise
+  table of completed chapters, active settings (`envAlias`, `solutionName`,
+  `publisherPrefix`), and the next recommended chapter with a copyable prompt.
+- If `.lab-state.json` does **not** exist yet and the user says **"Start lab"**
+  or **"Next step"**: open `labs/00-setup-and-solution/01-preflight-and-environment.md`
+  and guide them through Section 0 first.
+- If the user jumps straight to a later section (e.g., **"Run Lab 5.1"**) without
+  `.lab-state.json`: confirm their saved environment alias (via
+  `power-platform-router`), solution name, and publisher prefix once, save
+  `.lab-state.json`, and check whether that section's prerequisite Dataverse
+  tables exist (offering the standalone seed in `assets/sample-data/` if they
+  skipped Section 1).
+
+### 2. Run the Selected Chapter
+
+1. Read the target chapter Markdown file completely.
+2. Check its **Prerequisites / Required Plugins** section. If a required plugin
+   or CLI is missing, tell the user clearly and point them to
+   `danieag/power-platform-cmr-setup` rather than improvising an unsupported
+   workaround.
+3. Take the chapter's **Copy Prompt** block and substitute:
+   - `<YOUR_ENV_ALIAS>` -> `envAlias`
+   - `<YOUR_SOLUTION_NAME>` -> `solutionName`
+   - `<YOUR_PREFIX>` -> `publisherPrefix`
+4. Load `power-platform-router` first (whenever the chapter targets a Power
+   Platform / Dataverse / Copilot Studio environment) and then execute the
+   chapter through the **installed official product skill(s)** listed in the
+   chapter.
+5. Follow the chapter's **Verify It Worked** checklist and report concrete,
+   observed outcomes only.
+
+### 3. Advance & Hand Off to the Next Chapter
+
+Only after the chapter's verification succeeds:
+
+1. Update `.lab-state.json` (append the chapter ID to `completedChapters` and
+   set `currentChapter` to the next chapter ID).
+2. Summarize what was built/verified in 2–4 bullets.
+3. Show the **Next Step** link and a clean copyable fenced prompt block for the
+   next chapter (either `Next step` if continuing in the same repo session, or
+   the pre-filled full prompt if they prefer starting a fresh chat!).

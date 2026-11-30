@@ -1,0 +1,49 @@
+# Lab 5.5 — Production Build, Deploy & Cross-App Verification
+
+> **Section:** 5 · Power Apps Code Apps | **Time:** ~10 min | **Track:** Core | **Mode:** Linked
+> **Plugins & Skills:** `code-apps-preview` (`/deploy`)
+
+## Goal
+
+Use `/deploy` to run a clean production build and push your finished **Contoso
+Equipment Portal** Code App to `<YOUR_ENV_ALIAS>`, then prove full end-to-end
+interoperability by creating a Service Request in the live Code App and seeing
+it immediately inside your Section 2 Model-Driven App, Generative Page, and
+Section 4 Canvas App!
+
+## Copy Prompt
+
+> **Shortcut (inside this repo):** type `Next step` or `Run Lab 5.5`.
+
+```text
+Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>), use the code-apps-preview /deploy skill to:
+1. Read memory-bank.md and confirm the target app name and environmentId in power.config.json.
+2. Run npm run build and verify zero TypeScript or bundler errors (fixing any unused-import TS6133 issues before pushing).
+3. Ask my explicit approval to deploy, then run pa app push and return the live Power Apps play URL.
+4. Give me a quick 3-step live verification script to test Dataverse create/read, Outlook/Teams action, and cross-app visibility in "Contoso Operations Console".
+```
+
+## What to Expect & Approvals
+
+- `/deploy` never deploys a broken build — it halts on TypeScript errors first.
+- After `pa app push` succeeds, open the live play URL in the browser profile signed into `<YOUR_ENV_ALIAS>` and consent to your connected data sources when prompted on first launch.
+
+## Verify It Worked
+
+- [ ] `npm run build` and `pa app push` succeeded cleanly.
+- [ ] Opening the live Code App play URL displays your 12 seeded Equipment Assets, 8 Service Requests, and your Office 365 user profile in the header.
+- [ ] Creating a new Service Request (e.g., `SR-2099 — Code App Live Test`) inside the Code App succeeds and **immediately appears** when you refresh:
+  - **Contoso Operations Console** & **Fleet Health & SLA Command Center** (Section 2), and
+  - **Contoso Field Check-In** Canvas App (Section 4).
+- [ ] Clicking **Send Dispatch Email** sends a real test email to your own address.
+
+## Troubleshooting
+
+- **First-launch connector consent dialog:** Approve Dataverse / Outlook / Teams / Work IQ permissions on the Power Apps player consent screen (normal for first run).
+- **Blank screen after deploy:** Open browser DevTools Console (`F12`) to check for missing environment CORS/connector permissions or an uninitialized lookup column, fix locally, and re-run `/deploy`.
+
+## Next Step
+
+- **Core Apps & Automation Track complete!**
+  - Continue into the Extended Tracks: **[Section 6 · Copilot Managed Runtime (Managed Apps)](../06-copilot-managed-runtime/README.md)** → **[Lab 6.1](../06-copilot-managed-runtime/01-scaffold-and-local-dev.md)**, OR
+  - Jump to **[Section 7 · Power Pages](../07-power-pages/README.md)**, **[Section 8 · Copilot Studio](../08-copilot-studio/README.md)**, **[Section 9 · Pro-Dev Deep Dives](../09-pro-dev-deep-dives/README.md)**, or wrap up with **[Section 10 · ALM Export & Cleanup](../10-alm-and-cleanup/README.md)** — or type `Next step`.

@@ -1,0 +1,38 @@
+# Section 1 · Dataverse: Schema, Relationships, Data & Analytics
+
+Build the shared relational data backbone for **Contoso Equipment & Service
+Hub** inside your single unmanaged solution (`<YOUR_SOLUTION_NAME>`) using the
+official **Dataverse plugin** (`dv-overview`, `dv-metadata`, `dv-data`,
+`dv-query`, `dv-security`).
+
+## Data Model You Will Build
+
+```mermaid
+erDiagram
+    ASSET_CATEGORY ||--o{ EQUIPMENT_ASSET : "categorizes (1:N)"
+    SITE_LOCATION ||--o{ EQUIPMENT_ASSET : "houses (1:N)"
+    EQUIPMENT_ASSET ||--o{ SERVICE_REQUEST : "has requests (1:N)"
+    SITE_LOCATION ||--o{ SERVICE_REQUEST : "reported at (1:N)"
+    EQUIPMENT_ASSET }o--o{ CONTACT : "authorized operators (N:N)"
+```
+
+All four custom tables follow strict **dependency-tier order** (Tier 0 → Tier 1
+→ Tier 2), include **Alternate Keys** for idempotent upserts, and inherit your
+custom publisher prefix (`<YOUR_PREFIX>_`).
+
+## Required Plugin
+
+- `dataverse` *(opt-in plugin from `danieag/power-platform-cmr-setup`)*
+
+## Chapters
+
+| Chapter | Topic | Time | Skills Exercised |
+| --- | --- | --- | --- |
+| [1.1](01-tables-and-columns.md) | Custom Tables, Columns & Choice Sets | ~10 min | `dv-overview`, `dv-metadata` |
+| [1.2](02-relationships-and-alternate-keys.md) | 1:N Lookups, N:N Relationships & Alternate Keys | ~10 min | `dv-metadata` |
+| [1.3](03-sample-data-and-upserts.md) | Seed Realistic Sample Data & Idempotent Upserts | ~10 min | `dv-data` |
+| [1.4](04-queries-analytics-and-security.md) | FetchXML Analytics, Schema Inspection & Security | ~5 min | `dv-query`, `dv-security` |
+
+---
+
+Start with **[Lab 1.1 — Custom Tables, Columns & Choice Sets](01-tables-and-columns.md)** or type `Run Lab 1.1`.

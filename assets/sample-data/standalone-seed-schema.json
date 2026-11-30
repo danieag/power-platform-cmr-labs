@@ -1,0 +1,77 @@
+{
+  "scenario": "Contoso Equipment & Service Hub",
+  "defaultSolutionUniqueName": "ContosoEquipmentHub",
+  "defaultPublisherName": "Contoso Lab",
+  "defaultPublisherPrefix": "clab",
+  "note": "Replace <prefix> with your confirmed publisher prefix (never use 'new').",
+  "tables": [
+    {
+      "tier": 0,
+      "displayName": "Asset Category",
+      "logicalNamePattern": "<prefix>_assetcategory",
+      "primaryNameColumn": "<prefix>_name",
+      "alternateKey": "<prefix>_categorycode",
+      "columns": [
+        { "name": "categorycode", "type": "String", "maxLength": 32, "required": true },
+        { "name": "description", "type": "Memo", "maxLength": 2000 },
+        { "name": "defaultinspectiondays", "type": "Integer", "min": 1, "max": 3650 }
+      ]
+    },
+    {
+      "tier": 0,
+      "displayName": "Site Location",
+      "logicalNamePattern": "<prefix>_sitelocation",
+      "primaryNameColumn": "<prefix>_name",
+      "alternateKey": "<prefix>_sitecode",
+      "columns": [
+        { "name": "sitecode", "type": "String", "maxLength": 32, "required": true },
+        { "name": "city", "type": "String", "maxLength": 100 },
+        { "name": "region", "type": "Choice", "options": ["Nordics", "Western Europe", "Central Europe", "North America"] },
+        { "name": "sitemanageremail", "type": "Email", "maxLength": 200 }
+      ]
+    },
+    {
+      "tier": 1,
+      "displayName": "Equipment Asset",
+      "logicalNamePattern": "<prefix>_equipmentasset",
+      "primaryNameColumn": "<prefix>_name",
+      "alternateKey": "<prefix>_assettag",
+      "columns": [
+        { "name": "assettag", "type": "String", "maxLength": 50, "required": true },
+        { "name": "status", "type": "Choice", "options": ["Active", "Needs Service", "Under Repair", "Retired"] },
+        { "name": "conditionscore", "type": "Integer", "min": 0, "max": 100 },
+        { "name": "purchasecost", "type": "Currency" },
+        { "name": "warrantyexpiry", "type": "DateOnly" }
+      ],
+      "lookups": [
+        { "name": "categoryid", "target": "<prefix>_assetcategory" },
+        { "name": "sitelocationid", "target": "<prefix>_sitelocation" }
+      ],
+      "manyToMany": [
+        { "name": "authorizedoperators", "target": "contact" }
+      ]
+    },
+    {
+      "tier": 2,
+      "displayName": "Service Request",
+      "logicalNamePattern": "<prefix>_servicerequest",
+      "primaryNameColumn": "<prefix>_title",
+      "alternateKey": "<prefix>_requestcode",
+      "columns": [
+        { "name": "requestcode", "type": "String", "maxLength": 50, "required": true },
+        { "name": "priority", "type": "Choice", "options": ["Low", "Medium", "High", "Critical"] },
+        { "name": "requeststatus", "type": "Choice", "options": ["Open", "In Triage", "In Repair", "Resolved"] },
+        { "name": "estimatedcost", "type": "Currency" },
+        { "name": "issuesummary", "type": "Memo", "maxLength": 4000 },
+        { "name": "approvaljustification", "type": "Memo", "maxLength": 2000 },
+        { "name": "resolutionnotes", "type": "Memo", "maxLength": 4000 },
+        { "name": "triagecomplete", "type": "Boolean" },
+        { "name": "repairverified", "type": "Boolean" }
+      ],
+      "lookups": [
+        { "name": "equipmentassetid", "target": "<prefix>_equipmentasset" },
+        { "name": "sitelocationid", "target": "<prefix>_sitelocation" }
+      ]
+    }
+  ]
+}

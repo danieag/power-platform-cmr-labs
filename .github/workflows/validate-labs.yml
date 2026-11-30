@@ -1,0 +1,28 @@
+name: Validate Labs Repository
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Rebuild interactive portal manifest and check for drift
+        shell: pwsh
+        run: |
+          .\scripts\Build-DocsManifest.ps1
+          $diff = git diff -- docs/labs-data.js
+          if ($diff) {
+            Write-Error "docs/labs-data.js is out of date. Run .\scripts\Build-DocsManifest.ps1 and commit the updated file."
+            exit 1
+          }
+
+      - name: Run lab repository validation suite
+        shell: pwsh
+        run: .\scripts\Test-Labs.ps1

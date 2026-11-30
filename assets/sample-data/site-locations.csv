@@ -1,0 +1,6 @@
+site_code,name,city,region,site_manager_email
+SITE-OSL,Oslo Logistics Hub,Oslo,Nordics,oslo.ops@contoso.example
+SITE-STO,Stockholm North Plant,Stockholm,Nordics,stockholm.ops@contoso.example
+SITE-AMS,Amsterdam Port Depot,Amsterdam,Western Europe,amsterdam.ops@contoso.example
+SITE-MUN,Munich Precision Lab,Munich,Central Europe,munich.ops@contoso.example
+SITE-SEA,Seattle Field Center,Seattle,North America,seattle.ops@contoso.example

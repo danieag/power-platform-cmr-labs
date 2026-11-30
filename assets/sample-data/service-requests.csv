@@ -1,0 +1,9 @@
+request_code,title,asset_tag,site_code,priority,request_status,estimated_cost,issue_summary
+SR-2001,O2 sensor drift after cold storage test,EQ-1002,SITE-OSL,Critical,In Triage,1450,Gas detector failed morning bump test; oxygen channel drifting by 1.8%.
+SR-2002,Hoist brake slipping under 1.5T load,EQ-1005,SITE-AMS,Critical,In Repair,2200,Electromagnetic brake engages late during descent check; asset tagged out of service.
+SR-2003,Annual calibration certificate renewal,EQ-1010,SITE-SEA,High,Open,680,Calibration sticker expires next month; needs traceable ISO-17025 lab check.
+SR-2004,Battery pack swelling on multi-gas unit,EQ-1007,SITE-MUN,High,In Triage,1150,Rear battery compartment warm during charging; spare pack required.
+SR-2005,Seal weeping at discharge flange,EQ-1003,SITE-STO,Medium,Open,490,Minor weeping observed after 8-hour shift; schedule mechanical seal kit swap.
+SR-2006,Firmware security patch rollout,EQ-1004,SITE-STO,Low,Open,150,Apply Q4 modem firmware update during next maintenance window.
+SR-2007,Thermal lens protective cap replacement,EQ-1001,SITE-OSL,Low,Resolved,120,Replaced cracked germanium lens cover and verified focus sharpness.
+SR-2008,Vacuum oil change and exhaust filter,EQ-1008,SITE-MUN,Medium,In Repair,340,Routine 500-hour oil flush and mist filter replacement underway.
