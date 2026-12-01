@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Power Platform &amp; CMR Hands-On Skills Labs</title>
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("pp_cmr_labs_theme_v1");
+        const theme = saved === "light" || saved === "dark"
+          ? saved
+          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch {}
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -24,14 +35,18 @@
         <span>Solution Name</span>
         <input id="solutionName" type="text" placeholder="ContosoEquipmentHub" autocomplete="off" />
       </label>
-      <label class="field field-sm">
+      <label class="field field-sm" title="Default: dny (matches the bundled unmanaged starter solution zip)">
         <span>Prefix</span>
-        <input id="publisherPrefix" type="text" placeholder="clab" maxlength="8" autocomplete="off" />
+        <input id="publisherPrefix" type="text" placeholder="dny" maxlength="8" autocomplete="off" />
       </label>
       <div class="progress-pill" title="Completed chapters stored locally in this browser">
         <span id="progressText">0 / 0 done</span>
         <div class="progress-bar"><div id="progressFill"></div></div>
       </div>
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Switch light / dark theme">
+        <span id="themeIcon" class="theme-icon" aria-hidden="true"></span>
+        <span id="themeLabel">Light</span>
+      </button>
     </div>
   </header>
 

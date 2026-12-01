@@ -1,5 +1,9 @@
 (() => {
   const STORAGE_KEY = "pp_cmr_labs_state_v1";
+  const THEME_KEY = "pp_cmr_labs_theme_v1";
+  const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+  const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
   const manifest = window.LABS_MANIFEST;
   if (!manifest || !Array.isArray(manifest.sections)) {
     document.getElementById("chapterView").innerHTML =
@@ -17,7 +21,8 @@
   const defaultState = {
     envAlias: "my-lab-env",
     solutionName: "ContosoEquipmentHub",
-    publisherPrefix: "clab",
+    publisherPrefix: "dny",
+    defaultPrefixV2: true,
     completed: [],
     activeId: allChapters[0] ? allChapters[0].id : "0.1",
     trackFilter: "all",
@@ -28,7 +33,13 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return { ...defaultState };
-      return { ...defaultState, ...JSON.parse(raw) };
+      const parsed = JSON.parse(raw);
+      const merged = { ...defaultState, ...parsed };
+      if (!parsed.defaultPrefixV2 && merged.publisherPrefix === "clab") {
+        merged.publisherPrefix = "dny";
+      }
+      merged.defaultPrefixV2 = true;
+      return merged;
     } catch {
       return { ...defaultState };
     }
@@ -42,6 +53,7 @@
       // Ignore storage quota errors in restricted frames
     }
   }
+  saveState();
 
   const envInput = document.getElementById("envAlias");
   const solInput = document.getElementById("solutionName");
@@ -52,6 +64,50 @@
   const progressText = document.getElementById("progressText");
   const progressFill = document.getElementById("progressFill");
   const toastEl = document.getElementById("toast");
+  const themeToggle = document.getElementById("themeToggle");
+  const themeIcon = document.getElementById("themeIcon");
+  const themeLabel = document.getElementById("themeLabel");
+
+  function getInitialTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === "light" || saved === "dark") return saved;
+    } catch {
+      // Ignore storage restrictions
+    }
+    const attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "light" || attr === "dark") return attr;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+
+  function applyTheme(theme, persist) {
+    const next = theme === "light" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    if (themeToggle && themeIcon && themeLabel) {
+      const isLight = next === "light";
+      themeIcon.innerHTML = isLight ? MOON_SVG : SUN_SVG;
+      themeLabel.textContent = isLight ? "Dark" : "Light";
+      themeToggle.setAttribute("aria-pressed", String(isLight));
+      themeToggle.title = isLight ? "Switch to dark mode" : "Switch to light mode";
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch {
+        // Ignore storage restrictions
+      }
+    }
+  }
+
+  applyTheme(getInitialTheme(), false);
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+      const next = current === "light" ? "dark" : "light";
+      applyTheme(next, true);
+      showToast(next === "light" ? "Switched to light mode" : "Switched to dark mode");
+    });
+  }
 
   envInput.value = state.envAlias;
   solInput.value = state.solutionName;
