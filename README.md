@@ -155,13 +155,16 @@ flowchart TB
 
 ---
 
-## Standalone Seed Data
+## Standalone Seed Data (3 Loading Options)
 
 Want to jump directly into Section 2, 4, 5, 6, 7, or 9 without running Section
-1 first? Use the reference CSVs and schema spec in
-[`assets/sample-data/`](assets/sample-data/standalone-seed-schema.json) — every
-section README explains whether the lab tables are required and gives a 1-step
-seed option.
+1 first? Use the bundled unmanaged starter solution in
+[`assets/starter-solution/`](assets/starter-solution/README.md) plus any of the
+**3 sample-data options** in [`assets/sample-data/README.md`](assets/sample-data/README.md):
+
+1. **Agentic (`dv-data` skill)** — run Lab 1.3 to test the Dataverse plugin end to end.
+2. **One-command CLI script** — run `.\scripts\Seed-SampleData.ps1` (supports both Dataverse CLI and Azure CLI, idempotent via Alternate Keys).
+3. **Manual Maker Portal import** — upload [`ContosoEquipmentHub-SampleData.xlsx`](assets/sample-data/ContosoEquipmentHub-SampleData.xlsx) or the 4 individual CSVs in `make.powerapps.com`.
 
 ---
 

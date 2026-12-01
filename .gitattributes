@@ -7,4 +7,6 @@
 *.html text eol=lf
 *.yml text eol=lf
 *.csv text eol=lf
+*.py text eol=lf
 *.zip binary
+*.xlsx binary

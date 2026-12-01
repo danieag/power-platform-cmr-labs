@@ -118,6 +118,45 @@ foreach ($csvName in @('asset-categories.csv', 'site-locations.csv', 'equipment-
 }
 Add-Pass "All 4 standalone sample CSV files parsed cleanly"
 
+# 5b. Verify multi-sheet Excel sample workbook and Seed-SampleData.ps1 syntax
+$xlsxPath = Join-Path $RepoRoot 'assets\sample-data\ContosoEquipmentHub-SampleData.xlsx'
+if (-not (Test-Path -LiteralPath $xlsxPath)) {
+    Add-Failure "Missing sample workbook: assets/sample-data/ContosoEquipmentHub-SampleData.xlsx"
+} else {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $xZip = [System.IO.Compression.ZipFile]::OpenRead($xlsxPath)
+    try {
+        $wbEntry = $xZip.GetEntry('xl/workbook.xml')
+        if (-not $wbEntry) {
+            Add-Failure "Invalid .xlsx workbook (missing xl/workbook.xml)"
+        } else {
+            $sr = New-Object System.IO.StreamReader($wbEntry.Open(), [System.Text.Encoding]::UTF8)
+            $wbXml = $sr.ReadToEnd(); $sr.Dispose()
+            foreach ($sheet in @('Instructions', '1 - Asset Category', '2 - Site Location', '3 - Equipment Asset', '4 - Service Request')) {
+                if ($wbXml -notlike "*$sheet*") {
+                    Add-Failure "Sample workbook missing sheet: $sheet"
+                }
+            }
+            Add-Pass "ContosoEquipmentHub-SampleData.xlsx verified (5 worksheets)"
+        }
+    } finally {
+        $xZip.Dispose()
+    }
+}
+
+$seedScriptPath = Join-Path $RepoRoot 'scripts\Seed-SampleData.ps1'
+if (-not (Test-Path -LiteralPath $seedScriptPath)) {
+    Add-Failure "Missing scripts/Seed-SampleData.ps1"
+} else {
+    $parseErrors = $null
+    [void][System.Management.Automation.Language.Parser]::ParseFile($seedScriptPath, [ref]$null, [ref]$parseErrors)
+    if ($parseErrors -and $parseErrors.Count -gt 0) {
+        Add-Failure "PowerShell syntax error(s) in scripts/Seed-SampleData.ps1: $($parseErrors[0].Message)"
+    } else {
+        Add-Pass "scripts/Seed-SampleData.ps1 syntax verified"
+    }
+}
+
 # 6. Verify docs/labs-data.js exists and is fresh
 $docsDataPath = Join-Path $RepoRoot 'docs\labs-data.js'
 if (-not (Test-Path -LiteralPath $docsDataPath)) {
@@ -178,7 +217,7 @@ if (-not (Test-Path -LiteralPath $starterZipPath)) {
 }
 
 # 8. Hygiene scan: ensure zero private org URLs, tenant GUIDs, or personal paths leaked in text files
-$binaryExts = @('.zip', '.png', '.webp', '.jpg', '.jpeg', '.gif', '.ico', '.pdf')
+$binaryExts = @('.zip', '.xlsx', '.png', '.webp', '.jpg', '.jpeg', '.gif', '.ico', '.pdf')
 $allTracked = Get-ChildItem -LiteralPath $RepoRoot -Recurse -File |
     Where-Object {
         $_.FullName -notmatch '[\\/](\.git|workspaces|node_modules)[\\/]' -and

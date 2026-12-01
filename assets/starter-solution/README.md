@@ -45,6 +45,22 @@ the interactive web portal top bar.)*
 
 ---
 
+## Next: Load the 30 Demo Records (3 Options)
+
+Once the starter solution is imported and its 4 Alternate Keys are `Active`,
+populate the 4 tables using whichever option you prefer (see
+[`assets/sample-data/README.md`](../sample-data/README.md) for full details):
+
+1. **Option 1 — Agentic (`dv-data` skill):** Run [Lab 1.3](../../labs/01-dataverse/03-sample-data-and-upserts.md).
+2. **Option 2 — One-command CLI script (~15 sec):**
+   ```powershell
+   .\scripts\Seed-SampleData.ps1 -EnvironmentUrl "https://<your-org>.crm.dynamics.com" -Prefix "dny" -CheckOnly
+   .\scripts\Seed-SampleData.ps1 -EnvironmentUrl "https://<your-org>.crm.dynamics.com" -Prefix "dny"
+   ```
+3. **Option 3 — Manual Maker Portal import (No CLI):** Upload [`ContosoEquipmentHub-SampleData.xlsx`](../sample-data/ContosoEquipmentHub-SampleData.xlsx) (or the 4 CSVs) under **Tables → Import** in order `1 → 2 → 3 → 4`.
+
+---
+
 ## What's Inside the Zip
 
 - **Solution:** `ContosoEquipmentHub` (*Contoso Equipment Hub*, Unmanaged, `1.0.0.1`)

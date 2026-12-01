@@ -10,6 +10,8 @@ across all four tables using `dv-data`, associate sample `Contact` records via
 the N:N relationship, and prove **idempotent upsert** behavior using the
 `Asset Tag` alternate key.
 
+> **3 Ways to Load Demo Data:** This lab tests **Option 1 (Agentic via `dv-data` skill)** below. If you prefer a 1-command CLI script (**Option 2:** `.\scripts\Seed-SampleData.ps1`) or manual Excel/CSV import in Maker Portal (**Option 3:** `assets/sample-data/ContosoEquipmentHub-SampleData.xlsx` or the 4 CSVs), see **[assets/sample-data/README.md](../../assets/sample-data/README.md)**.
+
 ## How It Works (Step-by-Step & Skills Breakdown)
 
 1. **Dynamic Choice resolution (`dv-data`):** Reads live `PicklistAttributeMetadata` so Choice labels (`Active`, `Critical`, `Nordics`, etc.) map to your publisher's actual integer values rather than hardcoded numbers.
