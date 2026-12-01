@@ -87,7 +87,28 @@ foreach ($secDir in $sectionDirs) {
         $skillsMatch = [regex]::Match($metaBlock, '\*\*Plugins & Skills:\*\*\s*([^\r\n]+)')
 
         $copySection = Get-SectionContent -Markdown $raw -Heading 'Copy Prompt'
-        $promptText = Get-FirstCodeBlock -Text $copySection
+        $promptsList = New-Object System.Collections.Generic.List[object]
+        $subMatches = [regex]::Matches($copySection, '(?ms)^###\s+([^\r\n]+)\r?\n(.*?)(?=^###\s+|\z)')
+        if ($subMatches.Count -gt 0) {
+            foreach ($sm in $subMatches) {
+                $subTitle = $sm.Groups[1].Value.Trim()
+                $subBody  = $sm.Groups[2].Value
+                $subCode  = Get-FirstCodeBlock -Text $subBody
+                if ($subCode) {
+                    $promptsList.Add([ordered]@{
+                        title = $subTitle
+                        text  = $subCode
+                    })
+                }
+            }
+        }
+        $promptText = if ($promptsList.Count -gt 0) { $promptsList[0].text } else { Get-FirstCodeBlock -Text $copySection }
+        if ($promptsList.Count -eq 0 -and $promptText) {
+            $promptsList.Add([ordered]@{
+                title = "Personalized Copy Prompt"
+                text  = $promptText
+            })
+        }
 
         $altPromptTitle = ""
         $altPromptNote = ""
@@ -131,6 +152,7 @@ foreach ($secDir in $sectionDirs) {
             prereq         = $prereq
             studioPrep     = $studioPrep
             prompt         = $promptText
+            prompts        = $promptsList
             altPromptTitle = $altPromptTitle
             altPromptNote  = $altPromptNote
             altPrompt      = $altPromptText

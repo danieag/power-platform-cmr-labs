@@ -131,9 +131,10 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 | `1.3` | Core | `labs/01-dataverse/03-sample-data-and-upserts.md` |
 | `1.4` | Core | `labs/01-dataverse/04-queries-analytics-and-security.md` |
 | `2.1` | Core | `labs/02-model-apps-genpage/01-build-operations-console.md` |
-| `2.2` | Core | `labs/02-model-apps-genpage/02-edit-app-spec-roundtrip.md` |
-| `2.3` | Core | `labs/02-model-apps-genpage/03-create-generative-page.md` |
-| `2.4` | Core | `labs/02-model-apps-genpage/04-edit-generative-page-data.md` |
+| `2.2` | Core | `labs/02-model-apps-genpage/02-quickview-and-business-process-flow.md` |
+| `2.3` | Core | `labs/02-model-apps-genpage/03-command-button-html-widget-and-branding.md` |
+| `2.4` | Core | `labs/02-model-apps-genpage/04-create-generative-page.md` |
+| `2.5` | Core | `labs/02-model-apps-genpage/05-edit-generative-page-data.md` |
 | `3.1` | Core | `labs/03-power-automate/01-discover-environment-and-connectors.md` |
 | `3.2` | Core | `labs/03-power-automate/02-build-and-publish-escalation-flow.md` |
 | `3.3` | Core | `labs/03-power-automate/03-test-surgical-edit-and-backups.md` |
@@ -257,7 +258,10 @@ Only after the chapter's verification succeeds:
    - **Print the FULL, personalized Copy Prompt** from the next chapter's
      `## Copy Prompt` block inside a fenced ` ```text ` code block — with
      `<YOUR_ENV_ALIAS>`, `<YOUR_SOLUTION_NAME>`, and `<YOUR_PREFIX>` already
-     replaced from `.lab-state.json`!
+     replaced from `.lab-state.json`! If the next chapter contains **multiple
+     sequential prompts** (`### Prompt 1 — ...`, `### Prompt 2 — ...`), print
+     **Prompt 1** first so the turn stays short and interactive, then print
+     **Prompt 2** after Prompt 1 completes.
    - **Do NOT print a bare `Next step` code block as the primary handoff.** The
      learner should always see and copy the real prompt (which works both in
      this chat and in a fresh session). Keep accepting `"Next step"` or

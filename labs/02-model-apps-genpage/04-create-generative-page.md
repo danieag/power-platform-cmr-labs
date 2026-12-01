@@ -1,0 +1,64 @@
+# Lab 2.4 — Create a Data-Bound Generative Page
+
+> **Section:** 2 · Model-Driven Apps & Generative Pages | **Time:** ~10 min | **Track:** Core | **Mode:** Linked
+> **Plugins & Skills:** `model-apps` (`/genpage`), `power-platform-router`
+
+## Goal
+
+Use the standalone **`/genpage`** skill in **two crisp sequential prompts**
+(Plan first → Generate & Deploy second) to build a modern **Fleet Health & SLA
+Command Center** Generative Page (React 17 + TypeScript + Fluent UI v9 + D3.js)
+inside your existing **Contoso Operations Console** — bound via generated
+`RuntimeTypes` (`DataAPI`) to your Dataverse tables **plus** the built-in
+`WhoAmI` Dataverse function.
+
+## How It Works (Step-by-Step & Skills Breakdown)
+
+1. **Prompt 1 — Discovery & Plan Mode (`genpage-planner` + `genpage-customapi-builder`):** Validates PAC CLI (`> 2.10.0`) & Node 22+, locates your 3 existing tables and **Contoso Operations Console**, binds the built-in `WhoAmI` function (`actions.json`), and presents the page plan in Plan Mode for review or tweaks before generating any React code.
+2. **Prompt 2 — Generate, Deploy & Verify (`RuntimeTypes.ts` + `genpage-page-builder`):** Initializes `package.json` & `genpage.d.ts`, generates a single-file **React 17 + Fluent UI v9 + D3.js** `.tsx` dashboard wired to live `DataAPI`, and deploys + publishes it into **Contoso Operations Console** inside `<YOUR_SOLUTION_NAME>`.
+
+## Copy Prompt
+
+> **How to run:** Send **Prompt 1** to discover your tables and review the page plan first, then send **Prompt 2** once you're happy with the plan to generate and deploy.
+
+### Prompt 1 — Discover Tables & Plan the Generative Page
+
+```text
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then start the model-apps /genpage skill (Create flow, working directory workspaces/fleet-command-center) to PLAN a new Generative Page named "Fleet Health & SLA Command Center" inside my existing "Contoso Operations Console" app in solution <YOUR_SOLUTION_NAME>:
+
+1. Bind via type-safe RuntimeTypes to my existing tables: <YOUR_PREFIX>_equipmentasset, <YOUR_PREFIX>_servicerequest, and <YOUR_PREFIX>_sitelocation (do not create duplicate tables).
+2. Also bind the built-in Dataverse WhoAmI function (via genpage-customapi-builder / actions.json) to display a personalized signed-in operator greeting/badge in the header.
+3. Plan a responsive Fluent UI v9 dashboard with:
+   - Top KPI strip (Total Assets, Average Condition Score, Open/Critical Requests, Total Estimated Cost).
+   - Site Location filter dropdown filtering every chart and table.
+   - D3.js horizontal bar chart of Service Request count & estimated cost by Site Location.
+   - Priority-sorted Service Requests table with Fluent badges and search box.
+4. Present the plan in Plan Mode and wait for my approval before generating code or deploying.
+```
+
+### Prompt 2 — Generate, Deploy & Verify the Page
+
+```text
+Approve the "Fleet Health & SLA Command Center" plan. Write genpage-plan.md, generate RuntimeTypes and the React 17 + Fluent UI v9 + D3.js page, deploy and publish it into "Contoso Operations Console" inside solution <YOUR_SOLUTION_NAME>, and give me the live app URL to verify.
+```
+
+## What to Expect & Approvals
+
+- Splitting planning from generation lets you adjust the chart type, KPI cards, or table columns before codegen starts.
+- Every overlay/dialog inside `/genpage` mounts inside a container `mountNode` (never escaping into the Power Apps designer chrome).
+
+## Verify It Worked
+
+- [ ] **Fleet Health & SLA Command Center** appears in the left navigation sitemap of **Contoso Operations Console**.
+- [ ] All four KPI cards display real numbers from your seeded Dataverse records (12 assets, 8 requests, live average condition score).
+- [ ] Selecting a Site Location (for example **Oslo Logistics Hub**) filters both the D3.js chart and the Service Requests list dynamically.
+- [ ] The page renders cleanly with zero console/runtime errors and displays your `WhoAmI` operator context.
+
+## Troubleshooting
+
+- **PAC CLI version error:** `/genpage` requires PAC CLI `> 2.10.0` (`pac help` check) and Node.js 22+. Re-run `.\Setup.cmd -CheckOnly -Plugins "model-apps" -Prerequisites FromPlugins` from `power-platform-cmr-setup` if needed.
+- **Wrong app selected:** Confirm the exact unique name of **Contoso Operations Console** during Phase 1 discovery before approving the plan.
+
+## Next Step
+
+- Continue to **[Lab 2.5 — Edit the Generative Page to Add Specific Data & Actions](05-edit-generative-page-data.md)** — open its Markdown guide to review the steps and copy the full prompt.

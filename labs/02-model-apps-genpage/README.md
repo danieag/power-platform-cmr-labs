@@ -1,10 +1,13 @@
 # Section 2 · Model-Driven Apps & Generative Pages
 
 Build an enterprise-grade back-office **Operations Console** on top of your
-Dataverse tables using the **`model-apps` plugin** — exercising both
-**`/app-builder`** (full declarative App Spec create + round-trip edit) and
-**`/genpage`** (custom React 17 + Fluent UI v9 + D3.js Generative Pages bound
-to specific Dataverse tables, functions, and iterative data edits).
+Dataverse tables using the **`model-apps` plugin** in **fast, bite-sized
+sequential steps** — starting with a lean working app in ~3 minutes, then
+layering on a dynamic QuickView form card, a 4-stage Business Process Flow, a
+modern command-bar button, a dynamic HTML Web Resource widget, app branding, and
+finally custom **React 17 + Fluent UI v9 + D3.js Generative Pages** (`/genpage`).
+
+> **Why progressive steps (and no Business Rules)?** Testing live on Dataverse showed that bundling custom SVG icons, BPF, and roles into one giant prompt slows initial builds to 8+ minutes, and `/app-builder`'s declarative `businessRules[]` API (`CreateProcessWithWfomJson`) is switched off on many trial/demo/production environments. Splitting Section 2 into short sequential prompts keeps every turn fast, interactive, and 100% reliable everywhere.
 
 ## Required Plugin
 
@@ -15,25 +18,26 @@ to specific Dataverse tables, functions, and iterative data edits).
 If you skipped Section 1, **`/app-builder` can create the 4 tables and seed
 sample data for you in Lab 2.1** — just tell the agent in Lab 2.1 that the
 tables don't exist yet and point it to `assets/sample-data/standalone-seed-schema.json`.
-If you completed Section 1, `/app-builder` automatically detects and **reuses**
-your existing tables inside `<YOUR_SOLUTION_NAME>`.
+If you completed Section 1 (or imported the starter zip), `/app-builder`
+automatically detects and **reuses** your existing tables inside `<YOUR_SOLUTION_NAME>`.
 
 ## Skills You'll Test in This Section
 
 | Installed Skill | What It Does Behind the Scenes |
 | --- | --- |
-| `model-apps` (`/app-builder`) | Authors an editable declarative **App Spec JSON**, renders ASCII preview wireframes in chat, dry-runs a diff, and deploys tables/forms/views/charts/visual renderers (`RadialDial`), declarative Business Rules, linear Business Process Flows, command-bar buttons, themes, and persona security roles via `cds-maker-sdk`. Supports round-trip downloading of a live app back into an editable spec. |
-| `model-apps` (`/genpage`) | Orchestrates `genpage-planner`, `genpage-customapi-builder` (built-in `WhoAmI` / Custom APIs), `genpage-connector-builder`, `genpage-page-builder`, and `genpage-edit-planner` to generate, type-check (`RuntimeTypes.ts`), deploy, and iteratively edit single-file **React 17 + Fluent UI v9 + D3.js** Generative Pages directly inside your Model-Driven App. |
+| `model-apps` (`/app-builder`) | Authors a lean declarative **App Spec JSON**, renders ASCII preview wireframes in chat for review before deploying, and then incrementally layers on a **dynamic QuickView card** (`forms[].quickViews[]`), a linear **Business Process Flow**, **modern command-bar buttons** (`commands[]`), a **dynamic HTML Web Resource** (`$webresource:`), and **app header themes** (`app.theme`) via `cds-maker-sdk`. |
+| `model-apps` (`/genpage`) | Orchestrates `genpage-planner`, `genpage-customapi-builder` (built-in `WhoAmI`), `genpage-page-builder`, and `genpage-edit-planner` to generate, type-check (`RuntimeTypes.ts`), deploy, and iteratively edit single-file **React 17 + Fluent UI v9 + D3.js** Generative Pages directly inside your Model-Driven App. |
 
 ## Chapters
 
 | Chapter | Topic | Time | Skills Exercised |
 | --- | --- | --- | --- |
-| [2.1](01-build-operations-console.md) | Build the Operations Console Model-Driven App | ~15 min | `model-apps` (`/app-builder` create) |
-| [2.2](02-edit-app-spec-roundtrip.md) | Round-Trip Edit: Command Button & App Branding | ~10 min | `model-apps` (`/app-builder` download & edit) |
-| [2.3](03-create-generative-page.md) | Add a Data-Bound Generative Page (`Fleet Command Center`) | ~10 min | `model-apps` (`/genpage` create + `RuntimeTypes` + `WhoAmI`) |
-| [2.4](04-edit-generative-page-data.md) | Edit the Generative Page to Add Specific Data & Actions | ~10 min | `model-apps` (`/genpage` edit + optional connector) |
+| [2.1](01-build-operations-console.md) | Plan & Build a Lean Operations Console *(2 short prompts)* | ~5 min | `model-apps` (`/app-builder` lean create) |
+| [2.2](02-quickview-and-business-process-flow.md) | Dynamic Equipment QuickView Card & Business Process Flow *(2 short prompts)* | ~10 min | `model-apps` (`/app-builder` `QuickView` + `businessProcessFlows[]`) |
+| [2.3](03-command-button-html-widget-and-branding.md) | Command Button, Dynamic HTML Widget & App Branding *(2 short prompts)* | ~10 min | `model-apps` (`/app-builder` `commands[]`, HTML `webResources[]`, `app.theme`) |
+| [2.4](04-create-generative-page.md) | Create a Data-Bound Generative Page (`Fleet Command Center`) *(2 short prompts)* | ~10 min | `model-apps` (`/genpage` create + `RuntimeTypes` + `WhoAmI`) |
+| [2.5](05-edit-generative-page-data.md) | Edit the Generative Page to Add Specific Data & Actions | ~10 min | `model-apps` (`/genpage` edit) |
 
 ---
 
-Open **[Lab 2.1 — Build the Operations Console Model-Driven App](01-build-operations-console.md)** to read the full step breakdown and copy its prompt into your agent.
+Open **[Lab 2.1 — Plan & Build a Lean Operations Console](01-build-operations-console.md)** to read the step breakdown and copy Prompt 1 into your agent.

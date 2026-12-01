@@ -1,4 +1,4 @@
-# Lab 2.4 — Edit the Generative Page to Add Specific Data & Actions
+# Lab 2.5 — Edit the Generative Page to Add Specific Data & Actions
 
 > **Section:** 2 · Model-Driven Apps & Generative Pages | **Time:** ~10 min | **Track:** Core | **Mode:** Linked
 > **Plugins & Skills:** `model-apps` (`/genpage` edit), `power-platform-router`
@@ -7,10 +7,10 @@
 
 Exercise `/genpage`'s **Edit flow** (`genpage-edit-planner`) to download your
 live Generative Page, expand it with **specific additional Dataverse data**
-(`Asset Category` health metrics + a "Warranty Expiring in 180 Days" alert
-table), and add an interactive **inline Dataverse write action** (one-click
-"Advance Status" button on a Service Request) — proving how teams iterate on
-Generative Pages safely without starting over.
+(`Asset Category` health metrics + a "Warranty Expiring in 180 Days" watchlist),
+and add an interactive **inline Dataverse write action** (one-click "Advance
+Status" button on a Service Request) — proving how teams iterate on Generative
+Pages safely without starting over.
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 
@@ -21,15 +21,15 @@ Generative Pages safely without starting over.
 
 ## Copy Prompt
 
-> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 2.4` also works as a shortcut).
+> **How to run:** Open this Markdown guide to see what each step does, then copy the prompt below into your AI agent (your agent will pause with the edit plan for your approval before redeploying).
 
 ```text
-Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the model-apps /genpage skill (Edit flow) to update my existing "Fleet Health & SLA Command Center" Generative Page in "Contoso Operations Console":
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the model-apps /genpage skill (Edit flow) to update my existing "Fleet Health & SLA Command Center" Generative Page in "Contoso Operations Console":
 
 Requested changes:
-1. Add <YOUR_PREFIX>_assetcategory to the page's data bindings so we can show an "Average Condition Score by Asset Category" breakdown card/chart.
-2. Add a dedicated "Warranty Risk Watchlist" section listing Equipment Assets whose Warranty Expiry date is already past or within the next 180 days, showing Asset Tag, Name, Site Location, Condition Score, and Days Until Expiry (highlighted with red/amber Fluent badges).
-3. Add an inline action button on each Service Request row ("Advance Status") that updates <YOUR_PREFIX>_requeststatus in Dataverse (Open -> In Triage -> In Repair -> Resolved) via DataAPI, shows a Fluent toast/message feedback, and refreshes the KPIs immediately.
+1. Add <YOUR_PREFIX>_assetcategory to the page's data bindings and render an "Average Condition Score by Asset Category" breakdown card/chart.
+2. Add a "Warranty Risk Watchlist" listing Equipment Assets whose Warranty Expiry is already past or within the next 180 days (Asset Tag, Name, Site Location, Condition Score, Days Until Expiry with red/amber Fluent badges).
+3. Add an inline "Advance Status" button on each Service Request row that updates <YOUR_PREFIX>_requeststatus in Dataverse (Open -> In Triage -> In Repair -> Resolved) via DataAPI, shows a Fluent feedback toast, and refreshes KPIs immediately.
 4. Keep the existing Site Location filter, WhoAmI header badge, and D3.js chart intact.
 
 Show me the edit plan for approval before modifying and redeploying the page.
@@ -39,7 +39,6 @@ Show me the edit plan for approval before modifying and redeploying the page.
 
 - `/genpage` downloads the current page artifacts into your working directory, invokes `genpage-edit-planner`, and shows an explicit `## Requested Changes` edit plan before modifying the `.tsx` file.
 - `RuntimeTypes.ts` regenerates cleanly to include `<YOUR_PREFIX>_assetcategory` alongside your existing three tables.
-- Notice you can also optionally ask `/genpage` in a follow-up prompt to pull maker-made pages into source control or promote pages to another environment (using `/genpage`'s pull/promote workflows).
 
 ## Verify It Worked
 
@@ -54,4 +53,4 @@ Show me the edit plan for approval before modifying and redeploying the page.
 
 ## Next Step
 
-- Section 2 complete! Continue to **[Section 3 · Power Automate](../03-power-automate/README.md)** → **[Lab 3.1 — Discover Environment & Connectors](../03-power-automate/01-discover-environment-and-connectors.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).
+- Section 2 complete! Continue to **[Section 3 · Power Automate](../03-power-automate/README.md)** → **[Lab 3.1 — Discover Environment & Connectors](../03-power-automate/01-discover-environment-and-connectors.md)** — open its Markdown guide to review the steps and copy the full prompt.

@@ -350,9 +350,34 @@
     const prev = idx > 0 ? allChapters[idx - 1] : null;
     const next = idx < allChapters.length - 1 ? allChapters[idx + 1] : null;
     const isDone = state.completed.includes(ch.id);
-    const livePrompt = interpolate(ch.prompt);
+    const promptSteps = Array.isArray(ch.prompts) && ch.prompts.length
+      ? ch.prompts.map((p) => ({ title: p.title || "Personalized Copy Prompt", text: interpolate(p.text) }))
+      : [{ title: "Personalized Copy Prompt", text: interpolate(ch.prompt) }];
+    const livePrompt = promptSteps[0].text;
     const liveAltPrompt = ch.altPrompt ? interpolate(ch.altPrompt) : "";
     const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${ch.file}`;
+    const multiStep = promptSteps.length > 1;
+
+    const promptsHtml = promptSteps.map((step, i) => {
+      const isFirst = i === 0;
+      const isLast = i === promptSteps.length - 1;
+      const badgeLabel = multiStep ? `Step ${i + 1} of ${promptSteps.length}` : "Live-filled from top bar";
+      return `
+        <section class="card prompt-card">
+          <h3>
+            <span>${escapeHtml(step.title)}</span>
+            <span class="badge">${escapeHtml(badgeLabel)}</span>
+          </h3>
+          <div class="prompt-actions">
+            <button class="btn btn-primary copy-step-btn" data-step-index="${i}" type="button">${multiStep ? `Copy Prompt ${i + 1}` : "Copy Prompt"}</button>
+            ${isLast && next ? `<button id="copyAndNextBtn" class="btn btn-success" type="button">Mark Done &amp; Copy Lab ${escapeHtml(next.id)} ➔</button>` : ""}
+            ${isLast && !next ? `<button id="markDoneBtn" class="btn btn-success" type="button">${isDone ? "Completed ✓" : "Mark Chapter Complete"}</button>` : ""}
+            ${isFirst ? `<button id="copyShortcutBtn" class="btn" type="button">Copy Repo Shortcut (Run Lab ${escapeHtml(ch.id)})</button>` : ""}
+            ${isLast ? `<button id="toggleDoneBtn" class="btn" type="button">${isDone ? "Undo Complete" : "Mark Done"}</button>` : ""}
+          </div>
+          <pre class="prompt-pre" id="${isFirst ? "promptPre" : `promptPre_${i}`}">${escapeHtml(step.text)}</pre>
+        </section>`;
+    }).join("");
 
     chapterView.innerHTML = `
       <div class="chapter-switcher-bar">
@@ -378,19 +403,7 @@
       ${ch.howItWorks ? `<section class="card prose"><h3>How It Works (Step-by-Step &amp; Skills Breakdown)</h3>${renderMarkdownBlock(interpolate(ch.howItWorks))}</section>` : ""}
       ${ch.studioPrep ? `<section class="card callout-warn prose"><h3>One-Time Studio Prep (Before Running the Prompt)</h3>${renderMarkdownBlock(interpolate(ch.studioPrep))}</section>` : ""}
 
-      <section class="card prompt-card">
-        <h3>
-          <span>Personalized Copy Prompt</span>
-          <span class="badge">Live-filled from top bar</span>
-        </h3>
-        <div class="prompt-actions">
-          <button id="copyPromptBtn" class="btn btn-primary" type="button">Copy Prompt</button>
-          ${next ? `<button id="copyAndNextBtn" class="btn btn-success" type="button">Mark Done &amp; Copy Lab ${escapeHtml(next.id)} ➔</button>` : `<button id="markDoneBtn" class="btn btn-success" type="button">${isDone ? "Completed ✓" : "Mark Chapter Complete"}</button>`}
-          <button id="copyShortcutBtn" class="btn" type="button">Copy Repo Shortcut (Run Lab ${escapeHtml(ch.id)})</button>
-          <button id="toggleDoneBtn" class="btn" type="button">${isDone ? "Undo Complete" : "Mark Done"}</button>
-        </div>
-        <pre class="prompt-pre" id="promptPre">${escapeHtml(livePrompt)}</pre>
-      </section>
+      ${promptsHtml}
 
       ${liveAltPrompt ? `
         <section class="card prompt-card">
@@ -432,8 +445,16 @@
       </footer>
     `;
 
-    document.getElementById("copyPromptBtn").addEventListener("click", () => {
-      copyText(livePrompt, `Copied personalized prompt for Lab ${ch.id}!`);
+    chapterView.querySelectorAll(".copy-step-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stepIdx = Number(btn.getAttribute("data-step-index") || "0");
+        const step = promptSteps[stepIdx];
+        if (!step) return;
+        const msg = multiStep
+          ? `Copied Lab ${ch.id} Prompt ${stepIdx + 1} of ${promptSteps.length}!`
+          : `Copied personalized prompt for Lab ${ch.id}!`;
+        copyText(step.text, msg);
+      });
     });
 
     const copyAltPromptBtn = document.getElementById("copyAltPromptBtn");

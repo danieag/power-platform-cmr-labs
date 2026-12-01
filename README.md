@@ -83,7 +83,7 @@ scratch?
   **[danieag.github.io/power-platform-cmr-labs](https://danieag.github.io/power-platform-cmr-labs/)**
   *(or open `docs/index.html` locally)*, enter your **Environment Alias**,
   **Solution Name**, and **Publisher Prefix** once in the top bar, and every
-  **Copy Prompt** button across all 40 chapters updates automatically with zero
+  **Copy Prompt** button across all 41 chapters updates automatically with zero
   placeholder editing.
 
 ---
@@ -138,7 +138,7 @@ flowchart TB
 | --- | --- | --- | --- | --- |
 | **0 · Setup & Solution Anchor** | 2 | ~15 min | `power-platform-router`, `dv-solution` | [Open Section 0](labs/00-setup-and-solution/README.md) |
 | **1 · Dataverse** | 4 | ~35 min | `dataverse` (`dv-metadata`, `dv-data`, `dv-query`, `dv-security`) | [Open Section 1](labs/01-dataverse/README.md) |
-| **2 · Model-Driven Apps & Generative Pages** | 4 | ~45 min | `model-apps` (`/app-builder`, `/genpage`) | [Open Section 2](labs/02-model-apps-genpage/README.md) |
+| **2 · Model-Driven Apps & Generative Pages** | 5 | ~45 min | `model-apps` (`/app-builder`, `/genpage`) | [Open Section 2](labs/02-model-apps-genpage/README.md) |
 | **3 · Power Automate** | 4 | ~35 min | `power-automate` (`/browse-flows`, `/create-flow`, `/manage-flows`, `/debug-flow`, `/diagnose-flow`) | [Open Section 3](labs/03-power-automate/README.md) |
 | **4 · Canvas Apps** | 4 | ~35 min | `canvas-apps` (`/configure-canvas-mcp`, `/add-data-source`, `/canvas-app`) | [Open Section 4](labs/04-canvas-apps/README.md) |
 | **5 · Power Apps Code Apps** | 5 | ~50 min | `code-apps-preview` (`/create-code-app`, `/add-dataverse`, `/list-connections`, `/add-office365`, `/add-teams`, `/add-workiq`, `/add-mcscopilot`, `/add-connector`, `/deploy`) | [Open Section 5](labs/05-code-apps/README.md) |
