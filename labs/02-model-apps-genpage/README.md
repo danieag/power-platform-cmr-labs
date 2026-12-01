@@ -32,10 +32,10 @@ automatically detects and **reuses** your existing tables inside `<YOUR_SOLUTION
 
 | Chapter | Topic | Time | Skills Exercised |
 | --- | --- | --- | --- |
-| [2.1](01-build-operations-console.md) | Plan & Build a Lean Operations Console *(2 short prompts)* | ~5 min | `model-apps` (`/app-builder` lean create) |
-| [2.2](02-quickview-and-business-process-flow.md) | Dynamic Equipment QuickView Card & Business Process Flow *(2 short prompts)* | ~10 min | `model-apps` (`/app-builder` `QuickView` + `businessProcessFlows[]`) |
-| [2.3](03-command-button-html-widget-and-branding.md) | Command Button, Dynamic HTML Widget & App Branding *(2 short prompts)* | ~10 min | `model-apps` (`/app-builder` `commands[]`, HTML `webResources[]`, `app.theme`) |
-| [2.4](04-create-generative-page.md) | Create a Data-Bound Generative Page (`Fleet Command Center`) *(2 short prompts)* | ~10 min | `model-apps` (`/genpage` create + `RuntimeTypes` + D3.js) |
+| [2.1](01-build-operations-console.md) | Plan & Build a Lean Operations Console *(2 short prompts: Plan → Deploy)* | ~5 min | `model-apps` (`/app-builder` lean create) |
+| [2.2](02-quickview-and-business-process-flow.md) | Dynamic Equipment QuickView Card & Business Process Flow *(1 batched deploy)* | ~6 min | `model-apps` (`/app-builder` `QuickView` + `businessProcessFlows[]`) |
+| [2.3](03-command-button-html-widget-and-branding.md) | Command Button, Dynamic HTML Widget & App Branding *(1 batched deploy)* | ~5 min | `model-apps` (`/app-builder` `commands[]`, HTML `webResources[]`, `app.theme`) |
+| [2.4](04-create-generative-page.md) | Create a Data-Bound Generative Page (`Fleet Command Center`) *(2 short prompts: Plan → Deploy)* | ~10 min | `model-apps` (`/genpage` create + `RuntimeTypes` + D3.js) |
 | [2.5](05-edit-generative-page-data.md) | Edit the Generative Page to Add Specific Data & Actions | ~10 min | `model-apps` (`/genpage` edit) |
 
 ---
