@@ -261,9 +261,14 @@ After Lab 0.1 confirms the target environment, briefly offer learners two paths:
 - **Path A — Build from Scratch (recommended when testing the Dataverse plugin):**
   Continue to Lab 0.2 and Section 1 (`Labs 1.1–1.4`).
 - **Path B — Fast-Track Starter Solution (jump straight to Apps & Flows):**
-  Check `assets/starter-solution/` — if `ContosoEquipmentHub_Starter_Unmanaged.zip`
-  is present, offer to import it (with approval) via `pac solution import`, set
-  `solutionName: "ContosoEquipmentHub"` and `publisherPrefix: "clab"` in
-  `.lab-state.json`, seed `assets/sample-data/*.csv` (Lab 1.3), and jump straight
-  into Section 2, 3, 4, 5, 6, or 7! (See `assets/starter-solution/README.md` for
-  creating or exporting the starter zip once.)
+  `assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip` is
+  bundled right in this repo (unmanaged, version `1.0.0.1`, publisher `dny` /
+  prefix `dny_`, containing all 4 custom tables, columns, Choices, 1:N lookups,
+  N:N `Authorized Operators` relationship, and 4 Alternate Keys). Offer to
+  import it (with explicit user approval) via
+  `pac solution import --path assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip --publish-changes`,
+  wait for the 4 alternate keys to become `Active`, set
+  `solutionName: "ContosoEquipmentHub"`, `publisherName: "dny"`, and
+  `publisherPrefix: "dny"` in `.lab-state.json`, seed `assets/sample-data/*.csv`
+  (Lab 1.3), and jump straight into Section 2, 3, 4, 5, 6, or 7! (See
+  `assets/starter-solution/README.md`.)

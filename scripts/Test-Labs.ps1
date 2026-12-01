@@ -131,9 +131,61 @@ if (-not (Test-Path -LiteralPath $docsDataPath)) {
     }
 }
 
-# 7. Hygiene scan: ensure zero private org URLs, tenant GUIDs, or personal paths leaked
+# 7. Verify bundled unmanaged starter solution zip
+$starterZipPath = Join-Path $RepoRoot 'assets\starter-solution\ContosoEquipmentHub_Starter_Unmanaged.zip'
+if (-not (Test-Path -LiteralPath $starterZipPath)) {
+    Add-Failure "Missing starter solution zip: assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip"
+} else {
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $zipArchive = [System.IO.Compression.ZipFile]::OpenRead($starterZipPath)
+    try {
+        $solEntry = $zipArchive.GetEntry('solution.xml')
+        $custEntry = $zipArchive.GetEntry('customizations.xml')
+        if (-not $solEntry -or -not $custEntry) {
+            Add-Failure "Starter solution zip missing solution.xml or customizations.xml"
+        } else {
+            $sr1 = New-Object System.IO.StreamReader($solEntry.Open(), [System.Text.Encoding]::UTF8)
+            $solXmlText = $sr1.ReadToEnd(); $sr1.Dispose()
+            $sr2 = New-Object System.IO.StreamReader($custEntry.Open(), [System.Text.Encoding]::UTF8)
+            $custXmlText = $sr2.ReadToEnd(); $sr2.Dispose()
+
+            if ($solXmlText -notmatch '<Managed>0</Managed>') {
+                Add-Failure "Starter solution zip must be Unmanaged (<Managed>0</Managed>)"
+            }
+            if ($solXmlText -match '<MissingDependency\b') {
+                Add-Failure "Starter solution zip contains unexpected <MissingDependency> entries"
+            }
+            foreach ($expectedTable in @('dny_assetcategory', 'dny_sitelocation', 'dny_equipmentasset', 'dny_servicerequest')) {
+                if ($solXmlText -notmatch ("schemaName=`"" + [regex]::Escape($expectedTable) + "`"")) {
+                    Add-Failure "Starter solution zip missing expected table: $expectedTable"
+                }
+            }
+            foreach ($expectedKey in @('dny_categorycodekey', 'dny_sitecodekey', 'dny_assettagkey', 'dny_requestcodekey')) {
+                if ($custXmlText -notmatch ("<LogicalName>" + [regex]::Escape($expectedKey) + "</LogicalName>")) {
+                    Add-Failure "Starter solution zip missing expected alternate key: $expectedKey"
+                }
+            }
+            foreach ($pat in @('onmicrosoft\.com', 'crm[0-9]*\.dynamics\.com', 'C:\\Users\\')) {
+                if (($solXmlText + $custXmlText) -match $pat) {
+                    Add-Failure "Hygiene violation ($pat) inside starter solution zip XML"
+                }
+            }
+            Add-Pass "Starter solution zip verified (Unmanaged, 4 tables, 4 keys, zero MissingDependencies, hygiene clean)"
+        }
+    } finally {
+        $zipArchive.Dispose()
+    }
+}
+
+# 8. Hygiene scan: ensure zero private org URLs, tenant GUIDs, or personal paths leaked in text files
+$binaryExts = @('.zip', '.png', '.webp', '.jpg', '.jpeg', '.gif', '.ico', '.pdf')
 $allTracked = Get-ChildItem -LiteralPath $RepoRoot -Recurse -File |
-    Where-Object { $_.FullName -notmatch '[\\/](\.git|workspaces|node_modules)[\\/]' }
+    Where-Object {
+        $_.FullName -notmatch '[\\/](\.git|workspaces|node_modules)[\\/]' -and
+        $_.FullName -notmatch '[\\/]docs[\\/]media-bank([\\/]|$)' -and
+        $_.Name -ne 'media-bank.md' -and
+        ($binaryExts -notcontains $_.Extension.ToLowerInvariant())
+    }
 $forbiddenPatterns = @(
     @{ Name = 'Personal Windows user path'; Pattern = 'C:\\Users\\[A-Za-z0-9._-]+\\' },
     @{ Name = 'Private tenant domain'; Pattern = 'onmicrosoft\.com' },

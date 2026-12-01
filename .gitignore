@@ -8,6 +8,7 @@
 workspaces/
 scratch/
 *.zip
+!assets/starter-solution/*.zip
 
 # Node / Python / .NET build outputs if learners build inside this folder
 node_modules/
