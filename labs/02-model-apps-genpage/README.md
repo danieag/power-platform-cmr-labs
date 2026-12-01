@@ -26,7 +26,7 @@ automatically detects and **reuses** your existing tables inside `<YOUR_SOLUTION
 | Installed Skill | What It Does Behind the Scenes |
 | --- | --- |
 | `model-apps` (`/app-builder`) | Authors a lean declarative **App Spec JSON**, renders ASCII preview wireframes in chat for review before deploying, and then incrementally layers on a **dynamic QuickView card** (`forms[].quickViews[]`), a linear **Business Process Flow**, **modern command-bar buttons** (`commands[]`), a **dynamic HTML Web Resource** (`$webresource:`), and **app header themes** (`app.theme`) via `cds-maker-sdk`. |
-| `model-apps` (`/genpage`) | Orchestrates `genpage-planner`, `genpage-customapi-builder` (built-in `WhoAmI`), `genpage-page-builder`, and `genpage-edit-planner` to generate, type-check (`RuntimeTypes.ts`), deploy, and iteratively edit single-file **React 17 + Fluent UI v9 + D3.js** Generative Pages directly inside your Model-Driven App. |
+| `model-apps` (`/genpage`) | Orchestrates `genpage-planner`, `genpage-page-builder`, and `genpage-edit-planner` to generate, type-check (`RuntimeTypes.ts`), deploy, and iteratively edit single-file **React 17 + Fluent UI v9 + D3.js** Generative Pages directly inside your Model-Driven App. |
 
 ## Chapters
 
@@ -35,7 +35,7 @@ automatically detects and **reuses** your existing tables inside `<YOUR_SOLUTION
 | [2.1](01-build-operations-console.md) | Plan & Build a Lean Operations Console *(2 short prompts)* | ~5 min | `model-apps` (`/app-builder` lean create) |
 | [2.2](02-quickview-and-business-process-flow.md) | Dynamic Equipment QuickView Card & Business Process Flow *(2 short prompts)* | ~10 min | `model-apps` (`/app-builder` `QuickView` + `businessProcessFlows[]`) |
 | [2.3](03-command-button-html-widget-and-branding.md) | Command Button, Dynamic HTML Widget & App Branding *(2 short prompts)* | ~10 min | `model-apps` (`/app-builder` `commands[]`, HTML `webResources[]`, `app.theme`) |
-| [2.4](04-create-generative-page.md) | Create a Data-Bound Generative Page (`Fleet Command Center`) *(2 short prompts)* | ~10 min | `model-apps` (`/genpage` create + `RuntimeTypes` + `WhoAmI`) |
+| [2.4](04-create-generative-page.md) | Create a Data-Bound Generative Page (`Fleet Command Center`) *(2 short prompts)* | ~10 min | `model-apps` (`/genpage` create + `RuntimeTypes` + D3.js) |
 | [2.5](05-edit-generative-page-data.md) | Edit the Generative Page to Add Specific Data & Actions | ~10 min | `model-apps` (`/genpage` edit) |
 
 ---
