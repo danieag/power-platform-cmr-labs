@@ -14,8 +14,9 @@ It is the companion lab repo to
 
 Most learners open this folder and paste either a short command or a chapter's
 copyable prompt. Whenever the user sends a short lab-navigation prompt—such as
-*"Start lab"*, *"Begin labs"*, *"Next step"*, *"Continue lab"*, *"Where am I?"*,
-*"Lab status"*, *"Run Lab 2.3"*, or *"Jump to Code Apps"*:
+*"Start lab"*, *"Open lab guide"*, *"Begin labs"*, *"Next step"*, *"Continue
+lab"*, *"Where am I?"*, *"Lab status"*, *"Run Lab 2.3"*, or *"Jump to Code
+Apps"*:
 
 1. Load and follow `skills/lab-navigator/SKILL.md` immediately.
 2. Check whether `.lab-state.json` exists in the repository root:
@@ -71,8 +72,10 @@ copyable prompt. Whenever the user sends a short lab-navigation prompt—such as
    (Code App, Managed App, Power Pages SPA, PCF control, Mobile App, MCP App, or
    unpacked solution), place it inside `workspaces/<lab-slug>/` (which is
    gitignored) so the lab documentation repo stays clean.
-7. **After each verified chapter:** update `.lab-state.json`, report what was
-   verified, and present both:
+7. **After each verified chapter:** update `.lab-state.json`, update the
+   side-pane `browser` canvas (`labs-guide-portal`) to the next chapter's URL
+   (`https://danieag.github.io/power-platform-cmr-labs/?lab=<nextId>&env=...&sol=...&prefix=...`)
+   when `open_canvas` is available, report what was verified, and present both:
    - Clickable Markdown link(s) to open the next chapter's guide (and Section
      `README.md` when starting a new section) so the learner can read what each
      step does and which installed skills are exercised, and

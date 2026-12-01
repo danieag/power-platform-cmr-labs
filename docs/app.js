@@ -46,6 +46,20 @@
   }
 
   let state = loadState();
+  // Apply optional URL query params (?lab=1.3&env=US&sol=ContosoEquipmentHub&prefix=dny)
+  try {
+    const params = new URLSearchParams(window.location.search || "");
+    const pLab = params.get("lab");
+    if (pLab && allChapters.some((c) => c.id === pLab.trim())) state.activeId = pLab.trim();
+    const pEnv = params.get("env");
+    if (pEnv) state.envAlias = pEnv.trim();
+    const pSol = params.get("sol");
+    if (pSol) state.solutionName = pSol.trim();
+    const pPfx = params.get("prefix");
+    if (pPfx) state.publisherPrefix = pPfx.trim();
+  } catch {
+    // Ignore malformed query strings
+  }
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -59,6 +73,10 @@
   const solInput = document.getElementById("solutionName");
   const prefixInput = document.getElementById("publisherPrefix");
   const searchInput = document.getElementById("searchInput");
+  const sidebarEl = document.getElementById("sidebar");
+  const drawerToggle = document.getElementById("drawerToggle");
+  const drawerClose = document.getElementById("drawerClose");
+  const drawerBackdrop = document.getElementById("drawerBackdrop");
   const navTree = document.getElementById("navTree");
   const chapterView = document.getElementById("chapterView");
   const progressText = document.getElementById("progressText");
@@ -67,6 +85,25 @@
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = document.getElementById("themeIcon");
   const themeLabel = document.getElementById("themeLabel");
+
+  function setDrawerOpen(open) {
+    if (!sidebarEl) return;
+    const isOpen = Boolean(open);
+    sidebarEl.classList.toggle("open", isOpen);
+    if (drawerBackdrop) drawerBackdrop.classList.toggle("open", isOpen);
+    if (drawerToggle) drawerToggle.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  if (drawerToggle) {
+    drawerToggle.addEventListener("click", () => {
+      setDrawerOpen(!sidebarEl.classList.contains("open"));
+    });
+  }
+  if (drawerClose) drawerClose.addEventListener("click", () => setDrawerOpen(false));
+  if (drawerBackdrop) drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setDrawerOpen(false);
+  });
 
   function getInitialTheme() {
     try {
@@ -131,6 +168,19 @@
 
   function formatInline(text) {
     let s = escapeHtml(text);
+    // Markdown links: [label](https://...) or repo-relative links
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, rawUrl) => {
+      let href = rawUrl;
+      if (/^https?:\/\//i.test(rawUrl)) {
+        href = rawUrl;
+      } else if (/^\.\.\//.test(rawUrl)) {
+        const cleaned = rawUrl.replace(/^(\.\.\/)+/, "");
+        href = `https://github.com/${manifest.repoSlug}/blob/main/${cleaned}`;
+      } else {
+        return label;
+      }
+      return `<a href="${href}" target="_blank" rel="noopener">${label}</a>`;
+    });
     s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
     s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
@@ -140,35 +190,67 @@
   function renderMarkdownBlock(md) {
     if (!md) return "";
     const lines = md.split(/\r?\n/);
-    let html = "";
-    let inUl = false;
-    let inOl = false;
+    const blocks = [];
+    let current = null;
 
-    const closeLists = () => {
-      if (inUl) { html += "</ul>"; inUl = false; }
-      if (inOl) { html += "</ol>"; inOl = false; }
+    const flush = () => {
+      if (current) {
+        blocks.push(current);
+        current = null;
+      }
     };
 
     for (const rawLine of lines) {
       const line = rawLine.trim();
       if (!line) {
-        closeLists();
+        flush();
         continue;
       }
-      if (/^[-*]\s+/.test(line)) {
-        if (inOl) { html += "</ol>"; inOl = false; }
-        if (!inUl) { html += "<ul>"; inUl = true; }
-        html += `<li>${formatInline(line.replace(/^[-*]\s+/, ""))}</li>`;
+      if (/^>\s*/.test(line)) {
+        const cleaned = line.replace(/^>\s*/, "");
+        if (current && current.type === "p") {
+          current.text += " " + cleaned;
+        } else {
+          flush();
+          current = { type: "p", text: cleaned };
+        }
+      } else if (/^[-*]\s+/.test(line)) {
+        flush();
+        current = { type: "ul-item", text: line.replace(/^[-*]\s+/, "") };
       } else if (/^\d+\.\s+/.test(line)) {
-        if (inUl) { html += "</ul>"; inUl = false; }
-        if (!inOl) { html += "<ol>"; inOl = true; }
-        html += `<li>${formatInline(line.replace(/^\d+\.\s+/, ""))}</li>`;
+        flush();
+        current = { type: "ol-item", text: line.replace(/^\d+\.\s+/, "") };
+      } else if (current) {
+        // Soft-wrapped continuation of the current paragraph or list item
+        current.text += " " + line;
       } else {
-        closeLists();
-        html += `<p>${formatInline(line)}</p>`;
+        current = { type: "p", text: line };
       }
     }
-    closeLists();
+    flush();
+
+    let html = "";
+    let listTag = null;
+    const closeList = () => {
+      if (listTag) {
+        html += `</${listTag}>`;
+        listTag = null;
+      }
+    };
+
+    for (const b of blocks) {
+      if (b.type === "ul-item") {
+        if (listTag !== "ul") { closeList(); html += "<ul>"; listTag = "ul"; }
+        html += `<li>${formatInline(b.text)}</li>`;
+      } else if (b.type === "ol-item") {
+        if (listTag !== "ol") { closeList(); html += "<ol>"; listTag = "ol"; }
+        html += `<li>${formatInline(b.text)}</li>`;
+      } else {
+        closeList();
+        html += `<p>${formatInline(b.text)}</p>`;
+      }
+    }
+    closeList();
     return html;
   }
 
@@ -238,6 +320,7 @@
         btn.addEventListener("click", () => {
           state.activeId = ch.id;
           saveState();
+          setDrawerOpen(false);
           renderNav();
           renderChapter();
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -271,6 +354,14 @@
     const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${ch.file}`;
 
     chapterView.innerHTML = `
+      <div class="chapter-switcher-bar">
+        <button id="topDrawerBtn" class="btn" type="button">☰ All Chapters</button>
+        <span class="chapter-switcher-pos">Lab ${escapeHtml(ch.id)} (${idx + 1} / ${allChapters.length})</span>
+        <div>
+          ${prev ? `<button id="topPrevBtn" class="btn" type="button" title="Previous: Lab ${escapeHtml(prev.id)}">←</button>` : ""}
+          ${next ? `<button id="topNextBtn" class="btn btn-primary" type="button" title="Next: Lab ${escapeHtml(next.id)}">Next →</button>` : ""}
+        </div>
+      </div>
       <div class="badges">
         <span class="badge accent">${escapeHtml(ch.sectionTitle)}</span>
         ${ch.time ? `<span class="badge">${escapeHtml(ch.time)}</span>` : ""}
@@ -376,6 +467,31 @@
     const nextBtn = document.getElementById("nextBtn");
     if (nextBtn && next) {
       nextBtn.addEventListener("click", () => {
+        state.activeId = next.id;
+        saveState();
+        renderNav();
+        renderChapter();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    const topDrawerBtn = document.getElementById("topDrawerBtn");
+    if (topDrawerBtn) {
+      topDrawerBtn.addEventListener("click", () => setDrawerOpen(true));
+    }
+    const topPrevBtn = document.getElementById("topPrevBtn");
+    if (topPrevBtn && prev) {
+      topPrevBtn.addEventListener("click", () => {
+        state.activeId = prev.id;
+        saveState();
+        renderNav();
+        renderChapter();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    const topNextBtn = document.getElementById("topNextBtn");
+    if (topNextBtn && next) {
+      topNextBtn.addEventListener("click", () => {
         state.activeId = next.id;
         saveState();
         renderNav();

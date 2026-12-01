@@ -205,13 +205,21 @@ Check the repo root for `.lab-state.json`:
 ### 2. Run the Selected Chapter
 
 1. Read the target chapter Markdown file completely.
-2. **Surface the Markdown guide for the learner:**
-   - When entering a new Section, share a clickable link to the Section's
-     `README.md` AND the active chapter's `.md` guide so the learner can open it
-     beside chat to see what each step does and which installed skills are used.
-   - If the host exposes an `editor` canvas (`open_canvas` with
-     `canvasId: "editor"`), you may open the active chapter `.md` file in the
-     side panel (without blocking progress if unavailable).
+2. **Surface the guide right beside chat (Side-Pane Portal + Markdown):**
+   - If the host exposes Copilot's built-in `browser` canvas (`open_canvas` with
+     `canvasId: "browser"`, `instanceId: "labs-guide-portal"`), open or update
+     the **public, unauthenticated** interactive lab portal in the side pane
+     pointing directly at the active chapter with the learner's saved
+     `.lab-state.json` values pre-filled via query params:
+     `https://danieag.github.io/power-platform-cmr-labs/?lab=<id>&env=<envAlias>&sol=<solutionName>&prefix=<publisherPrefix>`
+     *(Only for this public static guide — never use the embedded `browser`
+     canvas for authenticated Power Platform/Microsoft 365 URLs.)*
+   - Also share clickable links to the Section `README.md` AND the active
+     chapter `.md` guide (and optionally open the `.md` file in the `editor`
+     canvas if the user prefers Markdown).
+   - If the user asks *"Open lab guide"* or *"Show the guide in the side pane"*,
+     open/focus `labs-guide-portal` immediately with their current chapter and
+     `.lab-state.json` parameters.
 3. Check its **Prerequisites / Required Plugins** section:
    - Missing **`power-platform-router` / `power-platform-connect`** is NEVER a
      blocker — if `routingMode` is already `"custom-or-direct"` (or the user
