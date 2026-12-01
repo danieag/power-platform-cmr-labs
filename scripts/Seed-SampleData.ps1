@@ -29,6 +29,7 @@ param(
     [string]$AuthMode = 'Auto',
     [string]$AzureConfigDir,
     [string]$SampleDataDir = (Join-Path (Split-Path -Parent $PSScriptRoot) 'assets\sample-data'),
+    [switch]$SkipOperators,
     [switch]$CheckOnly,
     [switch]$Accept
 )
@@ -246,12 +247,32 @@ $tableDefs = [ordered]@{
 }
 
 $meta = @{}
+$nnOperatorNav = $null
+$nnOperatorSchema = $null
 foreach ($role in $tableDefs.Keys) {
     $logical = $tableDefs[$role]
-    $ed = Invoke-DvApi -Method GET -RelativePath "EntityDefinitions(LogicalName='$logical')?`$select=LogicalName,EntitySetName,PrimaryIdAttribute,PrimaryNameAttribute&`$expand=Keys(`$select=LogicalName,EntityKeyIndexStatus,KeyAttributes),ManyToOneRelationships(`$select=SchemaName,ReferencingAttribute,ReferencingEntityNavigationPropertyName,ReferencedEntity)"
+    $expandClause = "Keys(`$select=LogicalName,EntityKeyIndexStatus,KeyAttributes),ManyToOneRelationships(`$select=SchemaName,ReferencingAttribute,ReferencingEntityNavigationPropertyName,ReferencedEntity)"
+    if ($role -eq 'Asset') {
+        $expandClause += ",ManyToManyRelationships(`$select=SchemaName,Entity1LogicalName,Entity2LogicalName,Entity1NavigationPropertyName,Entity2NavigationPropertyName)"
+    }
+    $ed = Invoke-DvApi -Method GET -RelativePath "EntityDefinitions(LogicalName='$logical')?`$select=LogicalName,EntitySetName,PrimaryIdAttribute,PrimaryNameAttribute&`$expand=$expandClause"
     $activeKeys = @($ed.Keys | Where-Object { $_.EntityKeyIndexStatus -eq 'Active' })
     if ($activeKeys.Count -lt 1) {
         throw "Table '$logical' has no Active Alternate Key yet. Wait for Alternate Keys to finish activating before seeding."
+    }
+
+    if ($role -eq 'Asset' -and $ed.PSObject.Properties['ManyToManyRelationships'] -and $ed.ManyToManyRelationships) {
+        foreach ($m2m in $ed.ManyToManyRelationships) {
+            if ($m2m.Entity1LogicalName -eq $logical -and $m2m.Entity2LogicalName -eq 'contact') {
+                $nnOperatorNav = $m2m.Entity1NavigationPropertyName
+                $nnOperatorSchema = $m2m.SchemaName
+                break
+            } elseif ($m2m.Entity2LogicalName -eq $logical -and $m2m.Entity1LogicalName -eq 'contact') {
+                $nnOperatorNav = $m2m.Entity2NavigationPropertyName
+                $nnOperatorSchema = $m2m.SchemaName
+                break
+            }
+        }
     }
 
     $picklists = Invoke-DvApi -Method GET -RelativePath "EntityDefinitions(LogicalName='$logical')/Attributes/Microsoft.Dynamics.CRM.PicklistAttributeMetadata?`$select=LogicalName&`$expand=OptionSet(`$select=Options)"
@@ -336,21 +357,51 @@ Write-Host "  Equipment Asset -> Category         : $navAssetCategory"
 Write-Host "  Equipment Asset -> Site Location    : $navAssetSite"
 Write-Host "  Service Request -> Equipment Asset  : $navReqAsset"
 Write-Host "  Service Request -> Site Location    : $navReqSite"
+if (-not $SkipOperators) {
+    if ($nnOperatorNav) {
+        Write-Host "  Equipment Asset <-> Contact (N:N)   : $nnOperatorNav ($nnOperatorSchema)"
+    } else {
+        Write-Host "  Equipment Asset <-> Contact (N:N)   : (not found — N:N operator seeding will be skipped)" -ForegroundColor Yellow
+    }
+}
 
-Write-Host "`nPlanned Idempotent Upserts (30 total rows):"
+# Dedicated lab technician Contacts (never reuses/modifies pre-existing customer Contacts)
+$labOperators = @(
+    [ordered]@{
+        FirstName = 'Alex'
+        LastName  = 'Lind'
+        Email     = 'alex.lind@contoso.example'
+        JobTitle  = 'Senior Field Technician - Oslo'
+        Assets    = @('EQ-1001', 'EQ-1002')
+    },
+    [ordered]@{
+        FirstName = 'Priya'
+        LastName  = 'Nair'
+        Email     = 'priya.nair@contoso.example'
+        JobTitle  = 'Safety Calibration Specialist - Oslo'
+        Assets    = @('EQ-1002')
+    }
+)
+
+Write-Host "`nPlanned Idempotent Upserts:"
 Write-Host ("  1. {0} : {1} rows" -f $meta.Category.LogicalName, $categories.Count)
 Write-Host ("  2. {0} : {1} rows" -f $meta.Site.LogicalName, $sites.Count)
 Write-Host ("  3. {0} : {1} rows" -f $meta.Asset.LogicalName, $assets.Count)
 Write-Host ("  4. {0} : {1} rows" -f $meta.Request.LogicalName, $requests.Count)
+if (-not $SkipOperators -and $nnOperatorNav) {
+    Write-Host ("  5. Dedicated Lab Technician Contacts (contact) : {0} records (@contoso.example — does not touch existing Contacts)" -f $labOperators.Count)
+    Write-Host "  6. N:N Authorized Operators links              : EQ-1001 (Alex Lind), EQ-1002 (Alex Lind, Priya Nair)"
+}
 
 if ($CheckOnly) {
-    Write-Host "`n[PASS] CheckOnly preflight succeeded — all 4 tables, Alternate Keys, Choice options, and Lookup navigation properties are ready. No records were written." -ForegroundColor Green
+    Write-Host "`n[PASS] CheckOnly preflight succeeded — all 4 tables, Alternate Keys, Choice options, Lookup & N:N navigation properties are ready. No records were written." -ForegroundColor Green
     exit 0
 }
 
 # 6. Explicit approval gate before writing
 if (-not $Accept) {
-    Write-Host "`nAbout to upsert 30 sample records into $EnvironmentUrl (prefix: ${Prefix}_)." -ForegroundColor Yellow
+    $opNote = if (-not $SkipOperators -and $nnOperatorNav) { " + 2 dedicated @contoso.example technician Contacts & N:N links" } else { "" }
+    Write-Host "`nAbout to upsert 30 sample records$opNote into $EnvironmentUrl (prefix: ${Prefix}_)." -ForegroundColor Yellow
     $answer = Read-Host "Type SEED to continue (or press Enter to cancel)"
     if ($answer -cne 'SEED') {
         Write-Host "Cancelled. No records were written." -ForegroundColor Yellow
@@ -443,13 +494,76 @@ foreach ($r in $requests) {
     [void](Invoke-DvApi -Method PATCH -RelativePath $path -Body $body)
 }
 
-# 11. Verify final counts directly from Dataverse
+# 11. Dedicated Lab Technician Contacts & N:N Authorized Operators associations
+$associatedSummary = @()
+if (-not $SkipOperators -and $nnOperatorNav) {
+    Write-Host "Ensuring 2 dedicated lab technician Contacts & N:N Authorized Operators links..." -ForegroundColor Cyan
+    $operatorIdMap = @{}
+    foreach ($op in $labOperators) {
+        $emailEsc = Escape-ODataString $op.Email
+        $existing = Invoke-DvApi -Method GET -RelativePath "contacts?`$filter=emailaddress1 eq '$emailEsc' and statecode eq 0&`$select=contactid,fullname&`$top=1"
+        if ($existing.value -and @($existing.value).Count -gt 0) {
+            $cid = [string]$existing.value[0].contactid
+            $operatorIdMap[$op.Email] = $cid
+        } else {
+            $contactBody = @{
+                firstname     = $op.FirstName
+                lastname      = $op.LastName
+                emailaddress1 = $op.Email
+                jobtitle      = $op.JobTitle
+                description   = 'Contoso Equipment Hub Lab — dedicated sample operator (safe to delete on teardown)'
+            }
+            [void](Invoke-DvApi -Method POST -RelativePath "contacts" -Body $contactBody)
+            $created = Invoke-DvApi -Method GET -RelativePath "contacts?`$filter=emailaddress1 eq '$emailEsc' and statecode eq 0&`$select=contactid,fullname&`$top=1"
+            if (-not $created.value -or @($created.value).Count -lt 1) {
+                throw "Failed to read back created lab contact $($op.Email)"
+            }
+            $operatorIdMap[$op.Email] = [string]$created.value[0].contactid
+        }
+    }
+
+    # Build asset -> list of desired contact emails
+    $assetToEmails = @{}
+    foreach ($op in $labOperators) {
+        foreach ($tag in $op.Assets) {
+            if (-not $assetToEmails.ContainsKey($tag)) { $assetToEmails[$tag] = New-Object System.Collections.Generic.List[string] }
+            $assetToEmails[$tag].Add($op.Email)
+        }
+    }
+
+    foreach ($tag in ($assetToEmails.Keys | Sort-Object)) {
+        if (-not $assetIdMap.ContainsKey($tag)) { continue }
+        $aid = $assetIdMap[$tag]
+        $existingLinksRes = Invoke-DvApi -Method GET -RelativePath "$($meta.Asset.EntitySetName)($aid)/${nnOperatorNav}?`$select=contactid"
+        $existingIds = @{}
+        foreach ($row in @($existingLinksRes.value)) {
+            $existingIds[([string]$row.contactid).ToLowerInvariant()] = $true
+        }
+        foreach ($email in $assetToEmails[$tag]) {
+            $cid = $operatorIdMap[$email]
+            if (-not $existingIds.ContainsKey($cid.ToLowerInvariant())) {
+                $refBody = @{ '@odata.id' = "$EnvironmentUrl/api/data/v9.2/contacts($cid)" }
+                [void](Invoke-DvApi -Method POST -RelativePath "$($meta.Asset.EntitySetName)($aid)/${nnOperatorNav}/`$ref" -Body $refBody)
+            }
+        }
+        $afterRes = Invoke-DvApi -Method GET -RelativePath "$($meta.Asset.EntitySetName)($aid)/${nnOperatorNav}?`$select=contactid,fullname,emailaddress1"
+        $names = @($afterRes.value | ForEach-Object { "$($_.fullname) <$($_.emailaddress1)>" })
+        $associatedSummary += ("{0}: {1} operator(s) [{2}]" -f $tag, $names.Count, ($names -join '; '))
+    }
+}
+
+# 12. Verify final counts directly from Dataverse
 Write-Host "`nVerifying live record counts in Dataverse:" -ForegroundColor Cyan
 foreach ($role in @('Category', 'Site', 'Asset', 'Request')) {
     $m = $meta[$role]
     $res = Invoke-DvApi -Method GET -RelativePath "$($m.EntitySetName)?`$select=$($m.PrimaryIdAttribute)"
     Write-Host ("  [OK] {0}: {1} rows" -f $m.LogicalName, @($res.value).Count) -ForegroundColor Green
 }
+if ($associatedSummary.Count -gt 0) {
+    foreach ($line in $associatedSummary) {
+        Write-Host ("  [OK] N:N {0} -> {1}" -f $nnOperatorNav, $line) -ForegroundColor Green
+    }
+}
 
-Write-Host "`nSample data seeding complete! Safe to re-run anytime (idempotent via Alternate Keys)." -ForegroundColor Green
+Write-Host "`nSample data seeding complete! Safe to re-run anytime (idempotent via Alternate Keys & email check)." -ForegroundColor Green
 exit 0

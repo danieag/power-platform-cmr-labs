@@ -25,6 +25,7 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using pow
 
 1. List what exists from this lab so I can choose what to keep vs. remove:
    - Unmanaged solution <YOUR_SOLUTION_NAME> (note: deleting an unmanaged solution only removes the solution container — deleting the custom tables/apps/flows themselves requires explicit per-component removal in reverse dependency order, starting with apps/flows/BPF before tables).
+   - Dedicated sample technician Contacts created by Lab 1.3 / Seed-SampleData.ps1 (alex.lind@contoso.example and priya.nair@contoso.example — never touch other Contacts).
    - Section 5 Power Apps Code App ("Contoso Equipment Portal" in <YOUR_ENV_ALIAS>).
    - Section 6 Copilot Managed Runtime app ("Technician Shift Workbench" — removable via /delete-app / ms app delete only with explicit confirmation).
    - Section 8 Copilot Studio agent & workflow (if created).

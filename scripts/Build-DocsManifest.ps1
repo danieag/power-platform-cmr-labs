@@ -89,6 +89,17 @@ foreach ($secDir in $sectionDirs) {
         $copySection = Get-SectionContent -Markdown $raw -Heading 'Copy Prompt'
         $promptText = Get-FirstCodeBlock -Text $copySection
 
+        $altPromptTitle = ""
+        $altPromptNote = ""
+        $altPromptText = ""
+        $altHeadingMatch = [regex]::Match($raw, '(?ms)^##\s+(Alternative Copy Prompt[^\r\n]*)\r?\n(.*?)(?=^##\s+|\z)')
+        if ($altHeadingMatch.Success) {
+            $altPromptTitle = $altHeadingMatch.Groups[1].Value.Trim()
+            $altSectionBody = $altHeadingMatch.Groups[2].Value.Trim()
+            $altPromptText = Get-FirstCodeBlock -Text $altSectionBody
+            $altPromptNote = ([regex]::Replace($altSectionBody, '(?ms)```.*?```', '')).Trim()
+        }
+
         $goal = Get-SectionContent -Markdown $raw -Heading 'Goal'
         $howItWorks = Get-SectionContent -Markdown $raw -Heading 'How It Works (Step-by-Step & Skills Breakdown)'
         $prereq = Get-SectionContent -Markdown $raw -Heading 'Prerequisites'
@@ -107,22 +118,25 @@ foreach ($secDir in $sectionDirs) {
         $relPath = ("labs/{0}/{1}" -f $secDir.Name, $cf.Name)
 
         $chapters.Add([ordered]@{
-            id           = $labId
-            title        = $shortTitle
-            fullTitle    = $fullTitle
-            file         = $relPath
-            time         = if ($timeMatch.Success) { $timeMatch.Groups[1].Value.Trim() } else { "" }
-            track        = if ($trackMatch.Success) { $trackMatch.Groups[1].Value.Trim() } else { "Core" }
-            mode         = if ($modeMatch.Success) { $modeMatch.Groups[1].Value.Trim() } else { "" }
-            skills       = if ($skillsMatch.Success) { $skillsMatch.Groups[1].Value.Trim() } else { "" }
-            goal         = $goal
-            howItWorks   = $howItWorks
-            prereq       = $prereq
-            studioPrep   = $studioPrep
-            prompt       = $promptText
-            expect       = $expect
-            verifyItems  = $verifyItems
-            troubleshoot = $troubleshoot
+            id             = $labId
+            title          = $shortTitle
+            fullTitle      = $fullTitle
+            file           = $relPath
+            time           = if ($timeMatch.Success) { $timeMatch.Groups[1].Value.Trim() } else { "" }
+            track          = if ($trackMatch.Success) { $trackMatch.Groups[1].Value.Trim() } else { "Core" }
+            mode           = if ($modeMatch.Success) { $modeMatch.Groups[1].Value.Trim() } else { "" }
+            skills         = if ($skillsMatch.Success) { $skillsMatch.Groups[1].Value.Trim() } else { "" }
+            goal           = $goal
+            howItWorks     = $howItWorks
+            prereq         = $prereq
+            studioPrep     = $studioPrep
+            prompt         = $promptText
+            altPromptTitle = $altPromptTitle
+            altPromptNote  = $altPromptNote
+            altPrompt      = $altPromptText
+            expect         = $expect
+            verifyItems    = $verifyItems
+            troubleshoot   = $troubleshoot
         })
     }
 

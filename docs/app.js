@@ -351,6 +351,7 @@
     const next = idx < allChapters.length - 1 ? allChapters[idx + 1] : null;
     const isDone = state.completed.includes(ch.id);
     const livePrompt = interpolate(ch.prompt);
+    const liveAltPrompt = ch.altPrompt ? interpolate(ch.altPrompt) : "";
     const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${ch.file}`;
 
     chapterView.innerHTML = `
@@ -391,6 +392,19 @@
         <pre class="prompt-pre" id="promptPre">${escapeHtml(livePrompt)}</pre>
       </section>
 
+      ${liveAltPrompt ? `
+        <section class="card prompt-card">
+          <h3>
+            <span>${escapeHtml(ch.altPromptTitle || "Alternative Copy Prompt")}</span>
+            <span class="badge">Optional Fast-Track</span>
+          </h3>
+          ${ch.altPromptNote ? `<div class="prose">${renderMarkdownBlock(interpolate(ch.altPromptNote))}</div>` : ""}
+          <div class="prompt-actions">
+            <button id="copyAltPromptBtn" class="btn btn-primary" type="button">Copy Alternative Prompt</button>
+          </div>
+          <pre class="prompt-pre" id="altPromptPre">${escapeHtml(liveAltPrompt)}</pre>
+        </section>` : ""}
+
       ${ch.expect ? `<section class="card prose"><h3>What to Expect &amp; Approvals</h3>${renderMarkdownBlock(interpolate(ch.expect))}</section>` : ""}
 
       ${ch.verifyItems && ch.verifyItems.length ? `
@@ -421,6 +435,13 @@
     document.getElementById("copyPromptBtn").addEventListener("click", () => {
       copyText(livePrompt, `Copied personalized prompt for Lab ${ch.id}!`);
     });
+
+    const copyAltPromptBtn = document.getElementById("copyAltPromptBtn");
+    if (copyAltPromptBtn && liveAltPrompt) {
+      copyAltPromptBtn.addEventListener("click", () => {
+        copyText(liveAltPrompt, `Copied alternative fast-track prompt for Lab ${ch.id}!`);
+      });
+    }
 
     document.getElementById("copyShortcutBtn").addEventListener("click", () => {
       copyText(`Run Lab ${ch.id}`, `Copied "Run Lab ${ch.id}"!`);

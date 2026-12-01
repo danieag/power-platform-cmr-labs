@@ -32,21 +32,32 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
    - assets/sample-data/service-requests.csv -> <YOUR_PREFIX>_servicerequest (8 rows, resolving Equipment Asset & Site Location lookups and Choice values)
 2. Use upsert via our Alternate Keys so the load is safe to re-run without duplicates.
 3. Demonstrate an idempotent update: re-upsert asset EQ-1002 with Condition Score = 58 and confirm total Equipment Asset count stays 12 (no duplicate created).
-4. Associate at least 2 existing Contacts (or create 2 sample technician Contacts first, after asking approval) with EQ-1001 and EQ-1002 through our N:N Authorized Operators relationship (e.g., via dataverse data associate).
+4. Create 2 dedicated lab technician Contact records (do NOT link pre-existing Contacts in the environment): Alex Lind (alex.lind@contoso.example, Senior Field Technician - Oslo) and Priya Nair (priya.nair@contoso.example, Safety Calibration Specialist - Oslo), checking by email first so reruns stay idempotent, and associate them with EQ-1001 (Alex Lind) and EQ-1002 (Alex Lind & Priya Nair) through our N:N Authorized Operators relationship (e.g., via dataverse data associate).
 Show me the load plan for approval first, then report exact row counts verified from Dataverse.
+```
+
+## Alternative Copy Prompt (Fast-Track via Seed-SampleData.ps1)
+
+> **When to use this:** If you imported the bundled unmanaged starter solution (`assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip`) or prefer loading all 30 rows + the 2 dedicated lab technician Contacts (`@contoso.example`) + N:N `Authorized Operators` links in ~15 seconds via our idempotent script instead of running `dv-data` step by step.
+
+```text
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then run our fast-track idempotent seeder script .\scripts\Seed-SampleData.ps1:
+1. Run .\scripts\Seed-SampleData.ps1 -CheckOnly first (passing -EnvironmentUrl and -Prefix <YOUR_PREFIX> from my confirmed target) to verify all 4 tables, Active Alternate Keys, Choice options, Lookup navigation properties, and the N:N Authorized Operators relationship without writing anything.
+2. Ask my explicit approval to upsert all 30 sample records (5 categories, 5 sites, 12 assets, 8 service requests) PLUS create the 2 dedicated @contoso.example lab technician Contacts (Alex Lind & Priya Nair — leaving existing Contacts untouched) and link them to EQ-1001 and EQ-1002 via N:N Authorized Operators.
+3. After my approval, run .\scripts\Seed-SampleData.ps1 -Accept and report the verified live row counts and N:N operator associations so Lab 1.4 passes completely.
 ```
 
 ## What to Expect & Approvals
 
-- `dv-data` resolves Choice integer values from live table metadata instead of hardcoding `100000000` (choice values vary per publisher!).
-- You will approve the data write plan before records are inserted/upserted.
-- If your sandbox environment has no Contacts yet, the agent asks approval before creating 2 sample technician Contacts for the N:N test.
+- `dv-data` (and `Seed-SampleData.ps1`) resolves Choice integer values dynamically from live table metadata instead of hardcoding `100000000` (choice values vary per publisher!).
+- Both options create **2 dedicated `@contoso.example` technician Contacts** (`Alex Lind` and `Priya Nair`, checked by email so re-runs never create duplicates) instead of touching pre-existing Contacts in your environment.
+- You will approve the data write plan before any records or N:N associations are written.
 
 ## Verify It Worked
 
 - [ ] Dataverse contains **5** Asset Categories, **5** Site Locations, **12** Equipment Assets, and **8** Service Requests.
-- [ ] Re-upserting `EQ-1002` updated its `Condition Score` to `58` while keeping the total asset count at **12**.
-- [ ] At least 2 N:N associations exist between `Equipment Asset` and `Contact`.
+- [ ] Re-running the upsert (or testing `EQ-1002` via Option 1) keeps the total Equipment Asset count at **12** (zero duplicates).
+- [ ] Dedicated technician Contacts **Alex Lind** (`alex.lind@contoso.example`) and **Priya Nair** (`priya.nair@contoso.example`) exist and are linked via N:N `Authorized Operators` to `EQ-1001` and `EQ-1002` (3 associations total).
 - [ ] Every `Equipment Asset` and `Service Request` record has its parent lookup(s) populated (no orphaned rows).
 
 ## Troubleshooting

@@ -34,9 +34,12 @@ an idempotent update test on `EQ-1002`, and N:N `Contact` associations.
 
 No Python SDK setup required — works with either **Azure CLI (`az`)** or
 **Dataverse CLI (`dataverse`)**, dynamically resolves your publisher's Choice
-integer values and exact case-sensitive lookup Navigation Property Names, and
-upserts all 30 rows idempotently via the 4 Alternate Keys (safe to re-run
-anytime with zero duplicates!).
+integer values and exact case-sensitive lookup & N:N Navigation Property Names,
+upserts all 30 rows idempotently via the 4 Alternate Keys, **and creates 2
+dedicated lab technician Contacts** (`Alex Lind` / `alex.lind@contoso.example`
+and `Priya Nair` / `priya.nair@contoso.example` — never modifying pre-existing
+Contacts) linked to `EQ-1001` & `EQ-1002` through N:N `Authorized Operators`
+so **Lab 1.4 passes 100%** (safe to re-run anytime with zero duplicates!).
 
 1. **Preview safely first (read-only `-CheckOnly` dry run):**
 
@@ -47,13 +50,14 @@ anytime with zero duplicates!).
 *(If `.lab-state.json` exists from Lab 0.1/0.2, `-EnvironmentUrl` and `-Prefix`
 are auto-detected — just run `.\scripts\Seed-SampleData.ps1 -CheckOnly`!)*
 
-2. **Load all 30 records (asks you to type `SEED` before writing):**
+2. **Load all 30 records + 2 lab Contacts & N:N links (asks you to type `SEED` before writing):**
 
 ```powershell
 .\scripts\Seed-SampleData.ps1 -EnvironmentUrl "https://<your-org>.crm.dynamics.com" -Prefix "dny"
 ```
 
 *Useful optional flags:*
+- `-SkipOperators` — skip creating the 2 `@contoso.example` technician Contacts and N:N links (load only the 30 CSV rows).
 - `-AuthMode DataverseCli` or `-AuthMode AzureCli` — choose a specific CLI explicitly (default: `Auto`).
 - `-AzureConfigDir <path>` — pass a tenant-isolated Azure CLI profile folder if you use `power-platform-connect`.
 - `-Accept` — skip the interactive `SEED` prompt for scripted/automated runs.

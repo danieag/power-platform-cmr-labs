@@ -51,13 +51,13 @@ Once the starter solution is imported and its 4 Alternate Keys are `Active`,
 populate the 4 tables using whichever option you prefer (see
 [`assets/sample-data/README.md`](../sample-data/README.md) for full details):
 
-1. **Option 1 — Agentic (`dv-data` skill):** Run [Lab 1.3](../../labs/01-dataverse/03-sample-data-and-upserts.md).
-2. **Option 2 — One-command CLI script (~15 sec):**
+1. **Option 1 — Agentic (`dv-data` skill):** Run [Lab 1.3](../../labs/01-dataverse/03-sample-data-and-upserts.md) (primary Copy Prompt).
+2. **Option 2 — One-command CLI script (~15 sec, includes 2 dedicated `@contoso.example` technician Contacts & N:N links):** Use the **Fast-Track Alternative Copy Prompt** in [Lab 1.3](../../labs/01-dataverse/03-sample-data-and-upserts.md) or run:
    ```powershell
    .\scripts\Seed-SampleData.ps1 -EnvironmentUrl "https://<your-org>.crm.dynamics.com" -Prefix "dny" -CheckOnly
    .\scripts\Seed-SampleData.ps1 -EnvironmentUrl "https://<your-org>.crm.dynamics.com" -Prefix "dny"
    ```
-3. **Option 3 — Manual Maker Portal import (No CLI):** Upload [`ContosoEquipmentHub-SampleData.xlsx`](../sample-data/ContosoEquipmentHub-SampleData.xlsx) (or the 4 CSVs) under **Tables → Import** in order `1 → 2 → 3 → 4`.
+3. **Option 3 — Manual Maker Portal import (No CLI):** Upload [`ContosoEquipmentHub-SampleData.xlsx`](../sample-data/ContosoEquipmentHub-SampleData.xlsx) (or the 4 CSVs) under **Tables → Import** in order `1 → 2 → 3 → 4`. *(Note: Maker Portal Excel/CSV import does not populate N:N links — optionally add 2 Contacts under Authorized Operators on `EQ-1001` & `EQ-1002` afterward.)*
 
 ---
 
