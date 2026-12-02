@@ -27,6 +27,7 @@ Experience requirements:
 1. Screen 1 (Landing — Asset Directory):
    - Clean header bar with app title, search input (filters by Asset Name or Asset Tag), and Site Location filter dropdown.
    - Responsive gallery bound to our Equipment Assets Dataverse table showing Asset Tag, Name, Status badge, Condition Score, and Warranty Expiry.
+   - Keep the Gallery as the sole vertical scroll owner on all viewports with a compact header on narrow screens (avoids mobile auto-grow layout revisions).
    - Clicking an asset selects it and navigates to Screen 2, plus a primary "Log Service Request" button.
 2. Screen 2 (Quick Service Request Form):
    - Shows the selected Equipment Asset summary card at the top.
@@ -36,7 +37,8 @@ Experience requirements:
 
 ## What to Expect & Approvals
 
-- `/canvas-app` creates a clean dedicated `.pa.yaml` folder (`workspaces/field-checkin-canvas`), calls `sync_canvas`, runs the staged design specialists, presents the plan for your approval, authors `.pa.yaml` files using verified Fluent/Modern control metadata (`list_controls` / `describe_control`), and compiles live via `compile_canvas`.
+- `/canvas-app` creates a clean dedicated `.pa.yaml` folder (`workspaces/field-checkin-canvas`), calls `sync_canvas`, and runs **4 sequential planning subagents** (`functionality` → `screens` → `layout` → `discovery`) before asking for your approval — once approved, both screen builders run **in parallel** and compile quickly via `compile_canvas`.
+- Keeping the Gallery as the sole vertical scroll owner on all viewports prevents `discovery` from flagging a mobile auto-grow `NeedsRevision` retry loop, cutting planning time noticeably.
 - Watch your open Power Apps Studio tab — the new screens and controls appear live as `compile_canvas` succeeds!
 
 ## Verify It Worked
