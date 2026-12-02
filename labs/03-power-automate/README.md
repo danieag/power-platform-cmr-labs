@@ -4,6 +4,13 @@ Build, validate, publish, test, surgically edit, and diagnose Power Automate
 cloud flows connected to **Contoso Equipment & Service Hub** using the
 **`power-automate` plugin** (FlowAgent MCP server).
 
+## What You'll Build (Visual Preview)
+
+![Power Automate Designer — Contoso Service Request Escalation Summary Flow (Labs 3.2–3.3)](../../docs/images/sec03-flow-designer-escalation-summary.png)
+![Flow Details & 28-Day Run History — Published Instant Flow with Green Succeeded Runs (Labs 3.2–3.3)](../../docs/images/sec03-flow-details-and-run-history.png)
+![Live Run Outputs — Select Digest Lines & Compose Escalation Summary ($2,200 Highest Cost across 4 Requests)](../../docs/images/sec03-flow-run-outputs-digest-summary.png)
+![FlowAgent /diagnose-flow — High-Confidence Root-Cause Analysis & Approval-Gated Surgical Repair (Lab 3.4)](../../docs/images/sec03-flowagent-diagnose-and-surgical-repair.png)
+
 ## Required Plugin
 
 - `power-automate` *(from `microsoft/power-platform-skills` — requires Git, Node.js, Azure CLI + FlowAgent MCP linked to your saved environment via `power-platform-router`)*

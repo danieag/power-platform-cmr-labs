@@ -513,7 +513,24 @@ window.LABS_MANIFEST = {
           "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `/route-environments`, `/browse-flows` | Verifies FlowAgent MCP identity (`whoami`), selects your target environment, lists flows with pagination cursors, checks active connections, and inspects real connector operation schemas (`get_connector`, `get_operation_details`). |\n| `/create-flow` | Enforces modern `OpenApiConnection` definitions (`$authentication` + `$connections`), validates with `validate_flow` and `preflight_flow`, creates in `Stopped` state, and enables via `publish_flow` only after approval. |\n| `/manage-flows` & `edit_flow` | Runs flows live with `run_flow (wait: true)`, previews targeted JSON diffs (`preview_update`), edits one branch surgically without rewriting the whole flow, and maintains rollback backups (`list_backups`, `restore_backup`). |\n| `/debug-flow`, `/diagnose-flow` | Runs `diagnose_run` + `get_run_actions` + `get_run_action_content`, maps the `runAfter` dependency graph, separates **Root Failures** from **Cascading Skips**, and applies surgical repairs. |"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "alt": "Power Automate Designer — Contoso Service Request Escalation Summary Flow (Labs 3.2–3.3)",
+          "src": "images/sec03-flow-designer-escalation-summary.png"
+        },
+        {
+          "alt": "Flow Details & 28-Day Run History — Published Instant Flow with Green Succeeded Runs (Labs 3.2–3.3)",
+          "src": "images/sec03-flow-details-and-run-history.png"
+        },
+        {
+          "alt": "Live Run Outputs — Select Digest Lines & Compose Escalation Summary ($2,200 Highest Cost across 4 Requests)",
+          "src": "images/sec03-flow-run-outputs-digest-summary.png"
+        },
+        {
+          "alt": "FlowAgent /diagnose-flow — High-Confidence Root-Cause Analysis & Approval-Gated Surgical Repair (Lab 3.4)",
+          "src": "images/sec03-flowagent-diagnose-and-surgical-repair.png"
+        }
+      ],
       "track": "Core",
       "chapters": [
         {

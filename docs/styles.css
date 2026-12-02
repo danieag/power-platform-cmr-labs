@@ -776,7 +776,8 @@ body {
 
 .gallery-card img {
   width: 100%;
-  height: auto;
+  max-height: 280px;
+  object-fit: contain;
   display: block;
   background: var(--surface-2);
   border-bottom: 1px solid var(--border-subtle);
