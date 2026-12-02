@@ -14,9 +14,9 @@ Pages safely without starting over.
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 
-1. **Download & edit planning (`model-apps` `/genpage` Edit flow + `genpage-edit-planner`):** Pulls the live page source and config, isolates your exact `## Requested Changes`, and presents an edit plan before touching any code.
+1. **Download & edit planning (`model-apps` `/genpage` Edit flow + `genpage-edit-planner`):** Pulls the live page source and config into `workspaces/fleet-command-center`, isolates your exact `## Requested Changes`, and presents an edit plan before touching any code.
 2. **Schema expansion (`RuntimeTypes.ts`):** Adds `<YOUR_PREFIX>_assetcategory` to the generated DataAPI types alongside your existing tables.
-3. **Targeted UI + write action:** Adds the Asset Category condition breakdown, the 180-day Warranty Risk Watchlist, and an inline **Advance Status** DataAPI update button using exact typed Choice values.
+3. **Targeted UI + write action:** Adds the Asset Category Fluent progress-bar card, the 180-day Warranty Risk Watchlist, and an inline **Advance Status** DataAPI update button using exact typed Choice values.
 4. **Redeploy & verify:** Publishes the updated page back into **Contoso Operations Console** while keeping existing filters, Refresh button, and D3.js charts intact.
 
 ## Copy Prompt
@@ -24,10 +24,10 @@ Pages safely without starting over.
 > **How to run:** Open this Markdown guide to see what each step does, then copy the prompt below into your AI agent (your agent will pause with the edit plan for your approval before redeploying).
 
 ```text
-Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the model-apps /genpage skill (Edit flow) to update my existing "Fleet Health & SLA Command Center" Generative Page in "Contoso Operations Console":
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the model-apps /genpage skill (Edit flow, working directory workspaces/fleet-command-center) to update my existing "Fleet Health & SLA Command Center" Generative Page in "Contoso Operations Console":
 
 Requested changes:
-1. Add <YOUR_PREFIX>_assetcategory to the page's data bindings and render an "Average Condition Score by Asset Category" breakdown card/chart.
+1. Add <YOUR_PREFIX>_assetcategory to the page's data bindings and render an "Average Condition Score by Asset Category" Fluent progress-bar card (showing category name, asset count, average score, and a Fluent ProgressBar).
 2. Add a "Warranty Risk Watchlist" listing Equipment Assets whose Warranty Expiry is already past or within the next 180 days (Asset Tag, Name, Site Location, Condition Score, Days Until Expiry with red/amber Fluent badges).
 3. Add an inline "Advance Status" button on each Service Request row that updates <YOUR_PREFIX>_requeststatus in Dataverse (Open -> In Triage -> In Repair -> Resolved) via DataAPI, shows a Fluent feedback toast, and refreshes KPIs immediately.
 4. Keep the existing Site Location filter, Refresh button, and D3.js chart intact.
