@@ -2,12 +2,10 @@
 
 Build an enterprise-grade back-office **Operations Console** on top of your
 Dataverse tables using the **`model-apps` plugin** in **fast, bite-sized
-sequential steps** — starting with a lean working app in ~3 minutes, then
-layering on a dynamic QuickView form card, a 4-stage Business Process Flow, a
-modern command-bar button, a dynamic HTML Web Resource widget, app branding, and
+steps** — starting with a lean working app in ~3 minutes, then layering on a
+dynamic QuickView form card, a 4-stage Business Process Flow, a modern
+command-bar button, a dynamic HTML Web Resource widget, app branding, and
 finally custom **React 17 + Fluent UI v9 + D3.js Generative Pages** (`/genpage`).
-
-> **Why progressive steps (and no Business Rules)?** Testing live on Dataverse showed that bundling custom SVG icons, BPF, and roles into one giant prompt slows initial builds to 8+ minutes, and `/app-builder`'s declarative `businessRules[]` API (`CreateProcessWithWfomJson`) is switched off on many trial/demo/production environments. Splitting Section 2 into short sequential prompts keeps every turn fast, interactive, and 100% reliable everywhere.
 
 ## What You'll Build (Visual Preview)
 

@@ -13,8 +13,6 @@ Contoso Operations Console** Model-Driven App inside `<YOUR_SOLUTION_NAME>` in
 and custom security roles out of this first build so you see a working app
 quickly.
 
-> **Why no Business Rules here?** `/app-builder` authors declarative Business Rules via `CreateProcessWithWfomJson`, which is switched off on many trial, demo, and production Dataverse environments (returning HTTP 400 `0x80040216` regardless of how simple the rule is). Skipping `businessRules[]` guarantees a clean, green build everywhere.
-
 ## How It Works (Step-by-Step & Skills Breakdown)
 
 1. **Prompt 1 — Plan & Wireframes Only (`model-apps` `/app-builder`):** Inspects your 4 existing Dataverse tables (or proposes creating them from `standalone-seed-schema.json` if standalone), drafts a lean `app-spec.json` under `workspaces/operations-console` (4 Main forms with sub-grids, 4–5 views, 2 Choice charts, modern shell `newLook: true`), lints it, and pastes the ASCII wireframes in chat with **zero cloud writes**.
@@ -35,7 +33,7 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
    - Modern shell (newLook: true) with default table icons (skip custom SVG table icons for speed).
    - Adaptive Main forms with related sub-grids (Site Location -> Equipment Assets & Service Requests; Equipment Asset -> Service Requests; Asset Category -> Equipment Assets).
    - Clean views for all 4 tables (plus an "Open Service Requests" filtered view) and 2 Choice charts ("Assets by Status" Pie, "Service Requests by Priority" Column).
-   - Skip Business Rules, Business Process Flows, custom themes, and custom security roles for now (we will add QuickView, BPF, command buttons, HTML widget, and branding incrementally in Labs 2.2-2.3).
+   - Skip Business Process Flows, custom themes, and custom security roles for now (we will add QuickView, BPF, command buttons, HTML widget, and branding incrementally in Labs 2.2-2.3).
 3. Save app-spec.json locally, run lint, and paste the official ASCII whole-app wireframes directly in chat — then STOP so I can review or request a quick tweak before deploying.
 ```
 

@@ -28,7 +28,7 @@ enhancements in one single `--apply --publish`** (avoiding paying `/app-builder`
 > **How to run:** Open this Markdown guide to see what each step does, then copy the prompt below into your AI agent (it updates your local spec, shows the ~10-second dry-run plan for approval, and deploys both enhancements in **one single publish**).
 
 ```text
-Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the model-apps /app-builder skill to incrementally update my existing local spec at workspaces/operations-console/app-spec.json and deploy both additions in ONE single --apply --publish --verify run (do NOT overwrite existing views/charts or add businessRules[]):
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the model-apps /app-builder skill to incrementally update my existing local spec at workspaces/operations-console/app-spec.json and deploy both additions in ONE single --apply --publish --verify run (keep all existing views and charts intact):
 
 1. Add a QuickView form (formType: "QuickView") on <YOUR_PREFIX>_equipmentasset named "Equipment Health Card" displaying Asset Tag, Status, Condition Score, and Warranty Expiry, and embed it directly onto the "Operations Service Request" Main form via forms[].quickViews[] bound to <YOUR_PREFIX>_equipmentassetid (label: "Linked Equipment Health").
 2. Add an Active linear Business Process Flow named "Contoso Service Lifecycle" on <YOUR_PREFIX>_servicerequest with 4 stages (binding every step to a real column):

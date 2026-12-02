@@ -36,7 +36,7 @@ Show me the proposed table & column plan for approval before writing to Datavers
 
 - `dv-overview` selects the right surface (Python SDK `PowerPlatform-Dataverse-Client` / Dataverse CLI / Dataverse MCP) and **never** uses Node.js or hand-written solution XML for Dataverse metadata.
 - The agent confirms your target environment, solution unique name, and publisher prefix before creating any tables.
-- Notice we added `Approval Justification`, `Triage Complete`, and `Repair Verified` on `Service Request` — Section 2's Business Rule and Business Process Flow will bind directly to these columns!
+- Notice we added `Triage Complete` and `Repair Verified` on `Service Request` — Section 2's 4-stage Business Process Flow will bind directly to these columns!
 
 ## Verify It Worked
 

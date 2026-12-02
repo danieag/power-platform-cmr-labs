@@ -7,8 +7,8 @@
 
 See the payoff of building inside **one unmanaged solution** throughout the
 entire lab: inventory every component inside `<YOUR_SOLUTION_NAME>` (tables,
-relationships, keys, Model-Driven App, Generative Page, Business Rule, BPF,
-Cloud Flow, Canvas App, Power Pages site, PCF control), export both unmanaged
+relationships, keys, Model-Driven App, QuickView form, BPF, HTML Web Resource,
+Generative Page, Cloud Flow, Canvas App, Power Pages site, PCF control), export both unmanaged
 and managed `.zip` artifacts under `workspaces/alm-export/`, and unpack the
 solution with `pac solution unpack` into clean git-ready XML/source files.
 
