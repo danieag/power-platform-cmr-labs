@@ -29,6 +29,10 @@ window.LABS_MANIFEST = {
         "src": "images/sec02-genpage-fleet-command-center.png"
       },
       {
+        "alt": "Contoso Equipment Portal — React/Vite Power Apps Code App with Live Dataverse CRUD, M365 Connectors & Work IQ",
+        "src": "images/sec05-code-app-equipment-assets-dashboard.png"
+      },
+      {
         "alt": "Service Request Form — Active 4-Stage Business Process Flow & Dynamic Equipment Health QuickView Card",
         "src": "images/sec02-form-bpf-and-quickview.png"
       },
@@ -869,7 +873,24 @@ window.LABS_MANIFEST = {
           "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `/create-code-app` | Scaffolds official React/Vite template via `npx degit`, installs project-local `@microsoft/power-apps-cli@^1.3.0` (`pa`), initializes `power.config.json`, runs baseline `pa app push --solution-id <solution-guid>` into `<YOUR_SOLUTION_NAME>`, and creates `memory-bank.md`. |\n| `/add-dataverse` | Runs `pa app add data-source --connector dataverse --table ...` to generate typed TypeScript `*Model.ts` and `*Service.ts` CRUD clients for your existing lab Dataverse tables. |\n| `/list-connections`, `/add-datasource`, `/add-office365`, `/add-teams`, `/add-connector` | Discovers environment connections, wires dedicated M365 connectors (`office365`, `teams`) via inline connection resolution (`PA_INLINE_CONNECTIONS=yes`), and shows the generic `/add-connector` path (`shared_office365users`). |\n| `/add-workiq`, `/add-mcscopilot` | Adds **Work IQ Copilot MCP** (`shared_a365copilotchatmcp`) with a stateless-tolerant JSON-RPC `McpSession` wrapper, and optionally wires **Microsoft Copilot Studio** (`microsoftcopilotstudio`) to invoke your Section 8 agent. |\n| `/deploy` | Validates `npm run build` (blocking deploy on TypeScript errors) and pushes production bundles into `<YOUR_SOLUTION_NAME>` via `pa app push --solution-id <solution-guid>`. |"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "alt": "Contoso Equipment Portal — Live Dataverse KPI Bar, Filterable Equipment Assets Grid & Office 365 Profile Badge (Labs 5.2–5.3)",
+          "src": "images/sec05-code-app-equipment-assets-dashboard.png"
+        },
+        {
+          "alt": "Service Requests CRUD — Log New Service Requests Against Dataverse & Notify via Outlook or Teams (Labs 5.2–5.3)",
+          "src": "images/sec05-code-app-service-requests-crud.png"
+        },
+        {
+          "alt": "Ask Work IQ Slide-Out Panel — M365 Copilot MCP Search for Equipment Manuals, Maintenance Notes & Warranties (Lab 5.4)",
+          "src": "images/sec05-code-app-ask-workiq-panel.png"
+        },
+        {
+          "alt": "First-Launch Connector Consent — Outlook, Teams, Office 365 Users & Work IQ Copilot MCP Wired Inside the Power Apps Host (Lab 5.5)",
+          "src": "images/sec05-code-app-connector-consent.png"
+        }
+      ],
       "track": "Core",
       "chapters": [
         {

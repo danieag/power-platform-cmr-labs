@@ -6,6 +6,13 @@ exercising **every skill** in the Code Apps plugin: scaffolding, Dataverse CRUD
 codegen, connection discovery, M365 connectors, Work IQ Copilot Search, Copilot
 Studio invocation, generic connectors, and production deployment.
 
+## What You'll Build (Visual Preview)
+
+![Contoso Equipment Portal — Live Dataverse KPI Bar, Filterable Equipment Assets Grid & Office 365 Profile Badge (Labs 5.2–5.3)](../../docs/images/sec05-code-app-equipment-assets-dashboard.png)
+![Service Requests CRUD — Log New Service Requests Against Dataverse & Notify via Outlook or Teams (Labs 5.2–5.3)](../../docs/images/sec05-code-app-service-requests-crud.png)
+![Ask Work IQ Slide-Out Panel — M365 Copilot MCP Search for Equipment Manuals, Maintenance Notes & Warranties (Lab 5.4)](../../docs/images/sec05-code-app-ask-workiq-panel.png)
+![First-Launch Connector Consent — Outlook, Teams, Office 365 Users & Work IQ Copilot MCP Wired Inside the Power Apps Host (Lab 5.5)](../../docs/images/sec05-code-app-connector-consent.png)
+
 ## Required Plugin & Prerequisites
 
 - `code-apps-preview` *(from `microsoft/power-platform-skills` — requires Git and Node.js 22+; installs `@microsoft/power-apps-cli@^1.3.0` locally in the project)*

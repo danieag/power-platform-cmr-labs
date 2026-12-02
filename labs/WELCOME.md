@@ -48,5 +48,6 @@ cross-industry business scenario — **Contoso Equipment & Service Hub** — ins
 ## What You'll Build (Preview)
 
 ![Fleet Health & SLA Command Center — Generative Page inside Contoso Operations Console](../docs/images/sec02-genpage-fleet-command-center.png)
+![Contoso Equipment Portal — React/Vite Power Apps Code App with Live Dataverse CRUD, M365 Connectors & Work IQ](../docs/images/sec05-code-app-equipment-assets-dashboard.png)
 ![Service Request Form — Active 4-Stage Business Process Flow & Dynamic Equipment Health QuickView Card](../docs/images/sec02-form-bpf-and-quickview.png)
 ![Contoso Equipment Hub — Unmanaged Dataverse Solution with 4 Linked Custom Tables](../docs/images/sec01-dataverse-solution-tables.png)
