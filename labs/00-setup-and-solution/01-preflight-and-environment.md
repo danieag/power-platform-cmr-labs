@@ -62,5 +62,4 @@ Run a lightweight, non-blocking preflight to pick my target lab environment <YOU
 
 ## Next Step
 
-- **Path A (Full Build — tests the Dataverse plugin):** Open **[Lab 0.2 — Create Custom Publisher & Single Lab Solution](02-create-publisher-and-solution.md)** and copy its full prompt into your agent (the agent will also print it pre-filled for you).
-- **Path B (Fast-Track Starter Solution — skip building 4 tables):** Open **[Fast-Track Starter Solution Guide](../../assets/starter-solution/README.md)** to import the unmanaged starter solution and jump straight to Lab 1.3 + Sections 2–7.
+- Continue to **[Lab 0.2 — Solution Setup: Path A (Create Empty Solution) or Path B (Import Starter Solution)](02-create-publisher-and-solution.md)** — open its Markdown guide to choose between building the 4 Dataverse tables from scratch (**Path A → Lab 1.1**) or importing the bundled unmanaged starter zip in ~1 minute (**Path B → jump straight to Lab 1.3**).

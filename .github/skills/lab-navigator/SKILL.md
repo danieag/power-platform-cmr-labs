@@ -267,20 +267,20 @@ Only after the chapter's verification succeeds:
      this chat and in a fresh session). Keep accepting `"Next step"` or
      `"Run Lab X.Y"` only as convenience shortcuts if the user types them.
 
-### 4. Fast-Track Unmanaged Starter Solution Option (After Lab 0.1)
+### 4. Lab 0.2 Choice: Build Empty Solution (Path A) vs. Import Starter Solution (Path B)
 
-After Lab 0.1 confirms the target environment, briefly offer learners two paths:
+Right inside **Lab 0.2** (`labs/00-setup-and-solution/02-create-publisher-and-solution.md`),
+learners have both copyable paths side by side:
 - **Path A — Build from Scratch (recommended when testing the Dataverse plugin):**
-  Continue to Lab 0.2 and Section 1 (`Labs 1.1–1.4`).
-- **Path B — Fast-Track Starter Solution (jump straight to Apps & Flows):**
-  `assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip` is
-  bundled right in this repo (unmanaged, version `1.0.0.1`, publisher `dny` /
-  prefix `dny_`, containing all 4 custom tables, columns, Choices, 1:N lookups,
-  N:N `Authorized Operators` relationship, and 4 Alternate Keys). Offer to
-  import it (with explicit user approval) via
-  `pac solution import --path assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip --publish-changes`,
-  wait for the 4 alternate keys to become `Active`, set
+  Auto-discover existing publishers/solutions, create an empty unmanaged solution
+  with the learner's chosen prefix, and continue to **Lab 1.1–1.2**.
+- **Path B — Fast-Track Starter Import (Alternative Copy Prompt in Lab 0.2):**
+  Import the bundled unmanaged
+  `assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip` (v`1.0.0.1`,
+  publisher `dny` / prefix `dny_`, containing all 4 custom tables, columns,
+  Choices, 1:N lookups, N:N `Authorized Operators` relationship, and 4 Alternate
+  Keys) via `pac solution import --publish-changes` (after explicit user
+  approval), wait for the 4 Alternate Keys to become `Active`, save
   `solutionName: "ContosoEquipmentHub"`, `publisherName: "dny"`, and
-  `publisherPrefix: "dny"` in `.lab-state.json`, seed `assets/sample-data/*.csv`
-  (Lab 1.3), and jump straight into Section 2, 3, 4, 5, 6, or 7! (See
-  `assets/starter-solution/README.md`.)
+  `publisherPrefix: "dny"` in `.lab-state.json`, mark `0.2`, `1.1`, and `1.2`
+  complete (`currentChapter: "1.3"`), and hand off straight to **Lab 1.3**!

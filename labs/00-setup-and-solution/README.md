@@ -37,29 +37,27 @@ in time** only when you reach a section that uses them:
 | **Managed Runtime CLI (`ms`)** | Section 6 (`copilot-managed-runtime`) | `ms auth login` in Lab 6.1 |
 | **Workload MCPs** | Section 3 (FlowAgent), Section 4 (Canvas Studio tab), Section 8 (Copilot Studio) | Host-managed sign-in when you open that section |
 
-## Two Ways to Set Up Your Lab Tables (Path A vs. Path B)
+## Two Ways to Set Up Your Lab Solution & Tables (Inside Lab 0.2)
 
-After **Lab 0.1** confirms your target environment, choose the pace that fits
-your goal:
+After **Lab 0.1** confirms your target environment, **Lab 0.2** gives you two
+ready-to-copy prompts right on the same page:
 
-- **Path A — Full Build (Tests the Dataverse plugin):** Complete **Lab 0.2** and
-  **[Section 1 · Dataverse](../01-dataverse/README.md)** (`Labs 1.1–1.4`) to
-  build the publisher, unmanaged solution, 4 custom tables, relationships,
-  alternate keys, and sample data hands-on with `dv-solution`, `dv-metadata`,
-  `dv-data`, `dv-query`, and `dv-security`.
-- **Path B — Fast-Track Starter Solution (~2 min):** Import the pre-built
-  unmanaged starter solution (see
-  [`assets/starter-solution/README.md`](../../assets/starter-solution/README.md))
-  and seed the CSVs in Lab 1.3 — then jump straight into **Model-Driven Apps +
-  Generative Pages**, **Power Automate**, **Canvas Apps**, **Code Apps**,
-  **Copilot Managed Runtime**, or **Power Pages**!
+- **Path A — Full Build (Tests the Dataverse plugin):** Create an empty
+  unmanaged solution with your own custom publisher prefix in **Lab 0.2**, then
+  build the 4 tables, lookups, N:N relationship, keys, and sample data hands-on
+  in **[Section 1 · Dataverse](../01-dataverse/README.md)** (`Labs 1.1–1.4`).
+- **Path B — Fast-Track Starter Import (~1 min):** Copy the **Path B
+  Alternative Prompt** right inside **Lab 0.2** to import
+  [`ContosoEquipmentHub_Starter_Unmanaged.zip`](../../assets/starter-solution/README.md)
+  (publisher `dny` / prefix `dny_`, all 4 tables, lookups, N:N, and 4 Alternate
+  Keys pre-built) and jump straight to **Lab 1.3** + **Sections 2–7**!
 
 ## Chapters
 
 | Chapter | Topic | Time | Skills Exercised |
 | --- | --- | --- | --- |
 | [0.1](01-preflight-and-environment.md) | Pick Your Target Environment & Quick Preflight | ~5 min | `power-platform-router` *(optional)* or `pac auth create --deviceCode` + `pac env list` |
-| [0.2](02-create-publisher-and-solution.md) | Create Custom Publisher & Single Lab Solution | ~10 min | `dv-solution` (or `pac` fallback), `lab-navigator` |
+| [0.2](02-create-publisher-and-solution.md) | Solution Setup: Create Empty Solution (Path A) or Import Starter Zip (Path B) | ~2–10 min | `dv-solution`, `pac solution import`, `lab-navigator` |
 
 ---
 
