@@ -132,6 +132,8 @@ flowchart TB
 
 ## Lab Curriculum
 
+> **New here?** Start with the **[Welcome & Lab Overview](labs/WELCOME.md)** (also the default landing page on the [interactive web portal](https://danieag.github.io/power-platform-cmr-labs/)) for a full tour of the scenario, plugins, and visual previews of what you'll build!
+
 ### Core Connected Track *(Sections 0–5 + Section 10)*
 
 | Section | Chapters | Time | Plugin / Skills Tested | Start |

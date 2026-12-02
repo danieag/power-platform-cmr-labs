@@ -63,9 +63,16 @@ foreach ($f in $mdFiles) {
 }
 Add-Pass "Checked $linkCount relative Markdown links across $($mdFiles.Count) files"
 
-# 3. Verify every lab chapter has required sections & a non-empty Copy Prompt block
+# 3. Verify WELCOME.md and every lab chapter has required sections & a non-empty Copy Prompt block
+$welcomeFile = Join-Path $RepoRoot 'labs\WELCOME.md'
+if (-not (Test-Path -LiteralPath $welcomeFile)) {
+    Add-Failure "Missing introductory chapter: labs/WELCOME.md"
+} else {
+    Add-Pass "Introductory chapter labs/WELCOME.md verified"
+}
+
 $chapterFiles = Get-ChildItem -LiteralPath (Join-Path $RepoRoot 'labs') -Recurse -Filter '*.md' -File |
-    Where-Object { $_.Name -ne 'README.md' } |
+    Where-Object { $_.Name -ne 'README.md' -and $_.Name -ne 'WELCOME.md' } |
     Sort-Object FullName
 
 foreach ($cf in $chapterFiles) {

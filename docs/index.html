@@ -15,7 +15,7 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261202d" />
+  <link rel="stylesheet" href="styles.css?v=20261202e" />
 </head>
 <body>
   <header class="topbar">
@@ -87,7 +87,15 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="labs-data.js?v=20261202d"></script>
-  <script src="app.js?v=20261202d"></script>
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" aria-hidden="true">
+    <div class="lightbox-inner">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close preview">✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <p id="lightboxCaption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="labs-data.js?v=20261202e"></script>
+  <script src="app.js?v=20261202e"></script>
 </body>
 </html>

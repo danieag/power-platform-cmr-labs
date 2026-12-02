@@ -10,3 +10,4 @@
 *.py text eol=lf
 *.zip binary
 *.xlsx binary
+*.png binary

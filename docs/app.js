@@ -24,7 +24,7 @@
     publisherPrefix: "dny",
     defaultPrefixV2: true,
     completed: [],
-    activeId: allChapters[0] ? allChapters[0].id : "0.1",
+    activeId: manifest.welcome ? "welcome" : (allChapters[0] ? allChapters[0].id : "0.1"),
     trackFilter: "all",
     search: "",
   };
@@ -46,11 +46,19 @@
   }
 
   let state = loadState();
-  // Apply optional URL query params (?lab=1.3&env=US&sol=ContosoEquipmentHub&prefix=dny)
+  // Apply optional URL query params (?view=welcome | ?section=02-model-apps-genpage | ?lab=1.3&env=...&sol=...&prefix=...)
   try {
     const params = new URLSearchParams(window.location.search || "");
+    const pView = params.get("view");
+    const pSection = params.get("section");
     const pLab = params.get("lab");
-    if (pLab && allChapters.some((c) => c.id === pLab.trim())) state.activeId = pLab.trim();
+    if (pView === "welcome" && manifest.welcome) {
+      state.activeId = "welcome";
+    } else if (pSection && manifest.sections.some((s) => s.slug === pSection.trim())) {
+      state.activeId = `sec:${pSection.trim()}`;
+    } else if (pLab && allChapters.some((c) => c.id === pLab.trim())) {
+      state.activeId = pLab.trim();
+    }
     const pEnv = params.get("env");
     if (pEnv) state.envAlias = pEnv.trim();
     const pSol = params.get("sol");
@@ -85,6 +93,32 @@
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = document.getElementById("themeIcon");
   const themeLabel = document.getElementById("themeLabel");
+  const lightboxEl = document.getElementById("lightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+
+  function openLightbox(src, alt) {
+    if (!lightboxEl || !lightboxImg) return;
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || "";
+    if (lightboxCaption) lightboxCaption.textContent = alt || "";
+    lightboxEl.classList.add("open");
+    lightboxEl.setAttribute("aria-hidden", "false");
+  }
+
+  function closeLightbox() {
+    if (!lightboxEl) return;
+    lightboxEl.classList.remove("open");
+    lightboxEl.setAttribute("aria-hidden", "true");
+  }
+
+  if (lightboxClose) lightboxClose.addEventListener("click", closeLightbox);
+  if (lightboxEl) {
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl) closeLightbox();
+    });
+  }
 
   function setDrawerOpen(open) {
     if (!sidebarEl) return;
@@ -102,7 +136,10 @@
   if (drawerClose) drawerClose.addEventListener("click", () => setDrawerOpen(false));
   if (drawerBackdrop) drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") setDrawerOpen(false);
+    if (e.key === "Escape") {
+      setDrawerOpen(false);
+      closeLightbox();
+    }
   });
 
   function getInitialTheme() {
@@ -187,6 +224,18 @@
     return s;
   }
 
+  function parseTableCells(line) {
+    return line
+      .replace(/^\|/, "")
+      .replace(/\|$/, "")
+      .split("|")
+      .map((c) => c.trim());
+  }
+
+  function isTableSepLine(line) {
+    return /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?$/.test(line);
+  }
+
   function renderMarkdownBlock(md) {
     if (!md) return "";
     const lines = md.split(/\r?\n/);
@@ -200,10 +249,24 @@
       }
     };
 
-    for (const rawLine of lines) {
-      const line = rawLine.trim();
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
       if (!line) {
         flush();
+        continue;
+      }
+      // Markdown pipe table detection
+      if (line.includes("|") && i + 1 < lines.length && isTableSepLine(lines[i + 1].trim())) {
+        flush();
+        const headers = parseTableCells(line);
+        const rows = [];
+        i += 2;
+        while (i < lines.length && lines[i].trim().includes("|") && !/^#{1,6}\s/.test(lines[i].trim())) {
+          rows.push(parseTableCells(lines[i].trim()));
+          i++;
+        }
+        i--;
+        blocks.push({ type: "table", headers, rows });
         continue;
       }
       if (/^>\s*/.test(line)) {
@@ -221,7 +284,6 @@
         flush();
         current = { type: "ol-item", text: line.replace(/^\d+\.\s+/, "") };
       } else if (current) {
-        // Soft-wrapped continuation of the current paragraph or list item
         current.text += " " + line;
       } else {
         current = { type: "p", text: line };
@@ -239,7 +301,14 @@
     };
 
     for (const b of blocks) {
-      if (b.type === "ul-item") {
+      if (b.type === "table") {
+        closeList();
+        const headHtml = b.headers.map((h) => `<th>${formatInline(h)}</th>`).join("");
+        const bodyHtml = b.rows
+          .map((r) => `<tr>${r.map((cell) => `<td>${formatInline(cell)}</td>`).join("")}</tr>`)
+          .join("");
+        html += `<div class="table-wrap"><table class="md-table"><thead><tr>${headHtml}</tr></thead><tbody>${bodyHtml}</tbody></table></div>`;
+      } else if (b.type === "ul-item") {
         if (listTag !== "ul") { closeList(); html += "<ul>"; listTag = "ul"; }
         html += `<li>${formatInline(b.text)}</li>`;
       } else if (b.type === "ol-item") {
@@ -252,6 +321,49 @@
     }
     closeList();
     return html;
+  }
+
+  function renderGallerySection(images, title) {
+    if (!Array.isArray(images) || !images.length) return "";
+    const itemsHtml = images.map((img, i) => `
+      <figure class="gallery-card" data-gallery-src="${escapeHtml(img.src)}" data-gallery-alt="${escapeHtml(img.alt)}" tabindex="0" role="button" aria-label="Zoom screenshot ${i + 1}: ${escapeHtml(img.alt)}">
+        <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy" />
+        ${img.alt ? `<figcaption>${escapeHtml(img.alt)}</figcaption>` : ""}
+      </figure>
+    `).join("");
+    return `
+      <section class="card">
+        <h3>
+          <span>${escapeHtml(title || "What You'll Build (Visual Preview)")}</span>
+          <span class="badge">Click any image to zoom</span>
+        </h3>
+        <div class="gallery-grid">${itemsHtml}</div>
+      </section>
+    `;
+  }
+
+  function bindGalleryEvents() {
+    chapterView.querySelectorAll(".gallery-card").forEach((card) => {
+      const open = () => {
+        openLightbox(card.getAttribute("data-gallery-src"), card.getAttribute("data-gallery-alt"));
+      };
+      card.addEventListener("click", open);
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          open();
+        }
+      });
+    });
+  }
+
+  function navigateTo(targetId) {
+    state.activeId = targetId;
+    saveState();
+    setDrawerOpen(false);
+    renderNav();
+    renderChapter();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function interpolate(text) {
@@ -291,6 +403,16 @@
     const q = (state.search || "").toLowerCase().trim();
     navTree.innerHTML = "";
 
+    // Top Introductory Chapter: Welcome & Lab Overview
+    if (manifest.welcome && (!q || "welcome overview intro plugins getting started".includes(q))) {
+      const wBtn = document.createElement("button");
+      wBtn.type = "button";
+      wBtn.className = `nav-item nav-welcome${state.activeId === "welcome" ? " active" : ""}`;
+      wBtn.innerHTML = `<span class="nav-id">★</span><span class="nav-label">Welcome &amp; Lab Overview</span>`;
+      wBtn.addEventListener("click", () => navigateTo("welcome"));
+      navTree.appendChild(wBtn);
+    }
+
     manifest.sections.forEach((sec) => {
       const matching = (sec.chapters || []).filter((ch) => {
         if (state.trackFilter !== "all" && !ch.track.startsWith(state.trackFilter)) return false;
@@ -299,7 +421,8 @@
           ch.id.toLowerCase().includes(q) ||
           ch.title.toLowerCase().includes(q) ||
           ch.skills.toLowerCase().includes(q) ||
-          sec.title.toLowerCase().includes(q)
+          sec.title.toLowerCase().includes(q) ||
+          (sec.summary || "").toLowerCase().includes(q)
         );
       });
       if (!matching.length) return;
@@ -311,25 +434,233 @@
       h.textContent = sec.title;
       secEl.appendChild(h);
 
+      // Clickable Section Introduction / Overview row
+      const secKey = `sec:${sec.slug}`;
+      const overviewBtn = document.createElement("button");
+      overviewBtn.type = "button";
+      overviewBtn.className = `nav-item nav-overview${state.activeId === secKey ? " active" : ""}`;
+      const imgCount = Array.isArray(sec.images) ? sec.images.length : 0;
+      const imgBadge = imgCount > 0 ? ` (${imgCount} preview${imgCount > 1 ? "s" : ""})` : "";
+      overviewBtn.innerHTML = `<span class="nav-id">Intro</span><span class="nav-label">Section Overview${imgBadge}</span>`;
+      overviewBtn.addEventListener("click", () => navigateTo(secKey));
+      secEl.appendChild(overviewBtn);
+
       matching.forEach((ch) => {
         const isDone = state.completed.includes(ch.id);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `nav-item${ch.id === state.activeId ? " active" : ""}${isDone ? " done" : ""}`;
         btn.innerHTML = `<span class="nav-status">${isDone ? "✓" : ""}</span><span class="nav-id">${escapeHtml(ch.id)}</span><span class="nav-label">${escapeHtml(ch.title)}</span>`;
-        btn.addEventListener("click", () => {
-          state.activeId = ch.id;
-          saveState();
-          setDrawerOpen(false);
-          renderNav();
-          renderChapter();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        });
+        btn.addEventListener("click", () => navigateTo(ch.id));
         secEl.appendChild(btn);
       });
 
       navTree.appendChild(secEl);
     });
+  }
+
+  function renderWelcomeView() {
+    const w = manifest.welcome;
+    if (!w) {
+      navigateTo(allChapters[0] ? allChapters[0].id : "0.1");
+      return;
+    }
+    const firstChapterId = allChapters[0] ? allChapters[0].id : "0.1";
+    const sec2 = manifest.sections.find((s) => s.slug.startsWith("02-"));
+    const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${w.file}`;
+
+    const blocksHtml = (w.blocks || []).map((b) => `
+      <section class="card prose">
+        <h3>${formatInline(b.heading)}</h3>
+        ${renderMarkdownBlock(interpolate(b.body))}
+      </section>
+    `).join("");
+
+    const sectionTilesHtml = manifest.sections.map((sec) => {
+      const doneInSec = (sec.chapters || []).filter((c) => state.completed.includes(c.id)).length;
+      const imgNote = Array.isArray(sec.images) && sec.images.length ? ` · ${sec.images.length} screenshot${sec.images.length > 1 ? "s" : ""}` : "";
+      return `
+        <button class="section-tile" type="button" data-sec-slug="${escapeHtml(sec.slug)}">
+          <span class="section-tile-title">${escapeHtml(sec.title)}</span>
+          <span class="section-tile-meta">${escapeHtml(sec.track)} · ${(sec.chapters || []).length} labs (${doneInSec} done)${imgNote}</span>
+        </button>
+      `;
+    }).join("");
+
+    chapterView.innerHTML = `
+      <div class="chapter-switcher-bar">
+        <button id="topDrawerBtn" class="btn" type="button">☰ All Chapters</button>
+        <span class="chapter-switcher-pos">Welcome · ${manifest.sections.length} Sections · ${allChapters.length} Labs</span>
+        <button id="topStartBtn" class="btn btn-primary" type="button">Start Lab 0.1 →</button>
+      </div>
+
+      <div class="badges">
+        <span class="badge accent">Introduction</span>
+        <span class="badge">${manifest.sections.length} Sections</span>
+        <span class="badge">${allChapters.length} Hands-On Labs</span>
+        <span class="badge">Scenario: ${escapeHtml(manifest.scenario)}</span>
+      </div>
+      <h2 class="chapter-title">${escapeHtml(w.title)}</h2>
+
+      <section class="card welcome-hero prose">
+        ${renderMarkdownBlock(interpolate(w.intro))}
+        <div class="hero-actions">
+          <button id="heroStartBtn" class="btn btn-primary" type="button">Start Lab 0.1 — Pick Environment →</button>
+          <button id="heroSec0Btn" class="btn" type="button">Open Section 0 Overview</button>
+          ${sec2 ? `<button id="heroSec2Btn" class="btn" type="button">Preview Section 2 Screenshots</button>` : ""}
+        </div>
+      </section>
+
+      ${renderGallerySection(w.images, "What You'll Build (Live Screenshots)")}
+
+      ${blocksHtml}
+
+      <section class="card">
+        <h3>
+          <span>Browse All ${manifest.sections.length} Lab Sections</span>
+          <span class="badge">Click any section for its overview &amp; chapters</span>
+        </h3>
+        <div class="section-grid">${sectionTilesHtml}</div>
+      </section>
+
+      <footer class="chapter-footer">
+        <div></div>
+        <a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener">View Welcome Markdown on GitHub ↗</a>
+        <div>
+          <button id="footerStartBtn" class="btn btn-primary" type="button">Begin Section 0 Overview →</button>
+        </div>
+      </footer>
+    `;
+
+    const topDrawerBtn = document.getElementById("topDrawerBtn");
+    if (topDrawerBtn) topDrawerBtn.addEventListener("click", () => setDrawerOpen(true));
+    const topStartBtn = document.getElementById("topStartBtn");
+    if (topStartBtn) topStartBtn.addEventListener("click", () => navigateTo(firstChapterId));
+    const heroStartBtn = document.getElementById("heroStartBtn");
+    if (heroStartBtn) heroStartBtn.addEventListener("click", () => navigateTo(firstChapterId));
+    const heroSec0Btn = document.getElementById("heroSec0Btn");
+    if (heroSec0Btn && manifest.sections[0]) heroSec0Btn.addEventListener("click", () => navigateTo(`sec:${manifest.sections[0].slug}`));
+    const heroSec2Btn = document.getElementById("heroSec2Btn");
+    if (heroSec2Btn && sec2) heroSec2Btn.addEventListener("click", () => navigateTo(`sec:${sec2.slug}`));
+    const footerStartBtn = document.getElementById("footerStartBtn");
+    if (footerStartBtn && manifest.sections[0]) footerStartBtn.addEventListener("click", () => navigateTo(`sec:${manifest.sections[0].slug}`));
+
+    chapterView.querySelectorAll(".section-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        const slug = tile.getAttribute("data-sec-slug");
+        if (slug) navigateTo(`sec:${slug}`);
+      });
+    });
+
+    bindGalleryEvents();
+  }
+
+  function renderSectionOverview(slug) {
+    const secIdx = manifest.sections.findIndex((s) => s.slug === slug);
+    const sec = manifest.sections[secIdx];
+    if (!sec) {
+      renderWelcomeView();
+      return;
+    }
+
+    const firstCh = sec.chapters && sec.chapters[0] ? sec.chapters[0] : null;
+    const prevSec = secIdx > 0 ? manifest.sections[secIdx - 1] : null;
+    const nextSec = secIdx < manifest.sections.length - 1 ? manifest.sections[secIdx + 1] : null;
+    const doneInSec = (sec.chapters || []).filter((c) => state.completed.includes(c.id)).length;
+    const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${sec.readmeFile}`;
+
+    const blocksHtml = (sec.introBlocks || []).map((b) => `
+      <section class="card prose">
+        <h3>${formatInline(b.heading)}</h3>
+        ${renderMarkdownBlock(interpolate(b.body))}
+      </section>
+    `).join("");
+
+    const chaptersListHtml = (sec.chapters || []).map((ch) => {
+      const isDone = state.completed.includes(ch.id);
+      return `
+        <button class="chapter-row-btn${isDone ? " done" : ""}" type="button" data-ch-id="${escapeHtml(ch.id)}">
+          <div class="chapter-row-left">
+            <span class="nav-status" style="${isDone ? "background:var(--success-bg);border-color:var(--success);color:var(--success);" : ""}">${isDone ? "✓" : ""}</span>
+            <span class="nav-id">Lab ${escapeHtml(ch.id)}</span>
+            <span class="chapter-row-title">${escapeHtml(ch.title)}</span>
+          </div>
+          <span class="chapter-row-meta">${escapeHtml(ch.time || "")}</span>
+        </button>
+      `;
+    }).join("");
+
+    chapterView.innerHTML = `
+      <div class="chapter-switcher-bar">
+        <button id="topDrawerBtn" class="btn" type="button">☰ All Chapters</button>
+        <span class="chapter-switcher-pos">Section Intro (${doneInSec}/${(sec.chapters || []).length} done)</span>
+        ${firstCh ? `<button id="topStartSecBtn" class="btn btn-primary" type="button">Start Lab ${escapeHtml(firstCh.id)} →</button>` : ""}
+      </div>
+
+      <div class="badges">
+        <span class="badge accent">Section Introduction</span>
+        <span class="badge">${escapeHtml(sec.track)}</span>
+        <span class="badge">${(sec.chapters || []).length} Chapters</span>
+        ${doneInSec === (sec.chapters || []).length && (sec.chapters || []).length > 0 ? '<span class="badge done">✓ Section Completed</span>' : `<span class="badge">${doneInSec} / ${(sec.chapters || []).length} done</span>`}
+      </div>
+      <h2 class="chapter-title">${escapeHtml(sec.title)}</h2>
+
+      <section class="card welcome-hero prose">
+        ${renderMarkdownBlock(interpolate(sec.intro || sec.summary))}
+        <div class="hero-actions">
+          ${firstCh ? `<button id="startFirstChBtn" class="btn btn-primary" type="button">Start Lab ${escapeHtml(firstCh.id)} — ${escapeHtml(firstCh.title)} →</button>` : ""}
+          <button id="backWelcomeBtn" class="btn" type="button">← Welcome Overview</button>
+        </div>
+      </section>
+
+      ${renderGallerySection(sec.images, "What You'll Build in This Section")}
+
+      ${blocksHtml}
+
+      <section class="card">
+        <h3>
+          <span>Chapters in This Section</span>
+          <span class="badge">Click any lab to open its prompts</span>
+        </h3>
+        <div class="section-chapters-list">${chaptersListHtml}</div>
+      </section>
+
+      <footer class="chapter-footer">
+        <div>
+          ${prevSec ? `<button id="prevSecBtn" class="btn" type="button">← Previous Section</button>` : `<button id="prevWelcomeBtn" class="btn" type="button">← Welcome Overview</button>`}
+        </div>
+        <a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener">View Section README on GitHub ↗</a>
+        <div>
+          ${firstCh ? `<button id="footerStartSecBtn" class="btn btn-primary" type="button">Start Lab ${escapeHtml(firstCh.id)} →</button>` : (nextSec ? `<button id="nextSecBtn" class="btn btn-primary" type="button">Next Section →</button>` : "")}
+        </div>
+      </footer>
+    `;
+
+    const topDrawerBtn = document.getElementById("topDrawerBtn");
+    if (topDrawerBtn) topDrawerBtn.addEventListener("click", () => setDrawerOpen(true));
+    const topStartSecBtn = document.getElementById("topStartSecBtn");
+    if (topStartSecBtn && firstCh) topStartSecBtn.addEventListener("click", () => navigateTo(firstCh.id));
+    const startFirstChBtn = document.getElementById("startFirstChBtn");
+    if (startFirstChBtn && firstCh) startFirstChBtn.addEventListener("click", () => navigateTo(firstCh.id));
+    const footerStartSecBtn = document.getElementById("footerStartSecBtn");
+    if (footerStartSecBtn && firstCh) footerStartSecBtn.addEventListener("click", () => navigateTo(firstCh.id));
+    const backWelcomeBtn = document.getElementById("backWelcomeBtn");
+    if (backWelcomeBtn) backWelcomeBtn.addEventListener("click", () => navigateTo("welcome"));
+    const prevWelcomeBtn = document.getElementById("prevWelcomeBtn");
+    if (prevWelcomeBtn) prevWelcomeBtn.addEventListener("click", () => navigateTo("welcome"));
+    const prevSecBtn = document.getElementById("prevSecBtn");
+    if (prevSecBtn && prevSec) prevSecBtn.addEventListener("click", () => navigateTo(`sec:${prevSec.slug}`));
+    const nextSecBtn = document.getElementById("nextSecBtn");
+    if (nextSecBtn && nextSec) nextSecBtn.addEventListener("click", () => navigateTo(`sec:${nextSec.slug}`));
+
+    chapterView.querySelectorAll(".chapter-row-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cid = btn.getAttribute("data-ch-id");
+        if (cid) navigateTo(cid);
+      });
+    });
+
+    bindGalleryEvents();
   }
 
   function toggleComplete(id, forceVal) {
@@ -343,6 +674,15 @@
   }
 
   function renderChapter() {
+    if (state.activeId === "welcome") {
+      renderWelcomeView();
+      return;
+    }
+    if (typeof state.activeId === "string" && state.activeId.startsWith("sec:")) {
+      renderSectionOverview(state.activeId.slice(4));
+      return;
+    }
+
     const idx = Math.max(0, allChapters.findIndex((c) => c.id === state.activeId));
     const ch = allChapters[idx];
     if (!ch) return;
@@ -389,7 +729,7 @@
         </div>
       </div>
       <div class="badges">
-        <span class="badge accent">${escapeHtml(ch.sectionTitle)}</span>
+        <button id="secOverviewBadge" class="badge accent badge-link" type="button" title="Open section introduction &amp; screenshots">← ${escapeHtml(ch.sectionTitle)} (Overview)</button>
         ${ch.time ? `<span class="badge">${escapeHtml(ch.time)}</span>` : ""}
         ${ch.track ? `<span class="badge">${escapeHtml(ch.track)}</span>` : ""}
         ${ch.mode ? `<span class="badge">${escapeHtml(ch.mode)}</span>` : ""}
@@ -508,13 +848,12 @@
 
     const nextBtn = document.getElementById("nextBtn");
     if (nextBtn && next) {
-      nextBtn.addEventListener("click", () => {
-        state.activeId = next.id;
-        saveState();
-        renderNav();
-        renderChapter();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+      nextBtn.addEventListener("click", () => navigateTo(next.id));
+    }
+
+    const secOverviewBadge = document.getElementById("secOverviewBadge");
+    if (secOverviewBadge) {
+      secOverviewBadge.addEventListener("click", () => navigateTo(`sec:${ch.sectionSlug}`));
     }
 
     const topDrawerBtn = document.getElementById("topDrawerBtn");

@@ -9,6 +9,13 @@ finally custom **React 17 + Fluent UI v9 + D3.js Generative Pages** (`/genpage`)
 
 > **Why progressive steps (and no Business Rules)?** Testing live on Dataverse showed that bundling custom SVG icons, BPF, and roles into one giant prompt slows initial builds to 8+ minutes, and `/app-builder`'s declarative `businessRules[]` API (`CreateProcessWithWfomJson`) is switched off on many trial/demo/production environments. Splitting Section 2 into short sequential prompts keeps every turn fast, interactive, and 100% reliable everywhere.
 
+## What You'll Build (Visual Preview)
+
+![Fleet Health & SLA Command Center — React 17 + Fluent UI v9 + D3.js Generative Page (Labs 2.4–2.5)](../../docs/images/sec02-genpage-fleet-command-center.png)
+![Service Request Form — Active 4-Stage Business Process Flow & Dynamic Equipment Health QuickView Card (Lab 2.2)](../../docs/images/sec02-form-bpf-and-quickview.png)
+![Equipment Asset Form — Modern Command-Bar Button (Flag Needs Service) & Related Sub-Grid (Labs 2.1 & 2.3)](../../docs/images/sec02-form-command-bar-flag-service.png)
+![Live Fleet Pulse — Dynamic HTML Web Resource Widget Querying Live Dataverse KPIs (Lab 2.3)](../../docs/images/sec02-html-widget-live-fleet-pulse.png)
+
 ## Required Plugin
 
 - `model-apps` *(from `microsoft/power-platform-skills` — requires Git, Node.js 22+, .NET 10 SDK, PAC CLI > 2.10.0, Azure CLI)*

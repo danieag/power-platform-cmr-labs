@@ -29,7 +29,86 @@ function Get-FirstCodeBlock {
     return ""
 }
 
+function Parse-IntroMarkdown {
+    param(
+        [string]$Markdown,
+        [string[]]$SkipHeadings = @('Chapters', 'Modules (Pick Any)')
+    )
+
+    $titleMatch = [regex]::Match($Markdown, '(?m)^#\s+(.+)$')
+    $title = if ($titleMatch.Success) { $titleMatch.Groups[1].Value.Trim() } else { "" }
+
+    $leadMatch = [regex]::Match($Markdown, '(?ms)^#\s+[^\r\n]+\r?\n(.*?)(?=^##\s+|\z)')
+    $leadText = if ($leadMatch.Success) { $leadMatch.Groups[1].Value.Trim() } else { "" }
+
+    $blocks = New-Object System.Collections.Generic.List[object]
+    $images = New-Object System.Collections.Generic.List[object]
+
+    $h2Matches = [regex]::Matches($Markdown, '(?ms)^##\s+([^\r\n]+)\r?\n(.*?)(?=^##\s+|\z)')
+    foreach ($hm in $h2Matches) {
+        $heading = $hm.Groups[1].Value.Trim()
+        $body = $hm.Groups[2].Value.Trim()
+
+        # Trim trailing "---" footer navigation prompt if present
+        $body = ([regex]::Replace($body, '(?ms)\n---\s*\n.*\z', '')).Trim()
+
+        if ($SkipHeadings -contains $heading) { continue }
+
+        # Extract any Markdown images in this section
+        $imgMatches = [regex]::Matches($body, '!\[([^\]]*)\]\(([^)\s]+)\)')
+        foreach ($im in $imgMatches) {
+            $alt = $im.Groups[1].Value.Trim()
+            $rawSrc = $im.Groups[2].Value.Trim()
+            $webSrc = if ($rawSrc -match '^(?:\.\./)+docs/(images/.+)$') { $Matches[1] } else { $rawSrc }
+            $images.Add([ordered]@{
+                alt = $alt
+                src = $webSrc
+            })
+        }
+
+        if ($heading -match "^What You'll Build") {
+            # Visual preview images are rendered in the dedicated gallery
+            continue
+        }
+
+        # Remove mermaid code fences (no mermaid runtime bundled in static portal) and standalone image lines
+        $cleanBody = [regex]::Replace($body, '(?ms)```mermaid\r?\n.*?\r?\n```', '')
+        $cleanBody = [regex]::Replace($cleanBody, '(?m)^\s*!\[[^\]]*\]\([^)\s]+\)\s*$', '')
+        $cleanBody = $cleanBody.Trim()
+
+        if (-not [string]::IsNullOrWhiteSpace($cleanBody)) {
+            $blocks.Add([ordered]@{
+                heading = $heading
+                body    = $cleanBody
+            })
+        }
+    }
+
+    return [ordered]@{
+        title  = $title
+        intro  = $leadText
+        blocks = $blocks
+        images = $images
+    }
+}
+
 $labsDir = Join-Path $RepoRoot 'labs'
+
+# Parse Welcome / Introductory first chapter (labs/WELCOME.md)
+$welcomePath = Join-Path $labsDir 'WELCOME.md'
+$welcomeObj = $null
+if (Test-Path -LiteralPath $welcomePath) {
+    $welcomeRaw = (Get-Content -LiteralPath $welcomePath -Raw -Encoding UTF8) -replace "`r`n", "`n"
+    $wParsed = Parse-IntroMarkdown -Markdown $welcomeRaw -SkipHeadings @()
+    $welcomeObj = [ordered]@{
+        title  = $wParsed.title
+        file   = 'labs/WELCOME.md'
+        intro  = $wParsed.intro
+        blocks = $wParsed.blocks
+        images = $wParsed.images
+    }
+}
+
 $sectionDirs = Get-ChildItem -LiteralPath $labsDir -Directory | Sort-Object Name
 
 $sections = New-Object System.Collections.Generic.List[object]
@@ -38,8 +117,8 @@ foreach ($secDir in $sectionDirs) {
     $readmePath = Join-Path $secDir.FullName 'README.md'
     $readmeText = if (Test-Path -LiteralPath $readmePath) { (Get-Content -LiteralPath $readmePath -Raw -Encoding UTF8) -replace "`r`n", "`n" } else { "" }
 
-    $secTitleMatch = [regex]::Match($readmeText, '(?m)^#\s+(.+)$')
-    $secTitle = if ($secTitleMatch.Success) { $secTitleMatch.Groups[1].Value.Trim() } else { $secDir.Name }
+    $parsedReadme = Parse-IntroMarkdown -Markdown $readmeText
+    $secTitle = if ($parsedReadme.title) { $parsedReadme.title } else { $secDir.Name }
 
     $secSummary = ""
     if ($readmeText) {
@@ -164,19 +243,24 @@ foreach ($secDir in $sectionDirs) {
 
     $trackLabel = if ($chapters.Count -gt 0) { $chapters[0].track } else { "Core" }
     $sections.Add([ordered]@{
-        slug     = $secDir.Name
-        title    = $secTitle
-        summary  = $secSummary
-        track    = $trackLabel
-        chapters = $chapters
+        slug        = $secDir.Name
+        title       = $secTitle
+        readmeFile  = ("labs/{0}/README.md" -f $secDir.Name)
+        summary     = $secSummary
+        intro       = $parsedReadme.intro
+        introBlocks = $parsedReadme.blocks
+        images      = $parsedReadme.images
+        track       = $trackLabel
+        chapters    = $chapters
     })
 }
 
 $manifest = [ordered]@{
-    schemaVersion = 1
+    schemaVersion = 2
     scenario      = "Contoso Equipment & Service Hub"
     repoSlug      = "danieag/power-platform-cmr-labs"
     setupRepoUrl  = "https://github.com/danieag/power-platform-cmr-setup"
+    welcome       = $welcomeObj
     sections      = $sections
 }
 

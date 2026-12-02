@@ -20,6 +20,12 @@ All four custom tables follow strict **dependency-tier order** (Tier 0 → Tier 
 → Tier 2), include **Alternate Keys** for idempotent upserts, and inherit your
 custom publisher prefix (`<YOUR_PREFIX>_`).
 
+## What You'll Build (Visual Preview)
+
+![Contoso Equipment Hub Solution Overview — 4 Custom Dataverse Tables & Contact N:N](../../docs/images/sec01-dataverse-solution-tables.png)
+
+*Unmanaged solution `ContosoEquipmentHub` in Power Apps Maker Portal showing all 4 custom tables (`Asset Category`, `Site Location`, `Equipment Asset`, `Service Request`) plus the `Contact` reference used by the N:N `Authorized Operators` relationship.*
+
 ## Required Plugin
 
 - `dataverse` *(opt-in plugin from `danieag/power-platform-cmr-setup`)*
