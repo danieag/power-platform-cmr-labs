@@ -17,6 +17,7 @@ to show the signed-in operator's profile and manager).
 1. **Connection discovery (`code-apps-preview` `/list-connections`):** Lists active connections in `<YOUR_ENV_ALIAS>` before wiring new connectors.
 2. **Dedicated M365 skills (`/add-office365`, `/add-teams`):** Runs `pa app add data-source` with CLI 1.3+ inline connection support to add Outlook dispatch email and Teams channel escalation UI actions.
 3. **Generic connector fallback (`/add-connector` / `/add-datasource`):** Demonstrates adding a connector without a dedicated skill (`shared_office365users`) to display the signed-in operator's profile in the header.
+4. **Live Local Play preview (`npm run dev`):** Ensures the local Vite dev server is running (auto-reloading the updated `power.config.json`) and prints the **`Local Play:` URL** so you can test the profile badge, Outlook email modal, and Teams picker live before pushing in Lab 5.5.
 
 ## Copy Prompt
 
@@ -29,21 +30,23 @@ Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>), show
 2. Use /add-office365 to add the Office 365 Outlook connector (confirming with me before creating any new connection) and add a "Send Dispatch Email" button on each Service Request card that opens a small modal pre-filled with the Site Manager Email, Request Code, Asset Tag, and Issue Summary (defaulting recipient to my own signed-in email for safe lab testing).
 3. Use /add-teams to add the Microsoft Teams connector and add an optional "Post Escalation to Teams" button (letting the user pick a channel dynamically rather than hardcoding channel IDs).
 4. Use the generic /add-connector skill (or /add-datasource router) to add the "Office 365 Users" connector (shared_office365users) so the app header shows the signed-in technician's real display name, job title, and department.
-5. Run npm run build to confirm clean compilation and update memory-bank.md.
+5. Run npm run build to confirm clean compilation and update memory-bank.md (do NOT push to the hosted app yet).
+6. Ensure the local Vite dev server (npm run dev) is running in the background (starting it if not already running) and print the clickable "Local Play" URL so I can immediately preview the operator profile badge, Send Dispatch Email modal, and Teams Escalation picker live inside the Power Apps host.
 ```
 
 ## What to Expect & Approvals
 
 - With `@microsoft/power-apps-cli@^1.3.0`, each `/add-*` skill runs `pa app add data-source --connector <id> --non-interactive` and asks your permission if creating a new connection in `<YOUR_ENV_ALIAS>` is required (opening a browser sign-in if consent is needed).
 - Notice how `/add-office365` and `/add-teams` have dedicated first-class skills, while connectors without a dedicated skill (like `shared_office365users`) seamlessly fall back to `/add-connector` (or route through `/add-datasource`)!
+- When you refresh (or reopen) the **`Local Play:` URL** after `power.config.json` updates, Power Apps may prompt once to consent to the newly added Outlook, Teams, and Office 365 Users connectors — approve and you can test live right from your local Vite server without running `pa app push`.
 - *(Bonus connectors you can also test here if your tenant uses them: `/add-sharepoint`, `/add-excel`, `/add-onedrive`, `/add-azuredevops`.)*
 
 ## Verify It Worked
 
 - [ ] `/list-connections` reported your active environment connections cleanly.
 - [ ] Generated service files exist in `src/generated/services/` for Outlook, Teams, and Office 365 Users.
-- [ ] The UI includes a header profile badge, a **Send Dispatch Email** dialog, and a **Post Escalation to Teams** action.
 - [ ] `npm run build` succeeds with zero TypeScript errors.
+- [ ] Refreshing or opening the printed **`Local Play:` URL** shows your real Office 365 profile in the header, plus working **Send Dispatch Email** and **Post Escalation to Teams** modals (still previewing locally — no hosted deploy yet).
 
 ## Troubleshooting
 

@@ -39,6 +39,7 @@ For this first chapter:
 - `/create-code-app` presents a plan (`EnterPlanMode` / `ExitPlanMode`) before scaffolding.
 - On the first `pa app init` run, a browser window opens for interactive Microsoft sign-in (use the account for `<YOUR_ENV_ALIAS>`).
 - **Important `--solution-id` note:** `pa app push --solution-id <guid>` expects the Dataverse **Solution GUID (`solutionid`)**, not the unique name string — if omitted, the first push drops the Code App into your preferred / Default solution.
+- **Why the hosted link shows the blank Vite template for now:** Lab 5.1 intentionally pushes only the baseline template to confirm hosting and solution membership. In **Labs 5.2–5.4**, you'll preview every UI and connector change immediately via **`npm run dev` → `Local Play:` URL** (live inside the Power Apps host with hot reload) without overwriting the hosted app until **Lab 5.5**.
 - Note: `@microsoft/power-apps-cli` is installed as a **dev dependency** in the project (`npx --no-install pa ...`), not globally, and version `1.3.0+` enables inline connection discovery (`PA_INLINE_CONNECTIONS=yes`).
 
 ## Verify It Worked

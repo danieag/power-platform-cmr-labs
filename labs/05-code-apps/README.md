@@ -12,6 +12,9 @@ Studio invocation, generic connectors, and production deployment.
 - **Solution & Product Boundary Note:**
   - **Code Apps (`pa`, `power.config.json`)** are distinct from **Copilot Managed Runtime Managed Apps (`ms`, `ms.config.json` — covered in Section 6)**.
   - Unlike Managed Apps (`ms`), **Power Apps Code Apps *do* support Dataverse solution membership:** passing **`--solution-id <solution-guid>`** (the Dataverse `solutionid` GUID of `<YOUR_SOLUTION_NAME>`) to `pa app push` adds the Code App directly into `<YOUR_SOLUTION_NAME>` instead of dropping it into your Default/preferred solution!
+- **Live Local Preview Loop (Labs 5.2–5.4):**
+  - Lab 5.1 pushes the blank Vite template once to verify hosting and solution membership; during Labs **5.2, 5.3, and 5.4**, you don't push unfinished builds to the hosted app.
+  - Instead, the Vite template includes **`@microsoft/power-apps-vite`**, so running **`npm run dev`** prints a clickable **`Local Play:` URL** (`https://apps.powerapps.com/play/e/<environmentId>/a/local?_localAppUrl=...&_localConnectionUrl=...`). Opening that URL in the browser profile signed into `<YOUR_ENV_ALIAS>` renders your local app **inside the real Power Apps host** with hot reload and live Dataverse/M365/Work IQ connectors — and auto-restarts whenever `power.config.json` gains a new connector!
 
 ## Standalone Option
 

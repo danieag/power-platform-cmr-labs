@@ -33,7 +33,8 @@ Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>, solut
 
 - `/deploy` never deploys a broken build — it halts on TypeScript errors first.
 - Passing `--solution-id <solution-guid>` ensures the Code App stays packaged inside `<YOUR_SOLUTION_NAME>` alongside your tables, Model-Driven App, Generative Page, Flow, and Canvas App.
-- After `pa app push` succeeds, open the live play URL in the browser profile signed into `<YOUR_ENV_ALIAS>` and consent to your connected data sources when prompted on first launch.
+- This is the step that replaces the Lab 5.1 baseline Vite template on the **hosted** Power Apps play URL (`https://apps.powerapps.com/play/e/<envId>/app/<appId>`) with everything you previewed locally during Labs 5.2–5.4. Once verified on the hosted URL, you can safely stop the background `npm run dev` server.
+- After `pa app push` succeeds, open the live hosted play URL in the browser profile signed into `<YOUR_ENV_ALIAS>` and consent to your connected data sources when prompted on first launch.
 
 ## Verify It Worked
 
