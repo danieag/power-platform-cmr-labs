@@ -107,7 +107,7 @@ flowchart TB
     CMR["Section 6 · Copilot Managed Runtime (ms CLI)<br/>Technician Workbench · State + Dataverse + M365"]
     MCS["Section 8 · Copilot Studio MCP<br/>Equipment Desk Agent + Workflow"]
 
-    SOL --> DV & MDA & PA & CA & PP & PCF
+    SOL --> DV & MDA & PA & CA & CODE & PP & PCF
     DV --> MDA & PA & CA & CODE & CMR & PP & MCS
     PA -.-> PP
     MCS -.-> CODE
@@ -122,10 +122,10 @@ flowchart TB
 | Model-Driven App & Generative Pages (`model-apps`) | **Yes** | **Yes** |
 | Power Automate Cloud Flows (`power-automate`) | **Yes** (add to solution) | **Yes** |
 | Canvas App (`canvas-apps`) | **Yes** (created in solution) | **Yes** |
+| **Power Apps Code App (`code-apps-preview`, `pa`)** | **Yes** (`pa app push --solution-id <guid>`) | **Yes** (same environment & tables) |
 | Power Pages Site (`power-pages`) | **Yes** (`/setup-solution`) | **Yes** |
 | PCF Custom Control (`pcf`) | **Yes** (`pac pcf push`) | **Yes** (bound to form) |
-| **Power Apps Code App (`code-apps-preview`, `pa`)** | Frontend hosted separately via `pa app push` | **Yes** (same environment & tables) |
-| **Copilot Managed Runtime (`copilot-managed-runtime`, `ms`)** | Separate personal dev environment (`ms auth login`) | **Yes** (via `/add-dataverse`) |
+| **Copilot Managed Runtime (`copilot-managed-runtime`, `ms`)** | **No** — separate personal dev environment (`ms auth login`) | **Yes** (via `/add-dataverse`) |
 | **Copilot Studio (`copilot-studio` MCP)** | Environment-scoped agent/workflow (can add to solution) | **Yes** (and callable from Code App) |
 
 ---

@@ -59,11 +59,12 @@ Apps"*:
    cleanly to the installed product skill named in the chapter.
 4. **Keep one environment and one solution throughout.** Every Dataverse-backed
    workload (tables, Model-Driven App, Generative Pages, Power Automate flows,
-   Canvas App, Power Pages site, PCF control) must target the learner's single
-   chosen environment and unmanaged solution. For workloads whose app hosting
-   lives outside Dataverse solution membership—specifically **Power Apps Code
-   Apps (`pa`)** and **Copilot Managed Runtime (`ms`)**—explain that boundary
-   clearly while still connecting them to the lab's Dataverse tables.
+   Canvas App, Power Apps Code App via `pa app push --solution-id <guid>`,
+   Power Pages site, PCF control) must target the learner's single chosen
+   environment and unmanaged solution. For **Copilot Managed Runtime (`ms`)**
+   (Section 6), whose app hosting lives in a separate personal developer
+   environment outside Dataverse solution membership, explain that boundary
+   clearly while still connecting it to the lab's Dataverse tables.
 5. **Preserve all safety and approval gates.** Confirm before live Dataverse
    schema writes, bulk data loads, app/flow/site publishing, deployment,
    sharing, or deletion. Never commit `.lab-state.json`, tokens, personal

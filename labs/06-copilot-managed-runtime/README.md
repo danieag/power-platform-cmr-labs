@@ -13,7 +13,7 @@ the exact same lab Dataverse tables.
 | Auth & Hosting | Power Platform environment via `pa app init` / `pa app push` | Personal developer environment via `ms auth login` / `ms app deploy` |
 | Local Dev Loop | `npm run dev` / `pa app push` | `ms app dev` + App Player (and `localGateway` for built-in state) |
 | Built-in App State | Uses Dataverse / external connectors | Optional built-in NoSQL `/state` + file attachments |
-| Dataverse Solution | App hosted outside solution; connects to solution tables | App hosted outside Dataverse solutions; connects to existing tables via `/add-dataverse` |
+| Dataverse Solution | **Yes** — push into a solution via `pa app push --solution-id <guid>` | **No** — app hosted outside Dataverse solutions; connects to existing tables via `/add-dataverse` |
 
 ## Required Plugin & Prerequisites
 

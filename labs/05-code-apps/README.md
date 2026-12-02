@@ -11,7 +11,7 @@ Studio invocation, generic connectors, and production deployment.
 - `code-apps-preview` *(from `microsoft/power-platform-skills` — requires Git and Node.js 22+; installs `@microsoft/power-apps-cli@^1.3.0` locally in the project)*
 - **Solution & Product Boundary Note:**
   - **Code Apps (`pa`, `power.config.json`)** are distinct from **Copilot Managed Runtime Managed Apps (`ms`, `ms.config.json` — covered in Section 6)**.
-  - Code App frontend hosting via `pa app push` targets `<YOUR_ENV_ALIAS>` directly (outside Dataverse solution membership), while reading and writing the custom Dataverse tables inside `<YOUR_SOLUTION_NAME>`.
+  - Unlike Managed Apps (`ms`), **Power Apps Code Apps *do* support Dataverse solution membership:** passing **`--solution-id <solution-guid>`** (the Dataverse `solutionid` GUID of `<YOUR_SOLUTION_NAME>`) to `pa app push` adds the Code App directly into `<YOUR_SOLUTION_NAME>` instead of dropping it into your Default/preferred solution!
 
 ## Standalone Option
 
@@ -23,11 +23,11 @@ tables from `assets/sample-data/standalone-seed-schema.json` or bind to standard
 
 | Installed Skill | What It Does Behind the Scenes |
 | --- | --- |
-| `/create-code-app` | Scaffolds official React/Vite template via `npx degit`, installs project-local `@microsoft/power-apps-cli@^1.3.0` (`pa`), initializes `power.config.json`, runs baseline `pa app push`, and creates `memory-bank.md`. |
+| `/create-code-app` | Scaffolds official React/Vite template via `npx degit`, installs project-local `@microsoft/power-apps-cli@^1.3.0` (`pa`), initializes `power.config.json`, runs baseline `pa app push --solution-id <solution-guid>` into `<YOUR_SOLUTION_NAME>`, and creates `memory-bank.md`. |
 | `/add-dataverse` | Runs `pa app add data-source --connector dataverse --table ...` to generate typed TypeScript `*Model.ts` and `*Service.ts` CRUD clients for your existing lab Dataverse tables. |
 | `/list-connections`, `/add-datasource`, `/add-office365`, `/add-teams`, `/add-connector` | Discovers environment connections, wires dedicated M365 connectors (`office365`, `teams`) via inline connection resolution (`PA_INLINE_CONNECTIONS=yes`), and shows the generic `/add-connector` path (`shared_office365users`). |
 | `/add-workiq`, `/add-mcscopilot` | Adds **Work IQ Copilot MCP** (`shared_a365copilotchatmcp`) with a stateless-tolerant JSON-RPC `McpSession` wrapper, and optionally wires **Microsoft Copilot Studio** (`microsoftcopilotstudio`) to invoke your Section 8 agent. |
-| `/deploy` | Validates `npm run build` (blocking deploy on TypeScript errors) and pushes production bundles via `pa app push`. |
+| `/deploy` | Validates `npm run build` (blocking deploy on TypeScript errors) and pushes production bundles into `<YOUR_SOLUTION_NAME>` via `pa app push --solution-id <solution-guid>`. |
 
 ## Chapters
 
