@@ -741,7 +741,23 @@
       ${ch.goal ? `<section class="card prose"><h3>Goal</h3>${renderMarkdownBlock(interpolate(ch.goal))}</section>` : ""}
       ${ch.prereq ? `<section class="card prose"><h3>Prerequisites</h3>${renderMarkdownBlock(interpolate(ch.prereq))}</section>` : ""}
       ${ch.howItWorks ? `<section class="card prose"><h3>How It Works (Step-by-Step &amp; Skills Breakdown)</h3>${renderMarkdownBlock(interpolate(ch.howItWorks))}</section>` : ""}
-      ${ch.studioPrep ? `<section class="card callout-warn prose"><h3>One-Time Studio Prep (Before Running the Prompt)</h3>${renderMarkdownBlock(interpolate(ch.studioPrep))}</section>` : ""}
+      ${ch.studioPrep ? `
+        <section class="card callout-warn prose">
+          <h3>
+            <span>One-Time Studio Prep (Before Running the Prompt)</span>
+            ${Array.isArray(ch.studioPrepImages) && ch.studioPrepImages.length ? '<span class="badge">Click any image to zoom</span>' : ''}
+          </h3>
+          ${renderMarkdownBlock(interpolate(ch.studioPrep))}
+          ${Array.isArray(ch.studioPrepImages) && ch.studioPrepImages.length ? `
+            <div class="gallery-grid">
+              ${ch.studioPrepImages.map((img, i) => `
+                <figure class="gallery-card" data-gallery-src="${escapeHtml(img.src)}" data-gallery-alt="${escapeHtml(img.alt)}" tabindex="0" role="button" aria-label="Zoom screenshot ${i + 1}: ${escapeHtml(img.alt)}">
+                  <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt)}" loading="lazy" />
+                  ${img.alt ? `<figcaption>${escapeHtml(img.alt)}</figcaption>` : ""}
+                </figure>
+              `).join("")}
+            </div>` : ""}
+        </section>` : ""}
 
       ${promptsHtml}
 
@@ -872,14 +888,10 @@
     }
     const topNextBtn = document.getElementById("topNextBtn");
     if (topNextBtn && next) {
-      topNextBtn.addEventListener("click", () => {
-        state.activeId = next.id;
-        saveState();
-        renderNav();
-        renderChapter();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+      topNextBtn.addEventListener("click", () => navigateTo(next.id));
     }
+
+    bindGalleryEvents();
   }
 
   [envInput, solInput, prefixInput].forEach((el) => {

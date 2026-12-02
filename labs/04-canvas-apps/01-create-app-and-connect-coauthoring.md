@@ -13,9 +13,13 @@ to your live browser session using `/configure-canvas-mcp`.
 
 1. Open `make.powerapps.com` in the browser profile signed into `<YOUR_ENV_ALIAS>` and switch to your lab environment.
 2. Go to **Solutions** → open **`<YOUR_SOLUTION_NAME>`** → **+ New → App → Canvas app**.
-3. Name it **`Contoso Field Check-In`** (Tablet or Responsive layout) and click **Create**.
-4. In Power Apps Studio, open **Settings → Updates → New** (or **Preview**), turn **Coauthoring** **On**, and click **Save** (`Ctrl+S`) so the URL receives its `app-id=...` query parameter.
+3. Name it **`Contoso Field Check-In`**, select **Tablet** format, and click **Create**.
+4. In Power Apps Studio, click the **`...`** toolbar menu → **Settings** → **Updates → New**, toggle **Coauthoring** **On**, and click **Save** (`Ctrl+S`) so the URL receives its `app-id=...` query parameter.
 5. **Keep this browser tab open** and copy the full Studio URL from the browser address bar.
+
+![Step 1 — Create blank Canvas app "Contoso Field Check-In" (Tablet format) inside your solution](../../docs/images/sec04-studio-prep-01-new-canvas-app-blank.png)
+![Step 2 — In Power Apps Studio, open the "..." toolbar menu and select Settings](../../docs/images/sec04-studio-prep-02-open-settings-menu.png)
+![Step 3 — Go to Settings → Updates → New and toggle Coauthoring On, then Save (Ctrl+S)](../../docs/images/sec04-studio-prep-03-enable-coauthoring-toggle.png)
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 

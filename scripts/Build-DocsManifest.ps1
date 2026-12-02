@@ -203,7 +203,17 @@ foreach ($secDir in $sectionDirs) {
         $goal = Get-SectionContent -Markdown $raw -Heading 'Goal'
         $howItWorks = Get-SectionContent -Markdown $raw -Heading 'How It Works (Step-by-Step & Skills Breakdown)'
         $prereq = Get-SectionContent -Markdown $raw -Heading 'Prerequisites'
-        $studioPrep = Get-SectionContent -Markdown $raw -Heading 'One-Time Studio Prep (Before Running the Prompt)'
+        $studioPrepRaw = Get-SectionContent -Markdown $raw -Heading 'One-Time Studio Prep (Before Running the Prompt)'
+        $studioPrepImages = New-Object System.Collections.Generic.List[object]
+        if ($studioPrepRaw) {
+            foreach ($im in [regex]::Matches($studioPrepRaw, '!\[([^\]]*)\]\(([^)\s]+)\)')) {
+                $alt = $im.Groups[1].Value.Trim()
+                $rawSrc = $im.Groups[2].Value.Trim()
+                $webSrc = if ($rawSrc -match '^(?:\.\./)+docs/(images/.+)$') { $Matches[1] } else { $rawSrc }
+                $studioPrepImages.Add([ordered]@{ alt = $alt; src = $webSrc })
+            }
+        }
+        $studioPrep = ([regex]::Replace($studioPrepRaw, '(?m)^\s*!\[[^\]]*\]\([^)\s]+\)\s*$', '')).Trim()
         $expect = Get-SectionContent -Markdown $raw -Heading 'What to Expect & Approvals'
         $verify = Get-SectionContent -Markdown $raw -Heading 'Verify It Worked'
         $troubleshoot = Get-SectionContent -Markdown $raw -Heading 'Troubleshooting'
@@ -228,9 +238,10 @@ foreach ($secDir in $sectionDirs) {
             skills         = if ($skillsMatch.Success) { $skillsMatch.Groups[1].Value.Trim() } else { "" }
             goal           = $goal
             howItWorks     = $howItWorks
-            prereq         = $prereq
-            studioPrep     = $studioPrep
-            prompt         = $promptText
+            prereq           = $prereq
+            studioPrep       = $studioPrep
+            studioPrepImages = $studioPrepImages
+            prompt           = $promptText
             prompts        = $promptsList
             altPromptTitle = $altPromptTitle
             altPromptNote  = $altPromptNote
