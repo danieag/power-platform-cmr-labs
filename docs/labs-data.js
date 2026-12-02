@@ -694,7 +694,16 @@ window.LABS_MANIFEST = {
           "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `/configure-canvas-mcp` | Parses `ENV_ID`, `APP_ID`, and `ENVIRONMENT_CATEGORY` from your open Power Apps Studio URL and connects the `.NET 10` Canvas Authoring MCP server to your live coauthoring tab. |\n| `/add-data-source` | Guides you through adding Dataverse tables inside Power Apps Studio's Data panel (since coding agents cannot add Canvas connections programmatically) and verifies live schemas via `list_data_sources` + `get_data_source_schema`. |\n| `/canvas-app` (CREATE) | Syncs into a clean `.pa.yaml`-only directory (`sync_canvas`), runs 5 staged design specialists (`functionality` → `screens` → `layout` → `discovery` → `builder`), and compiles live into Studio (`compile_canvas`). |\n| `/canvas-app` (EDIT) | Pulls fresh YAML state, selects Direct/Partitioned/Planned edits while preserving control names and live bindings, and runs `check_accessibility` and `check_app` diagnostics. |"
         }
       ],
-      "images": [],
+      "images": [
+        {
+          "alt": "Contoso Field Check-In — Responsive Multi-Screen Asset Directory Generated Live in Power Apps Studio via Canvas Authoring MCP (Labs 4.3–4.4)",
+          "src": "images/sec04-canvas-app-field-checkin-directory.png"
+        },
+        {
+          "alt": "Live Coauthoring Session — Canvas Authoring Agent Editing via MCP with All 3 Lab Dataverse Tables Bound in Studio (Labs 4.1–4.2)",
+          "src": "images/sec04-mcp-coauthoring-and-dataverse-tables.png"
+        }
+      ],
       "track": "Core",
       "chapters": [
         {

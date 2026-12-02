@@ -5,6 +5,11 @@ inside solution `<YOUR_SOLUTION_NAME>` using the **`canvas-apps` plugin** and
 the **Canvas Authoring MCP server** — watching `.pa.yaml` screens compile live
 straight into your open Power Apps Studio session.
 
+## What You'll Build (Visual Preview)
+
+![Contoso Field Check-In — Responsive Multi-Screen Asset Directory Generated Live in Power Apps Studio via Canvas Authoring MCP (Labs 4.3–4.4)](../../docs/images/sec04-canvas-app-field-checkin-directory.png)
+![Live Coauthoring Session — Canvas Authoring Agent Editing via MCP with All 3 Lab Dataverse Tables Bound in Studio (Labs 4.1–4.2)](../../docs/images/sec04-mcp-coauthoring-and-dataverse-tables.png)
+
 ## Required Plugin & Prerequisites
 
 - `canvas-apps` *(from `microsoft/power-platform-skills` — requires Git and **.NET 10 SDK**)*
