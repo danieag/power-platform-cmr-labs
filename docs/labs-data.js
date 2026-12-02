@@ -16,7 +16,7 @@ window.LABS_MANIFEST = {
       },
       {
         "heading": "How to Use These Labs",
-        "body": "1. **Install prerequisites first:** Run [`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup) to install only the Windows CLIs and official Microsoft plugins needed for the tracks you want to test.\n2. **Keep this guide open beside your AI agent:**\n   - **In the GitHub Copilot desktop app:** Open `danieag/power-platform-cmr-labs` as a repository session and open this interactive guide right in your side pane (type `Start lab` or `Open lab guide`).\n   - **In VS Code, Copilot CLI, or Claude Code:** Browse this web portal (or the Markdown files under `labs/`) side by side with your chat window.\n3. **Personalize once in the top bar:** Enter your **Environment Alias**, **Solution Name** (default `ContosoEquipmentHub`), and **Prefix** (default `dny` when importing the starter solution). Every **Copy Prompt** button across all 41 chapters updates automatically!\n4. **Pick your starting pace in Lab 0.2:**\n   - **Path A — Full Build (includes Dataverse plugin testing):** Create an empty unmanaged solution in Lab 0.2 and build the 4 custom tables, lookups, N:N relationship, and Alternate Keys hands-on in **Section 1** (`Labs 1.1–1.2`).\n   - **Path B — Fast-Track Starter Import (~1 min):** Copy the **Path B** prompt right inside **Lab 0.2** to import our clean unmanaged starter zip (`assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip`), seed the 30 demo records + 2 dedicated technician Contacts in **Lab 1.3**, and jump straight into **Apps, Flows, Portals, or Agents**!\n5. **Follow every approval gate:** Every lab prompt previews plans, dry-runs, or wireframes before mutating Dataverse, deploying apps, or publishing flows — and Lab 0.1 blocks `Production`-type environments automatically so you can experiment safely."
+        "body": "1. **Install prerequisites first:** Run [`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup) to install only the Windows CLIs and official Microsoft plugins needed for the tracks you want to test.\n2. **Keep this guide open beside your AI agent:**\n   - **In the GitHub Copilot desktop app:** Open `danieag/power-platform-cmr-labs` as a repository session and open this interactive guide right in your side pane (type `Start lab` or `Open lab guide`).\n   - **In VS Code, Copilot CLI, or Claude Code:** Browse this web portal (or the Markdown files under `labs/`) side by side with your chat window.\n3. **Personalize once in the top bar:** Enter your **Environment Alias**, **Solution Name** (default `ContosoEquipmentHub`), and **Prefix** (default `dny` when importing the starter solution). Every **Copy Prompt** button across all 42 chapters updates automatically!\n4. **Pick your starting pace in Lab 0.2:**\n   - **Path A — Full Build (includes Dataverse plugin testing):** Create an empty unmanaged solution in Lab 0.2 and build the 4 custom tables, lookups, N:N relationship, and Alternate Keys hands-on in **Section 1** (`Labs 1.1–1.2`).\n   - **Path B — Fast-Track Starter Import (~1 min):** Copy the **Path B** prompt right inside **Lab 0.2** to import our clean unmanaged starter zip (`assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip`), seed the 30 demo records + 2 dedicated technician Contacts in **Lab 1.3**, and jump straight into **Apps, Flows, Portals, or Agents**!\n5. **Follow every approval gate:** Every lab prompt previews plans, dry-runs, or wireframes before mutating Dataverse, deploying apps, or publishing flows — and Lab 0.1 blocks `Production`-type environments automatically so you can experiment safely."
       },
       {
         "heading": "Plugins & Skills Used Throughout These Labs",
@@ -84,6 +84,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Run a lightweight, non-blocking preflight to pick my target lab environment <YOUR_ENV_ALIAS>:\n\n1. Soft check (never block): check if power-platform-router / power-platform-connect is installed. If not, briefly mention they are recommended from danieag/power-platform-cmr-setup and immediately offer to Continue anyway.\n2. Check for existing saved environments (from power-platform-router, my own custom router/registry, or existing pac auth list profiles).\n   - If I am not signed into PAC CLI yet (or want a different account), ask for my sign-in email and run pac auth create --deviceCode, displaying BOTH the login URL (https://microsoft.com/devicelogin) and the exact device code directly inside your question so I can sign in and confirm.\n3. List ALL environments available to my signed-in account (for example via pac env list) with the environment Type shown right next to each name — e.g., \"Contoso Demo (Trial)\", \"My Dev (Developer)\", \"Lab Env (Sandbox)\", \"Default (Default)\". Allow Developer, Sandbox, Trial / Subscription-based Trial, and Default environments freely; block only Production environments as a safety guardrail.\n4. Select my chosen environment (pac env select when using PAC CLI), summarize briefly what CLIs/MCPs are already active (without forcing extra logins up front — later sections will handle Azure CLI or specific MCP sign-ins just in time), save envAlias, environmentUrl, environmentId, and routingMode to local gitignored .lab-state.json, and stop here to show me Lab 0.2 (do NOT ask for solution name or publisher prefix yet — Lab 0.2 will query existing publishers & solutions in this environment first)."
             }
           ],
@@ -116,6 +117,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the Dataverse dv-solution skill (or Dataverse MCP / CLI / PAC CLI if the dataverse plugin is not installed) to:\n1. First query <YOUR_ENV_ALIAS> read-only to automatically list:\n   - All existing custom non-Microsoft publishers with their exact Display Name and customization prefix (excluding MicrosoftCorporation, Microsoftdynamic, none, and new).\n   - All existing visible unmanaged solutions (excluding Default, Active, Basic, and Cr* system containers).\n2. Present me clickable choices (NOT a free-text placeholder saying \"Default: ContosoEquipmentHub\"):\n   - For Publisher: clickable options for each discovered existing publisher (showing \"<FriendlyName> (prefix: <prefix>_)\"), PLUS \"Create new publisher: Contoso Lab (prefix: clab_)\", PLUS a custom option to create my own publisher name & 2-8 character prefix on the spot (never \"new\").\n   - For Solution: clickable option #1 \"Create new unmanaged solution: ContosoEquipmentHub\" (recommended), PLUS clickable options for any discovered existing unmanaged solutions, PLUS a custom option to type a new solution unique name on the spot. (Never target the built-in Dataverse \"Default\" solution.)\n3. After my explicit approval, create the new publisher and/or unmanaged solution on the spot if I chose to create new (or verify the existing one I chose), and save solutionName, publisherName, and publisherPrefix into local gitignored .lab-state.json.\nWhen verified, confirm the active publisher prefix and solution unique name, and show me the full personalized Copy Prompt for Lab 1.1."
             }
           ],
@@ -182,6 +184,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (publisher prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the Dataverse dv-overview and dv-metadata skills to create these 4 custom tables in dependency-tier order inside solution <YOUR_SOLUTION_NAME> (check first whether any already exist so creation is idempotent; match the column definitions in assets/sample-data/standalone-seed-schema.json):\n\n- Tier 0: Asset Category (<YOUR_PREFIX>_assetcategory) — Primary Name: Name; columns: Category Code (Text, required), Description (Multiline text), Default Inspection Days (Whole Number).\n- Tier 0: Site Location (<YOUR_PREFIX>_sitelocation) — Primary Name: Name; columns: Site Code (Text, required), City (Text), Region (Choice: Nordics, Western Europe, Central Europe, North America), Site Manager Email (Email).\n- Tier 1: Equipment Asset (<YOUR_PREFIX>_equipmentasset) — Primary Name: Name; columns: Asset Tag (Text, required), Status (Choice: Active, Needs Service, Under Repair, Retired), Condition Score (Whole Number 0-100), Purchase Cost (Currency), Warranty Expiry (Date Only).\n- Tier 2: Service Request (<YOUR_PREFIX>_servicerequest) — Primary Name: Title; columns: Request Code (Text, required), Priority (Choice: Low, Medium, High, Critical), Request Status (Choice: Open, In Triage, In Repair, Resolved), Estimated Cost (Currency), Issue Summary (Multiline text), Approval Justification (Multiline text), Resolution Notes (Multiline text), Triage Complete (Yes/No), Repair Verified (Yes/No).\n\nShow me the proposed table & column plan for approval before writing to Dataverse, pass solution=\"<YOUR_SOLUTION_NAME>\" on every metadata write, and verify the created tables with dataverse data describe or metadata queries."
             }
           ],
@@ -214,6 +217,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the Dataverse dv-metadata skill to wire up relationships and alternate keys inside solution <YOUR_SOLUTION_NAME>:\n\n1. Create 1:N Lookup relationships:\n   - Equipment Asset -> Asset Category (lookup column: Category)\n   - Equipment Asset -> Site Location (lookup column: Site Location)\n   - Service Request -> Equipment Asset (lookup column: Equipment Asset)\n   - Service Request -> Site Location (lookup column: Site Location)\n2. Create an N:N relationship between Equipment Asset (<YOUR_PREFIX>_equipmentasset) and the standard Contact (contact) table named \"Authorized Operators\".\n3. Create Alternate Keys on each table's natural business key:\n   - Asset Category: <YOUR_PREFIX>_categorycode\n   - Site Location: <YOUR_PREFIX>_sitecode\n   - Equipment Asset: <YOUR_PREFIX>_assettag\n   - Service Request: <YOUR_PREFIX>_requestcode\n4. Publish customizations, wait for the alternate key indexes to reach Active status, and print the exact Navigation Property Names (exact casing!) for each lookup so later labs never hit OData 400 casing errors."
             }
           ],
@@ -247,6 +251,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the Dataverse dv-data skill (Python SDK or Dataverse CLI — never Node.js) to:\n1. Load the 4 CSV datasets in foreign-key dependency order from assets/sample-data/:\n   - assets/sample-data/asset-categories.csv -> <YOUR_PREFIX>_assetcategory (5 rows)\n   - assets/sample-data/site-locations.csv -> <YOUR_PREFIX>_sitelocation (5 rows)\n   - assets/sample-data/equipment-assets.csv -> <YOUR_PREFIX>_equipmentasset (12 rows, resolving Category & Site Location lookups and exact Choice integer values dynamically from metadata)\n   - assets/sample-data/service-requests.csv -> <YOUR_PREFIX>_servicerequest (8 rows, resolving Equipment Asset & Site Location lookups and Choice values)\n2. Use upsert via our Alternate Keys so the load is safe to re-run without duplicates.\n3. Demonstrate an idempotent update: re-upsert asset EQ-1002 with Condition Score = 58 and confirm total Equipment Asset count stays 12 (no duplicate created).\n4. Create 2 dedicated lab technician Contact records (do NOT link pre-existing Contacts in the environment): Alex Lind (alex.lind@contoso.example, Senior Field Technician - Oslo) and Priya Nair (priya.nair@contoso.example, Safety Calibration Specialist - Oslo), checking by email first so reruns stay idempotent, and associate them with EQ-1001 (Alex Lind) and EQ-1002 (Alex Lind & Priya Nair) through our N:N Authorized Operators relationship (e.g., via dataverse data associate).\nShow me the load plan for approval first, then report exact row counts verified from Dataverse."
             }
           ],
@@ -280,6 +285,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the Dataverse dv-query and dv-security skills (read-only) to:\n1. Run FetchXML aggregation queries showing:\n   - Count of Service Requests and total Estimated Cost grouped by Site Location and Priority.\n   - Average Condition Score and asset count grouped by Asset Category.\n   - Equipment Assets whose Warranty Expiry is within the next 180 days (or already expired).\n2. Query our N:N relationship to list Authorized Operators (Contacts) linked to Equipment Assets.\n3. Use dv-security to check my current user's security roles in <YOUR_ENV_ALIAS> and list the solution components currently inside <YOUR_SOLUTION_NAME>.\nPresent the results as clean summary tables."
             }
           ],
@@ -354,10 +360,12 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Prompt 1 — Draft Plan & Wireframes Only (No Cloud Writes Yet)",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the model-apps /app-builder skill inside workspaces/operations-console to PLAN ONLY (do NOT deploy yet) a lean Model-Driven App named \"Contoso Operations Console\" in solution <YOUR_SOLUTION_NAME>:\n\n1. Reuse my existing 4 Dataverse tables (<YOUR_PREFIX>_assetcategory, <YOUR_PREFIX>_sitelocation, <YOUR_PREFIX>_equipmentasset, <YOUR_PREFIX>_servicerequest) — or propose creating/seeding them from assets/sample-data/standalone-seed-schema.json if I skipped Section 1.\n2. Keep this first build fast and lean:\n   - Modern shell (newLook: true) with default table icons (skip custom SVG table icons for speed).\n   - Adaptive Main forms with related sub-grids (Site Location -> Equipment Assets & Service Requests; Equipment Asset -> Service Requests; Asset Category -> Equipment Assets).\n   - Clean views for all 4 tables (plus an \"Open Service Requests\" filtered view) and 2 Choice charts (\"Assets by Status\" Pie, \"Service Requests by Priority\" Column).\n   - Skip Business Process Flows, custom themes, and custom security roles for now (we will add QuickView, BPF, command buttons, HTML widget, and branding incrementally in Labs 2.2-2.3).\n3. Save app-spec.json locally, run lint, and paste the official ASCII whole-app wireframes directly in chat — then STOP so I can review or request a quick tweak before deploying."
             },
             {
               "title": "Prompt 2 — Approve & Deploy the Lean App",
+              "note": "",
               "text": "The wireframes and lean App Spec in workspaces/operations-console/app-spec.json look good. Now run the live dry-run plan for \"Contoso Operations Console\" in <YOUR_ENV_ALIAS> / <YOUR_SOLUTION_NAME>, ask my deployment approval, deploy and publish with verification (--apply --publish --verify), and return the live app URL."
             }
           ],
@@ -391,6 +399,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the model-apps /app-builder skill to incrementally update my existing local spec at workspaces/operations-console/app-spec.json and deploy both additions in ONE single --apply --publish --verify run (keep all existing views and charts intact):\n\n1. Add a QuickView form (formType: \"QuickView\") on <YOUR_PREFIX>_equipmentasset named \"Equipment Health Card\" displaying Asset Tag, Status, Condition Score, and Warranty Expiry, and embed it directly onto the \"Operations Service Request\" Main form via forms[].quickViews[] bound to <YOUR_PREFIX>_equipmentassetid (label: \"Linked Equipment Health\").\n2. Add an Active linear Business Process Flow named \"Contoso Service Lifecycle\" on <YOUR_PREFIX>_servicerequest with 4 stages (binding every step to a real column):\n   - Log: Title (required), Priority (required)\n   - Triage: Triage Complete\n   - Repair: Estimated Cost\n   - Verify: Repair Verified, Resolution Notes\n3. Show me the live dry-run plan for approval, then apply, publish, and verify both enhancements on \"Contoso Operations Console\"."
             }
           ],
@@ -423,6 +432,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the model-apps /app-builder skill to update workspaces/operations-console/app-spec.json and deploy all three additions in ONE single --apply --publish --verify run:\n\n1. Modern command-bar button: add a button on the Equipment Asset Main form (location: MainTab) labeled \"Flag Needs Service\", backed by a JavaScript web resource whose handler accepts primaryControl, resolves the \"Needs Service\" Choice option on <YOUR_PREFIX>_status dynamically by label via getOptions() (never hardcoding Choice integers), sets Status to \"Needs Service\", and saves the record.\n2. Dynamic HTML web resource: add a small, self-contained HTML web resource (webResources[] type \"html\", name: \"<YOUR_PREFIX>_fleet_pulse.html\") that uses window.parent.Xrm.WebApi.retrieveMultipleRecords to dynamically fetch live <YOUR_PREFIX>_equipmentasset and <YOUR_PREFIX>_servicerequest records and render a clean live KPI card (Total Assets, Average Condition Score, Assets Needing Service, Open Service Requests, and a Refresh button), then mount it under Operations -> Daily Work as a sitemap subarea titled \"Live Fleet Pulse\" pointing to \"$webresource:<YOUR_PREFIX>_fleet_pulse.html\".\n3. App header theme: add an app theme (app.theme) using a clean deep-teal basePaletteColor (#0E7490).\n\nShow me the live dry-run plan and publish confirmation for approval, then apply, publish, and verify all three additions in \"Contoso Operations Console\"."
             }
           ],
@@ -455,10 +465,12 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Prompt 1 — Discover Tables & Plan the Generative Page",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then start the model-apps /genpage skill (Create flow, working directory workspaces/fleet-command-center) to PLAN a new Generative Page named \"Fleet Health & SLA Command Center\" inside my existing \"Contoso Operations Console\" app in solution <YOUR_SOLUTION_NAME>:\n\n1. Bind via type-safe RuntimeTypes to my existing tables: <YOUR_PREFIX>_equipmentasset, <YOUR_PREFIX>_servicerequest, and <YOUR_PREFIX>_sitelocation (do not create duplicate tables; no connectors, Custom APIs, or built-in Dataverse operations needed).\n2. Plan a responsive Fluent UI v9 dashboard with:\n   - Header bar with page title, Site Location filter dropdown (filtering every chart and table), and Refresh button.\n   - Top KPI strip (Total Assets, Average Condition Score, Open/Critical Requests, Total Estimated Cost).\n   - D3.js horizontal bar chart of Service Request count & estimated cost by Site Location.\n   - Priority-sorted Service Requests table with Fluent badges, search box, and row click navigation.\n3. Present the plan in Plan Mode and wait for my approval before generating code or deploying."
             },
             {
               "title": "Prompt 2 — Generate, Deploy & Verify the Page",
+              "note": "",
               "text": "Approve the \"Fleet Health & SLA Command Center\" plan. Write genpage-plan.md, generate RuntimeTypes and the React 17 + Fluent UI v9 + D3.js page, deploy and publish it into \"Contoso Operations Console\" inside solution <YOUR_SOLUTION_NAME>, and give me the live app URL to verify."
             }
           ],
@@ -492,6 +504,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the model-apps /genpage skill (Edit flow, working directory workspaces/fleet-command-center) to update my existing \"Fleet Health & SLA Command Center\" Generative Page in \"Contoso Operations Console\":\n\nRequested changes:\n1. Add <YOUR_PREFIX>_assetcategory to the page's data bindings and render an \"Average Condition Score by Asset Category\" Fluent progress-bar card (showing category name, asset count, average score, and a Fluent ProgressBar).\n2. Add a \"Warranty Risk Watchlist\" listing Equipment Assets whose Warranty Expiry is already past or within the next 180 days (Asset Tag, Name, Site Location, Condition Score, Days Until Expiry with red/amber Fluent badges).\n3. Add an inline \"Advance Status\" button on each Service Request row that updates <YOUR_PREFIX>_requeststatus in Dataverse (Open -> In Triage -> In Repair -> Resolved) via DataAPI, shows a Fluent feedback toast, and refreshes KPIs immediately.\n4. Keep the existing Site Location filter, Refresh button, and D3.js chart intact.\n\nShow me the edit plan for approval before modifying and redeploying the page."
             }
           ],
@@ -566,6 +579,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the power-automate /route-environments and /browse-flows skills (read-only) to:\n1. Verify my FlowAgent MCP identity (whoami) and select environment <YOUR_ENV_ALIAS> automatically using its saved EnvironmentId.\n2. List existing flows in <YOUR_ENV_ALIAS> (following pagination cursors if any) and check my active connections (list_connections) for Microsoft Dataverse (shared_commondataserviceforapps), Office 365 Outlook, and Microsoft Teams.\n3. Inspect the exact Dataverse connector operations (get_connector + get_operation_details) for listing rows and updating a row so we never guess parameter names in Lab 3.2.\nSummarize what connections are already Connected vs. what needs a connection before Lab 3.2."
             }
           ],
@@ -598,6 +612,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the power-automate /create-flow wizard to create and publish a cloud flow named \"Contoso Service Request Escalation Summary\":\n\n1. Use a manual Button trigger (so we can trigger and test it on demand immediately in Lab 3.3, and optionally trigger it from Power Pages later) with one optional text input: \"SiteCodeFilter\" (default empty = all sites).\n2. Query my Dataverse table <YOUR_PREFIX>_servicerequest using the verified Microsoft Dataverse OpenApiConnection operation (list rows) to retrieve Service Requests where Estimated Cost is greater than 500 (or top 10 rows sorted by Estimated Cost descending).\n3. Use a Compose action to build a clean JSON summary containing totalCount, highestEstimatedCost, and a concise text digest of the matched requests.\n4. If I have an active Office 365 Outlook connection in <YOUR_ENV_ALIAS>, ask whether I want to append a \"Send an email (V2)\" step to my own signed-in address; otherwise keep the flow self-contained with the Compose summary output.\n5. Run validate_flow and preflight_flow before creating, show me the flow design for approval, create the flow, publish it after my confirmation, and guide/execute adding the flow to solution <YOUR_SOLUTION_NAME> so it stays tracked with the rest of our lab."
             }
           ],
@@ -630,6 +645,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the power-automate /manage-flows skill and FlowAgent editing tools on \"Contoso Service Request Escalation Summary\":\n\n1. Trigger a live test run (run_flow with wait: true) and show me the run duration, every action's status, and the Compose summary output.\n2. Preview a surgical edit (preview_update / edit_flow — do NOT rewrite the entire flow from scratch) that adds a Condition or Compose step classifying the escalation severity as \"CRITICAL_BUDGET\" when the top request's Estimated Cost exceeds 1000, or \"STANDARD_REVIEW\" otherwise.\n3. After my approval, apply the surgical edit, run the flow again with wait: true to verify the new branch succeeds, and run list_backups + a quick flow health check (get_run_history) to show the backup snapshot and 100% pass rate."
             }
           ],
@@ -662,6 +678,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then walk me through a controlled Break -> Diagnose -> Repair drill using power-automate /debug-flow and /diagnose-flow on \"Contoso Service Request Escalation Summary\":\n\n1. Ask my approval to make a deliberate, reversible defect via surgical edit_flow (for example: introduce an invalid expression such as int('not-a-number') or an invalid OData filter field name inside one action so a downstream Compose action is skipped).\n2. Run the flow with wait: true so we capture a genuine Failed run ID.\n3. Now invoke /diagnose-flow (diagnose_run + get_run_actions + get_run_action_content) on that failed run ID and present a full root-cause diagnosis report separating the Root Failure from Cascading Skips, with confidence level and exact remediation.\n4. After my approval, repair the defect cleanly (via surgical edit_flow or restore_backup), re-run with wait: true, and confirm the flow is back to Succeeded."
             }
           ],
@@ -741,6 +758,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Use the canvas-apps /configure-canvas-mcp skill to connect the Canvas Authoring MCP server to my open Power Apps Studio coauthoring session for \"Contoso Field Check-In\" (created inside solution <YOUR_SOLUTION_NAME>).\nAsk me for my Studio URL, extract ENV_ID, APP_ID, and ENVIRONMENT_CATEGORY, call connect, and verify the live coauthoring connection is active."
             }
           ],
@@ -772,6 +790,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Use the canvas-apps /add-data-source skill to guide me in adding my lab Dataverse tables (Equipment Asset, Service Request, and Site Location — prefix <YOUR_PREFIX>) to my open Power Apps Studio session for \"Contoso Field Check-In\".\nOnce I confirm I've added them in the Studio Data panel, verify all three tables via list_data_sources and inspect their schemas with get_data_source_schema so they are ready for screen authoring in Lab 4.3."
             }
           ],
@@ -803,6 +822,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Use the canvas-apps /canvas-app skill (CREATE workflow) with a dedicated clean YAML-only working directory at workspaces/field-checkin-canvas (containing no non-.pa.yaml files before sync_canvas) to build \"Contoso Field Check-In\" in my connected Power Apps Studio session.\n\nExperience requirements:\n1. Screen 1 (Landing — Asset Directory):\n   - Clean header bar with app title, search input (filters by Asset Name or Asset Tag), and Site Location filter dropdown.\n   - Responsive gallery bound to our Equipment Assets Dataverse table showing Asset Tag, Name, Status badge, Condition Score, and Warranty Expiry.\n   - Keep the Gallery as the sole vertical scroll owner on all viewports with a compact header on narrow screens (avoids mobile auto-grow layout revisions).\n   - Clicking an asset selects it and navigates to Screen 2, plus a primary \"Log Service Request\" button.\n2. Screen 2 (Quick Service Request Form):\n   - Shows the selected Equipment Asset summary card at the top.\n   - Clean form/inputs to submit a new Service Request (Title, Priority, Estimated Cost, Issue Summary) linked to the selected Equipment Asset and its Site Location via Patch() to our Service Requests Dataverse table, with confirmation notification and Back navigation.\n3. Follow the full staged CREATE workflow, confirm the design plan with me before writing YAML, and finish with a clean compile_canvas pass."
             }
           ],
@@ -836,6 +856,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Use the canvas-apps /canvas-app skill (EDIT workflow) on my connected \"Contoso Field Check-In\" app:\n\n1. Sync current Studio state first (sync_canvas) into a clean YAML-only working directory at workspaces/field-checkin-canvas-edit (empty before sync, since workspaces/field-checkin-canvas still holds Lab 4.3's CREATE planning markdown files).\n2. Make a targeted edit on Screen 1:\n   - Add quick Status filter pills (\"All\", \"Active\", \"Needs Service\", \"Under Repair\") above the Equipment Assets gallery using delegatable Dataverse option-set predicates so technicians can filter assets needing attention in one tap.\n   - Add a live summary KPI banner showing the count of filtered assets and how many have Condition Score < 60.\n   - Preserve all existing control names, bindings, and Screen 2 navigation.\n3. Compile via compile_canvas, then run BOTH accessibility and app checker diagnostics (get_accessibility_errors / check_accessibility and get_appchecker_errors / check_app) against the applied app.\n4. Report every accessibility or formula/performance diagnostic found, fix any actionable issues (such as missing AccessibleLabel, TabIndex, ForAllWithMutation, or unused variables), and finish with a final green compile_canvas."
             }
           ],
@@ -870,7 +891,7 @@ window.LABS_MANIFEST = {
         },
         {
           "heading": "Skills You'll Test in This Section",
-          "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `/create-code-app` | Scaffolds official React/Vite template via `npx degit`, installs project-local `@microsoft/power-apps-cli@^1.3.0` (`pa`), initializes `power.config.json`, runs baseline `pa app push --solution-id <solution-guid>` into `<YOUR_SOLUTION_NAME>`, and creates `memory-bank.md`. |\n| `/add-dataverse` | Runs `pa app add data-source --connector dataverse --table ...` to generate typed TypeScript `*Model.ts` and `*Service.ts` CRUD clients for your existing lab Dataverse tables. |\n| `/list-connections`, `/add-datasource`, `/add-office365`, `/add-teams`, `/add-connector` | Discovers environment connections, wires dedicated M365 connectors (`office365`, `teams`) via inline connection resolution (`PA_INLINE_CONNECTIONS=yes`), and shows the generic `/add-connector` path (`shared_office365users`). |\n| `/add-workiq`, `/add-mcscopilot` | Adds **Work IQ Copilot MCP** (`shared_a365copilotchatmcp`) with a stateless-tolerant JSON-RPC `McpSession` wrapper, and optionally wires **Microsoft Copilot Studio** (`microsoftcopilotstudio`) to invoke your Section 8 agent. |\n| `/deploy` | Validates `npm run build` (blocking deploy on TypeScript errors) and pushes production bundles into `<YOUR_SOLUTION_NAME>` via `pa app push --solution-id <solution-guid>`. |"
+          "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `/create-code-app` | Scaffolds official React/Vite template via `npx degit`, installs project-local `@microsoft/power-apps-cli@^1.3.0` (`pa`), initializes `power.config.json`, runs baseline `pa app push --solution-id <solution-guid>` into `<YOUR_SOLUTION_NAME>`, and creates `memory-bank.md`. |\n| `/add-dataverse` | Runs `pa app add data-source --connector dataverse --table ...` to generate typed TypeScript `*Model.ts` and `*Service.ts` CRUD clients for your existing lab Dataverse tables. |\n| `/list-connections`, `/add-datasource`, `/add-office365`, `/add-teams`, `/add-connector` | Discovers environment connections, wires dedicated M365 connectors (`office365`, `teams`) via inline connection resolution (`PA_INLINE_CONNECTIONS=yes`), and shows the generic `/add-connector` path (`shared_office365users`). |\n| `/add-workiq`, `/add-mcscopilot` | Adds **Work IQ Copilot MCP** (`shared_a365copilotchatmcp`) with a stateless-tolerant JSON-RPC `McpSession` wrapper, and optionally wires **Microsoft Copilot Studio** (`microsoftcopilotstudio`) to invoke your Section 8 agent. |\n| `/deploy` | Validates `npm run build` (blocking deploy on TypeScript errors) and pushes production bundles into `<YOUR_SOLUTION_NAME>` via `pa app push --solution-id <solution-guid>`. |\n| **Optional UI & Design Skills** *(Lab 5.6)* | Pick-any React/Vite polish prompts: Light/Dark theme toggle, click-to-filter Fleet Insights charts, slide-over Asset Inspector + CSV export, and an optional `impeccable` / `design-taste-frontend` visual craft pass. |"
         }
       ],
       "images": [
@@ -911,6 +932,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Resolve the EnvironmentId, EnvironmentUrl, and the Dataverse solutionid (GUID) of unmanaged solution <YOUR_SOLUTION_NAME> in <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the code-apps-preview /create-code-app skill to scaffold and initialize a new Power Apps Code App named \"Contoso Equipment Portal\" in folder workspaces/contoso-equipment-codeapp.\n\nFor this first chapter:\n1. Validate Node.js 22+ and Git, scaffold via npx degit microsoft/PowerAppsCodeApps/templates/vite, install npm dependencies plus project-local @microsoft/power-apps-cli@^1.3.0.\n2. Run pa app init -n 'Contoso Equipment Portal' -e <EnvironmentId> using my confirmed EnvironmentId, and verify power.config.json contains the right environmentId.\n3. Run the baseline npm run build and push directly into solution <YOUR_SOLUTION_NAME> using:\n   pa app push --solution-id <solution-guid>\n   (passing the exact Dataverse solutionid GUID for <YOUR_SOLUTION_NAME> so the Code App is added to <YOUR_SOLUTION_NAME> instead of the Default solution).\n4. Initialize memory-bank.md in the project root recording the app name, environmentId, solutionName (<YOUR_SOLUTION_NAME>), and solutionId GUID so the remaining Code App skills (/add-dataverse, /add-office365, /add-workiq, /deploy) keep deploying into the same solution."
             }
           ],
@@ -945,6 +967,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Inside workspaces/contoso-equipment-codeapp (connected to <YOUR_ENV_ALIAS>, solution <YOUR_SOLUTION_NAME>, prefix <YOUR_PREFIX>), use the code-apps-preview /add-dataverse skill (existing tables path — do NOT create duplicate tables):\n\n1. Add my existing Dataverse tables via pa app add data-source --connector dataverse --table:\n   - <YOUR_PREFIX>_equipmentasset\n   - <YOUR_PREFIX>_servicerequest\n   - <YOUR_PREFIX>_sitelocation\n   - <YOUR_PREFIX>_assetcategory\n2. Inspect the generated TypeScript files under src/generated/models/ and src/generated/services/ (check picklist/choice types, lookup binding fields, and virtual formatted values).\n3. Build a clean, responsive React UI in src/ featuring:\n   - Top KPI bar (Total Assets, Average Condition Score, Open Requests, Total Estimated Cost).\n   - Filterable Equipment Assets grid (filter by Site Location, Category, Status, or search text) with color-coded Condition Score progress bars.\n   - A \"Service Requests\" tab/drawer where users can view requests AND create a new Service Request (or update an existing request's Status/Estimated Cost) directly against Dataverse using the generated services.\n4. Run npm run build to confirm zero TypeScript errors and update memory-bank.md (do NOT push to the hosted app yet).\n5. Start the local Vite dev server (npm run dev in the background) so @microsoft/power-apps-vite serves the updated app and power.config.json, then print the exact clickable \"Local Play\" URL (https://apps.powerapps.com/play/e/<environmentId>/a/local?_localAppUrl=...&_localConnectionUrl=...) so I can preview the live Dataverse UI right now in my signed-in browser."
             }
           ],
@@ -977,6 +1000,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>), showcase the Code Apps connector skills step by step:\n\n1. Run /list-connections to list existing connections in <YOUR_ENV_ALIAS> (Outlook, Teams, Office 365 Users, SharePoint, Excel, OneDrive, etc.).\n2. Use /add-office365 to add the Office 365 Outlook connector (confirming with me before creating any new connection) and add a \"Send Dispatch Email\" button on each Service Request card that opens a small modal pre-filled with the Site Manager Email, Request Code, Asset Tag, and Issue Summary (defaulting recipient to my own signed-in email for safe lab testing).\n3. Use /add-teams to add the Microsoft Teams connector and add an optional \"Post Escalation to Teams\" button (letting the user pick a channel dynamically rather than hardcoding channel IDs).\n4. Use the generic /add-connector skill (or /add-datasource router) to add the \"Office 365 Users\" connector (shared_office365users) so the app header shows the signed-in technician's real display name, job title, and department.\n5. Run npm run build to confirm clean compilation and update memory-bank.md (do NOT push to the hosted app yet).\n6. Ensure the local Vite dev server (npm run dev) is running in the background (starting it if not already running) and print the clickable \"Local Play\" URL so I can immediately preview the operator profile badge, Send Dispatch Email modal, and Teams Escalation picker live inside the Power Apps host."
             }
           ],
@@ -1010,6 +1034,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>), add AI & agent capabilities using the code-apps-preview AI skills:\n\n1. Use /add-workiq to add the Work IQ Copilot MCP connector (shared_a365copilotchatmcp), generate WorkIQCopilotMCPService, implement the skill's McpSession wrapper (sending no Mcp-Session-Id on initialize, sequencing JSON-RPC ids, auto-retrying on Session not found), and add an \"Ask Work IQ\" slide-out panel where technicians can search internal M365 emails/docs for equipment manuals, maintenance history, or warranty notes.\n2. Ask me whether I have a published Copilot Studio agent ready (such as the Equipment Desk Agent from Section 8). If yes, also run /add-mcscopilot (connector: microsoftcopilotstudio) and add an \"Ask Equipment Agent\" tab wired to invoke that agent; if not yet built, keep the panel cleanly ready so I can wire /add-mcscopilot right after Section 8.\n3. Run npm run build to confirm clean compilation and update memory-bank.md (do NOT push to the hosted app yet).\n4. Ensure the local Vite dev server (npm run dev) is running in the background (starting it if not already running) and print the clickable \"Local Play\" URL so I can live-test the \"Ask Work IQ\" panel (and Agent tab, if wired) right now before the production deploy in Lab 5.5."
             }
           ],
@@ -1043,6 +1068,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>, solution <YOUR_SOLUTION_NAME>), use the code-apps-preview /deploy skill to:\n1. Read memory-bank.md and confirm the target app name, environmentId in power.config.json, and solutionId GUID for <YOUR_SOLUTION_NAME>.\n2. Run npm run build and verify zero TypeScript or bundler errors (fixing any unused-import TS6133 issues before pushing).\n3. Ask my explicit approval to deploy, then run pa app push --solution-id <solution-guid> (keeping the Code App associated with <YOUR_SOLUTION_NAME>) and return the live Power Apps play URL.\n4. Confirm \"Contoso Equipment Portal\" is listed inside solution <YOUR_SOLUTION_NAME> and give me a quick 3-step live verification script to test Dataverse create/read, Outlook/Teams action, and cross-app visibility in \"Contoso Operations Console\"."
             }
           ],
@@ -1058,6 +1084,59 @@ window.LABS_MANIFEST = {
             "Clicking **Send Dispatch Email** sends a real test email to your own address."
           ],
           "troubleshoot": "- **First-launch connector consent dialog:** Approve Dataverse / Outlook / Teams / Work IQ permissions on the Power Apps player consent screen (normal for first run).\n- **Blank screen after deploy:** Open browser DevTools Console (`F12`) to check for missing environment CORS/connector permissions or an uninitialized lookup column, fix locally, and re-run `/deploy`."
+        },
+        {
+          "id": "5.6",
+          "title": "Optional UI Polish Studio: Theme Toggle, Charts & Design Skills",
+          "fullTitle": "Lab 5.6 — Optional UI Polish Studio: Theme Toggle, Charts & Design Skills",
+          "file": "labs/05-code-apps/06-optional-ui-polish-and-design-skills.md",
+          "time": "~5–15 min (pick any)",
+          "track": "Extended",
+          "mode": "Optional Bonus (Pick Any)",
+          "skills": "`code-apps-preview` (`/deploy`), plus optional frontend design skills (`impeccable` or `design-taste-frontend`)",
+          "goal": "Showcase **why Power Apps Code Apps are a frontend superpower**: because\n`workspaces/contoso-equipment-codeapp` is a real **React + Vite + TypeScript**\nproject wired to strongly typed Dataverse & M365 services, you can iterate\nrapidly on UX details — **Light/Dark themes, interactive live-bound charts,\nslide-over drawers, CSV export, and design-skill makeovers** — previewing every\nchange instantly via **`npm run dev` → `Local Play:` URL**, without ever\nbreaking your underlying Power Platform data bindings.\n\nRun **any one, several, or all** of the optional mini-prompts below in any\norder, then optionally re-deploy your polished app into `<YOUR_SOLUTION_NAME>`\nwith `pa app push --solution-id <solution-guid>`.",
+          "howItWorks": "1. **Pick any bite-sized UI upgrade:** Each mini-prompt below is completely self-contained and strictly preserves `src/generated/`, your 4 Dataverse tables, Outlook/Teams/Office 365 Users connectors, and Work IQ MCP integration.\n2. **Instant live preview (`npm run dev` → `Local Play:` URL):** `@microsoft/power-apps-vite` hot-reloads UI edits inside the real Power Apps host against your live Dataverse records so you can visually judge every tweak in seconds.\n3. **Optional design-skill composition (`impeccable` / `design-taste-frontend`):** Option 4 demonstrates combining Microsoft's `code-apps-preview` data layer with an optional frontend craft/taste skill (or built-in visual polish if no external design skill is installed) — while keeping 100% of your data, metrics, and actions intact.\n4. **Ship when happy (`code-apps-preview` `/deploy`):** Once you love how it looks in `Local Play`, run `npm run build` + `pa app push --solution-id <solution-guid>` to update the hosted app inside `<YOUR_SOLUTION_NAME>`.",
+          "prereq": "",
+          "studioPrep": "",
+          "studioPrepImages": [],
+          "prompt": "Inside workspaces/contoso-equipment-codeapp (do NOT modify anything under src/generated/ or remove any existing Dataverse/M365/Work IQ features):\n\n1. Refactor the UI colors in src/index.css and src/App.css onto semantic CSS custom properties supporting both a refined Dark theme (default) and a crisp, high-contrast Light theme (data-theme=\"light\" / \"dark\" on the root container).\n2. Add a sleek Sun/Moon theme toggle button in the top header right beside Refresh, persisting the user's preference in localStorage and respecting prefers-color-scheme on first load.\n3. Verify readable contrast across every surface in BOTH themes: KPI cards, Equipment Assets cards, Condition Score progress bars, Status/Priority pills, Service Requests form & table, Dispatch Email & Teams Escalation modals, and the Ask Work IQ slide-out drawer.\n4. Run npm run build (zero TypeScript errors), ensure npm run dev is running in the background, and print my clickable \"Local Play\" URL so I can test toggling Light and Dark mode live.",
+          "prompts": [
+            {
+              "title": "Option 1 — Light & Dark Mode Theme Toggle",
+              "note": "Add a clean Sun/Moon theme switcher to the header with `localStorage` persistence and full CSS-variable theming across cards, tables, modals, and the Work IQ drawer.",
+              "text": "Inside workspaces/contoso-equipment-codeapp (do NOT modify anything under src/generated/ or remove any existing Dataverse/M365/Work IQ features):\n\n1. Refactor the UI colors in src/index.css and src/App.css onto semantic CSS custom properties supporting both a refined Dark theme (default) and a crisp, high-contrast Light theme (data-theme=\"light\" / \"dark\" on the root container).\n2. Add a sleek Sun/Moon theme toggle button in the top header right beside Refresh, persisting the user's preference in localStorage and respecting prefers-color-scheme on first load.\n3. Verify readable contrast across every surface in BOTH themes: KPI cards, Equipment Assets cards, Condition Score progress bars, Status/Priority pills, Service Requests form & table, Dispatch Email & Teams Escalation modals, and the Ask Work IQ slide-out drawer.\n4. Run npm run build (zero TypeScript errors), ensure npm run dev is running in the background, and print my clickable \"Local Play\" URL so I can test toggling Light and Dark mode live."
+            },
+            {
+              "title": "Option 2 — Interactive Fleet Analytics Charts (Live Dataverse Data)",
+              "note": "Add a compact, collapsible **Fleet Insights** chart strip right below the KPI cards — with click-to-filter charts driven directly by your live Dataverse records.",
+              "text": "Inside workspaces/contoso-equipment-codeapp (keep all existing Dataverse tables, KPI cards, tabs, CRUD forms, Outlook/Teams modals, and Work IQ panel intact; do NOT edit src/generated/):\n\n1. Add a sleek, collapsible \"Fleet Insights\" visual strip directly between the top KPI bar and the main tabs, powered directly by the already-loaded Equipment Assets and Service Requests arrays (no extra Dataverse queries needed).\n2. Include two clean, responsive visualizations built with lightweight inline SVG (or recharts if preferred) that look sharp in both dark and light mode:\n   - \"Condition Score by Site\" — horizontal bar chart showing each Site Location's average condition score (0–100) with color-coded thresholds and exact value labels. Clicking a site bar filters the Equipment Assets grid to that site!\n   - \"Assets by Status\" — interactive donut/ring chart (Active, Needs Service, Under Repair, Retired) with a center count readout and clickable legend/slices that filter the grid by status, plus a one-click \"Clear chart filter\" chip when active.\n3. Run npm run build (zero TypeScript errors), ensure npm run dev is running in the background, and print my clickable \"Local Play\" URL so I can click the charts and watch the Equipment Assets grid filter live."
+            },
+            {
+              "title": "Option 3 — Slide-Over Asset Inspector & One-Click CSV Export",
+              "note": "Make any equipment card open a rich slide-over detail drawer showing warranty countdown + Service Request history, and add instant browser CSV export for the filtered asset list.",
+              "text": "Inside workspaces/contoso-equipment-codeapp (keep all existing features intact and do NOT edit src/generated/):\n\n1. Make each Equipment Asset card clickable (while keeping its \"Log Service Request\" button independently clickable) to open a smooth slide-over \"Asset Inspector\" drawer displaying:\n   - Asset tag, name, Site Location, Category, Status badge, Purchase Cost, and a computed Warranty Countdown badge (e.g., \"Valid · 240 days left\", \"Expiring Soon\", or \"Expired\").\n   - A large Condition Score gauge bar and quick summary stats.\n   - All linked Service Requests for that specific asset (filtered from the loaded Service Requests list), plus a \"+ Log Service Request for this Asset\" button that opens the pre-filled request form.\n2. Add a subtle \"Export CSV\" button in the Equipment Assets filter bar that downloads the currently filtered assets (Asset Tag, Name, Site, Category, Status, Condition Score, Purchase Cost, Warranty Expiry) as contoso-equipment-assets.csv directly in the browser.\n3. Run npm run build (zero TypeScript errors), ensure npm run dev is running in the background, and print my clickable \"Local Play\" URL so I can preview both features live."
+            },
+            {
+              "title": "Option 4 — Elevated Visual Design Pass (Impeccable / Taste Skill or Built-In Craft Polish)",
+              "note": "Use an optional frontend design skill (`impeccable` or `design-taste-frontend`, if installed in your agent — or built-in senior UI craft if not) to give the entire app a cohesive visual upgrade **without losing a single feature, metric, or data binding**.",
+              "text": "Inside workspaces/contoso-equipment-codeapp, perform a focused visual design and UX craft upgrade on the UI (src/App.tsx, src/App.css, src/index.css, and any UI components):\n\n- If I have a frontend design skill installed (such as `impeccable`, `design-taste-frontend`, or `emil-design-eng`), load and apply its visual craft principles (clean visual hierarchy, intentional typography, refined surface depth, subtle hover/focus transitions, generous breathing room, and disciplined restraint — avoiding generic AI card clutter). If no external design skill is installed, apply those same high-craft UI design principles directly.\n- STRICT FUNCTIONAL PRESERVATION CONTRACT — do NOT remove, rename, or break ANY existing capability or data binding:\n  1. Never edit files inside src/generated/ or break any Dataverse/Outlook/Teams/Office 365 Users/Work IQ service calls.\n  2. Keep all 4 KPI metrics (Total Assets, Avg Condition Score, Open Requests, Total Estimated Cost), all filters (Search, Site, Category, Status), all tabs (Equipment Assets, Service Requests, Ask Equipment Agent), the Log New Service Request form + inline Status/Cost updates, Send Dispatch Email modal, Post Escalation to Teams modal, Operator profile badge, Ask Work IQ slide-out drawer, and any optional theme toggle / charts / inspector / CSV export already present.\n  3. Upgrade visual polish: cohesive typography & tabular numerals on metrics/costs, sharper card hierarchy & badge styling, smooth accessible focus/hover micro-interactions, clean empty/loading skeletons, and responsive polish across desktop and narrower viewports.\n- Run npm run build (zero TypeScript errors), ensure npm run dev is running in the background, and print my clickable \"Local Play\" URL so I can compare the before/after live!"
+            },
+            {
+              "title": "Option 5 — Push Your Polished Upgrades to `<YOUR_SOLUTION_NAME>`",
+              "note": "Happy with your preview in `Local Play`? Run this quick deploy prompt to update the hosted **Contoso Equipment Portal** inside `<YOUR_SOLUTION_NAME>`.",
+              "text": "Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>, solution <YOUR_SOLUTION_NAME>), use the code-apps-preview /deploy skill to:\n1. Run npm run build and verify zero TypeScript or bundler errors.\n2. Ask my confirmation, then push my polished UI upgrades to the hosted app inside <YOUR_SOLUTION_NAME> using pa app push --solution-id <solution-guid> (reading solutionId from memory-bank.md).\n3. Print the live hosted Power Apps play URL so I can verify the upgraded UI in production!"
+            }
+          ],
+          "altPromptTitle": "",
+          "altPromptNote": "",
+          "altPrompt": "",
+          "expect": "- **No extra connections or permissions required:** Options 1–4 work purely on your React/CSS frontend over the Dataverse, M365, and Work IQ data already loaded in Labs 5.2–5.4.\n- **Zero dependency on third-party design skills:** Option 4 automatically leverages `impeccable`, `design-taste-frontend`, or `emil-design-eng` if you have them installed — and gracefully applies high-craft visual design directly if you don't.\n- **Safe local iteration:** Every option previews via **`npm run dev` → `Local Play:` URL** first, leaving your hosted app from Lab 5.5 untouched until you explicitly run Option 5 (`pa app push --solution-id <solution-guid>`).",
+          "verifyItems": [
+            "Each optional enhancement you ran compiled cleanly with `npm run build` (zero TypeScript errors).",
+            "Previewing via the **`Local Play:` URL** shows your UI upgrade working live while preserving all 12 Equipment Assets, 8 Service Requests, KPI metrics, CRUD actions, Outlook/Teams modals, and the Ask Work IQ drawer.",
+            "*(If you ran Option 5)* Opening the hosted Power Apps play URL reflects your polished UI and remains packaged inside `<YOUR_SOLUTION_NAME>`."
+          ],
+          "troubleshoot": "- **Charts or theme look off in one mode:** Tell the agent *\"Audit contrast and SVG fill/stroke tokens in both `data-theme='light'` and `data-theme='dark'` so labels and gridlines stay crisp in both themes.\"*\n- **Design pass accidentally hid a button or tab:** Remind the agent to diff against your previous `src/App.tsx` (or check `memory-bank.md`) and restore the missing control while keeping the upgraded styling.\n- **`Local Play:` shows cached old UI:** Hard-refresh the browser tab (`Ctrl + Shift + R`) or check that `npm run dev` is still running in `workspaces/contoso-equipment-codeapp`."
         }
       ]
     },
@@ -1102,6 +1181,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Use the copilot-managed-runtime /create-app skill (using the ms CLI — do NOT substitute Power Apps Code Apps / pa) to scaffold a new Microsoft Managed App named \"Technician Shift Workbench\" inside workspaces/technician-shift-workbench.\n\nRequirements:\n1. Validate Node.js 24.11.0+, Git (with Credential Manager), and @microsoft/cmr-cli (ms) freshness; check ms auth status and guide ms auth login if not signed in.\n2. Build a clean, responsive local-first shift workbench UI with:\n   - A \"Shift Checklist\" view for morning safety & tool checks.\n   - A \"Field Equipment Snapshot\" view (we will wire live Dataverse tables in Lab 6.3 and built-in state in Lab 6.2).\n   - A \"Shift Handoff Notes\" card with priority tags.\n3. Present the single consolidated plan for my approval before running ms app create, then finish by launching ms app dev (/dev) and giving me the local App Player URL (do not deploy to cloud yet)."
             }
           ],
@@ -1134,6 +1214,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Inside workspaces/technician-shift-workbench, use the copilot-managed-runtime /state skill:\n\n1. Verify ms auth status first, then run ms feature status --name state --json.\n2. If feature.enabled is true:\n   - Use ms project state CLI commands (never edit schema JSON by hand) to define a typed \"ShiftCheckItem\" collection with fields: title (string), siteCode (string), assetTag (string), completed (boolean), and handoffNote (string).\n   - Run ms project state generate-code to produce the typed TypeScript state client.\n   - Ensure @microsoft/cmr-apps-vite-plugin@^1.0.0 is installed and update vite.config.ts to pass devMode: 'localGateway' to copilotManagedRuntime(...) so state calls work locally.\n   - Wire the Shift Checklist & Handoff Notes UI to create, toggle, and delete persisted ShiftCheckItem records, then restart ms app dev.\n3. If feature.enabled is false in my tenant, stop before running any ms project state commands, report the feature gate status honestly, and recommend the right connector fallback (such as /add-sharepoint or /add-dataverse in Lab 6.3)."
             }
           ],
@@ -1166,6 +1247,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Inside workspaces/technician-shift-workbench, use the copilot-managed-runtime connector skills (using power-platform-router if installed, or my active environment setup to resolve <YOUR_ENV_ALIAS>'s EnvironmentId for our existing lab Dataverse tables):\n\n1. Run /list-connectors to inspect available connectors in my CMR environment and confirm which connectors are allowed vs. blocked by organization policy (check Dataverse, Office 365 Users, Teams, Work IQ, Copilot Studio).\n2. Use /add-office365-users (shared_office365users, action mode) to display my signed-in technician profile, job title, and manager in the Workbench header.\n3. Use /add-dataverse (shared_commondataserviceforapps, table mode — binding existing tables, not creating new ones) to bind <YOUR_PREFIX>_equipmentasset and <YOUR_PREFIX>_servicerequest from <YOUR_ENV_ALIAS> and wire them into the \"Field Equipment Snapshot\" tab showing assets needing service and open critical requests.\n4. Restart ms app dev and confirm the live App Player renders both M365 user details and real Dataverse records cleanly."
             }
           ],
@@ -1198,6 +1280,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Inside workspaces/technician-shift-workbench, run the full Copilot Managed Runtime release & sharing lifecycle:\n\n1. Use /deploy: verify build cleanly, sync source control (stage, commit, push to remote), ask my explicit confirmation before cloud deployment, and run ms app deploy.\n2. Use /play (ms app play) to surface the live cloud-hosted URL so I can verify the deployed app in my browser.\n3. Use /list-apps (ms app list --json) to confirm \"Technician Shift Workbench\" appears in my CMR environment inventory.\n4. Use /share-link: ask my confirmation to create a tenant-wide share link (ms app share link create), list active share links (ms app share link list), and then demonstrate revoking that test link (ms app share link revoke) so we leave sharing permissions clean."
             }
           ],
@@ -1255,6 +1338,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the power-pages /create-site skill to create a new React SPA Power Pages code site named \"Contoso Service Portal\" in workspaces/contoso-service-portal.\n\nRequirements:\n1. Target audience: External service partners and site coordinators who check equipment warranty/service status and submit maintenance requests.\n2. Pages:\n   - Home: clean executive landing overview with live service metrics and quick call-to-action.\n   - Equipment Status: searchable list of equipment assets with condition indicators and site filtering.\n   - Service Requests: list + detail view with a \"Submit Service Request\" form (we will wire live Dataverse Web API in Lab 7.2).\n3. Follow the SPA live-preview & design critique workflow with git checkpoints per page/component.\n4. Once scaffolded, use /setup-solution to ensure the site targets my existing publisher (<YOUR_PREFIX>) and unmanaged solution <YOUR_SOLUTION_NAME> (do not create a separate duplicate solution)."
             }
           ],
@@ -1287,6 +1371,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Inside workspaces/contoso-service-portal (environment <YOUR_ENV_ALIAS>, solution <YOUR_SOLUTION_NAME>, prefix <YOUR_PREFIX>), run the Power Pages data & security integration workflow:\n\n1. Use /create-webroles to confirm/create least-privilege web roles (e.g., \"Authenticated Service Partner\" for full request submission, keeping Anonymous access read-only or restricted as recommended).\n2. Use /integrate-webapi to wire live Power Pages Web API calls (with proper CSRF token handling, explicit least-privilege Webapi/<table>/fields site settings — NEVER wildcard \"*\" — and matching table permissions YAML) for:\n   - <YOUR_PREFIX>_equipmentasset (Read)\n   - <YOUR_PREFIX>_sitelocation (Read)\n   - <YOUR_PREFIX>_servicerequest (Read, Create, Append/AppendTo with related asset & site)\n3. After permissions and Web API services are generated, run /audit-permissions to grade our table permissions configuration across all 3 categories (9 dimensions) and open/summarize the generated HTML audit report. If any major issues are flagged, show me the suggested fixes for approval."
             }
           ],
@@ -1319,6 +1404,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Inside workspaces/contoso-service-portal (environment <YOUR_ENV_ALIAS>, solution <YOUR_SOLUTION_NAME>, prefix <YOUR_PREFIX>):\n\n1. Check whether the site has been uploaded at least once (.powerpages-site exists). If not yet deployed, run an initial /deploy-site first (with my approval) because /add-cloud-flow expects an uploaded site context.\n2. Use /add-cloud-flow to discover and register my Section 3 flow (\"Contoso Service Request Escalation Summary\" — or another eligible cloud flow in <YOUR_ENV_ALIAS>), present the HTML plan with appropriate authenticated Web Role assignment, create the adx_cloudflowconsumer YAML metadata, and wire a \"Trigger Escalation Digest\" button on the Service Requests page.\n3. Use /add-ai-webapi to integrate the Power Pages Data Summarization API (PREVIEW) on the Service Request detail view for <YOUR_PREFIX>_servicerequest (selecting title, priority, estimatedcost, issuesummary, and resolutionnotes with a custom maker prompt site setting Summarization/prompt/service_request_summary), presenting the required preview disclaimer and site-setting plan for my approval before writing YAML & frontend service code."
             }
           ],
@@ -1351,6 +1437,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Inside workspaces/contoso-service-portal (environment <YOUR_ENV_ALIAS>, solution <YOUR_SOLUTION_NAME>):\n\n1. Run /scan-code (or /security-review) to inspect the React SPA source code, dependencies, and portal configuration for security findings before deploying.\n2. Run /deploy-site (with my explicit confirmation before upload or any environment setting change) to build and upload the latest code site to <YOUR_ENV_ALIAS>, ensuring its site components are tracked in <YOUR_SOLUTION_NAME>.\n3. If the portal is not yet provisioned/activated, run /activate-site (after my confirmation) to provision the live Power Pages URL.\n4. Run /test-site against the live portal URL to crawl pages via Playwright, verify HTTP status codes and /_api/ Web API network responses (pausing for me to sign in via the browser window if authentication is required), and summarize the categorized test report."
             }
           ],
@@ -1409,6 +1496,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active Copilot Studio MCP setup), verify copilot_studio_status and select <YOUR_ENV_ALIAS>'s EnvironmentId automatically with copilot_studio_select_environment, then use the Copilot Studio MCP agent-authoring skill (MCP-first cloud authoring — do NOT try to clone classic agent.mcs.yml files) to create a saved draft agent named \"Contoso Equipment Desk Agent\":\n\n1. Clear system instructions: act as the Contoso Equipment & Service Hub operations assistant; triage equipment condition & warranty risks, enforce our approval rule (service requests estimated over 1,000 require an Approval Justification before repair), and provide concise, actionable checklists for field technicians.\n2. Discover available connections/tools in <YOUR_ENV_ALIAS> (discover_resources) and propose attaching relevant read/query capabilities for our Equipment Assets & Service Requests data (only attaching verified bindings after my approval).\n3. Save the complete draft agent (do NOT publish yet — we will test and preview first in Lab 8.3) and confirm its saved agent ID."
             }
           ],
@@ -1441,6 +1529,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed or selecting <YOUR_ENV_ALIAS> on Copilot Studio MCP), then use the Copilot Studio MCP workflow-design skill followed by workflow-authoring:\n\n1. Plan a concise, reliable Copilot Studio workflow named \"Equipment Triage Digest Workflow\" that takes an equipment asset tag and issue description (or queries open high-priority requests), uses an AI summarization step to generate a structured 3-bullet technician triage brief (Risk Level, Approval Needed Yes/No for cost > 1000, Recommended Next Action), and returns the formatted output cleanly.\n2. Present the workflow design plan (steps, data coverage, AI usage, verified connection bindings) for my approval first.\n3. After approval, author and save the complete workflow draft using verified bindings (keep unpublished/inactive until we test in Lab 8.3, unless testing requires explicit activation — ask me first)."
             }
           ],
@@ -1472,6 +1561,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the Copilot Studio MCP testing-and-credits skill on \"Contoso Equipment Desk Agent\" and \"Equipment Triage Digest Workflow\":\n\n1. Run 3 realistic preview test prompts against \"Contoso Equipment Desk Agent\" (for example: asking what to do for a Critical gas detector drift with estimated cost 1,450; asking for a low-cost 150 firmware update; and asking how warranty expiry risk is triaged).\n2. Test \"Equipment Triage Digest Workflow\" with a sample input (Asset Tag: EQ-1002, Estimated Cost: 1450, Issue: O2 sensor drift on cold storage test) and inspect the actual returned triage brief.\n3. Check environment Copilot Credits consumption and capacity (get_consumption) and explain the actual usage metrics clearly without assuming zero usage.\n4. Ask me whether I want to publish \"Contoso Equipment Desk Agent\" now (if yes, publish cleanly and remind me that I can now wire it into my Section 5 Code App with /add-mcscopilot!)."
             }
           ],
@@ -1522,6 +1612,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the pcf /pcf skill (working directory workspaces/pcf-condition-gauge, with --out as a fresh empty subfolder inside it) to build, verify, and deploy a React virtual PCF field control named \"ConditionGaugeControl\" (namespace: ContosoLab):\n\n1. Run pcf-doctor.js and check-auth.js --env <EnvironmentUrl> --require-pac first.\n2. Design a Whole.None (0-100 integer) field control targeting model-driven apps that renders a clean Fluent UI v9 gauge bar with dynamic status badges (< 50 Critical Red, 50-79 Service Watch Amber, 80-100 Healthy Green) and supports read-only & interactive editing.\n3. Show me the rendered pcf-plan.md in Plan Mode for approval before scaffolding.\n4. Scaffold from the pinned Microsoft template, implement the control + unit tests, pass every quality gate (manifest lint, host lint, source checks, lint, unit tests, production build).\n5. Ask my explicit confirmation before pushing with pac pcf push into solution <YOUR_SOLUTION_NAME> (publisher prefix <YOUR_PREFIX>), then guide binding it to <YOUR_PREFIX>_conditionscore on the Equipment Asset Main form and run verify / inventory checks."
             }
           ],
@@ -1555,6 +1646,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the mcp-apps plugin inside workspaces/equipment-mcp-app:\n\n1. Invoke /generate-codeful-mcp-tool to build a read-only Dataverse-backed codeful MCP tool named \"equipment-health-summary\":\n   - Verify exact table logical names and schema from <YOUR_ENV_ALIAS> via PAC CLI (pac model list-tables / type generation in a temp folder) for <YOUR_PREFIX>_equipmentasset, <YOUR_PREFIX>_servicerequest, and <YOUR_PREFIX>_sitelocation.\n   - Input schema: optional siteCode (string) and minRiskConditionThreshold (integer, default 65).\n   - Output schema: structured JSON summary with siteName, totalAssets, averageConditionScore, atRiskAssets array (assetTag, name, conditionScore, warrantyExpiry), and openCriticalRequestsCount.\n   - Produce equipment-health-summary.tool.js and equipment-health-summary.tool.json matching the host dataApi contract.\n2. Invoke /generate-mcp-app-ui using a representative structured output payload from equipment-health-summary to generate a clean, CDN-free self-contained single-file HTML widget (equipment-health-summary.widget.html) showing KPI tiles, a condition-score bar breakdown, and the at-risk assets table (confirm my CDN policy preference: self-contained / no public CDN imports)."
             }
           ],
@@ -1586,6 +1678,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup), then use the mobile-app plugin inside a fresh empty folder workspaces/contoso-field-mobile:\n\n1. Start /create-mobile-app using the recommended \"Screens first\" build order for a native field technician app named \"Contoso Field Mobile\":\n   - Screen 1: Equipment Assets list with search, condition score indicators, and a \"Scan Asset Tag\" button.\n   - Screen 2: Asset Detail & Quick Inspection Check-In (log a new Service Request or update Condition Score).\n   - Screen 3: Offline Sync & Queue Status screen.\n2. Wire our existing lab Dataverse tables (<YOUR_PREFIX>_equipmentasset, <YOUR_PREFIX>_servicerequest, <YOUR_PREFIX>_sitelocation) via /add-dataverse when transitioning from sample preview to real data.\n3. Use /add-native to generate a release-matched camera/QR barcode scanner wrapper under src/native/ (following the skill's hard rule: NEVER run expo install or edit app.config.js / native dependencies directly).\n4. Use /setup-offline-profile followed by /preview-offline-scope to design a Mobile Offline Profile for Equipment Asset and Service Request (estimating download size and sync frequency cost before pushing or assigning to users).\n\nPause at every approval gate (screens, architecture/data model, offline profile) before executing writes."
             }
           ],
@@ -1618,6 +1711,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the process-intelligence plugin (/setup if not yet initialized, followed by /investigate-process):\n\n1. Discover available Process Mining processes and views in <YOUR_ENV_ALIAS> and ask me which process to investigate.\n2. Run a structured, read-only evidence investigation answering: \"Which process variants and rework loops contribute most to long case durations, and do high-cost / high-priority cases behave differently from standard cases?\"\n3. Route to the matching specialists (/analyze-performance, /analyze-variants, /analyze-drivers, /compare-cohorts) using consistent frozen baseline filters and clearly labeled comparison filters.\n4. Present a concise executive findings brief labeling each claim strictly as observation, supported-within-scope, contradicted, or inconclusive — never overstating correlation as causation."
             }
           ],
@@ -1670,6 +1764,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup), then use the Dataverse dv-solution skill (and PAC CLI):\n\n1. Query and display a clean grouped inventory of every component currently inside unmanaged solution <YOUR_SOLUTION_NAME> (tables, columns, relationships, alternate keys, forms, views, charts, security roles, Model-Driven App, Generative Pages, Business Process Flows, Cloud Flows, Canvas Apps, Power Apps Code Apps, Power Pages components, PCF controls).\n2. Remind me which workloads built in this lab live outside Dataverse solution membership (specifically the Section 6 Copilot Managed Runtime app hosted via ms app deploy) and how they deploy separately in CI/CD.\n3. After my approval, export BOTH:\n   - workspaces/alm-export/<YOUR_SOLUTION_NAME>_unmanaged.zip\n   - workspaces/alm-export/<YOUR_SOLUTION_NAME>_managed.zip\n4. Unpack the unmanaged zip into workspaces/alm-export/unpacked/ using pac solution unpack --packagetype Unmanaged and summarize the unpacked folder tree."
             }
           ],
@@ -1702,6 +1797,7 @@ window.LABS_MANIFEST = {
           "prompts": [
             {
               "title": "Personalized Copy Prompt",
+              "note": "",
               "text": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup) to prepare a SAFE, READ-ONLY teardown checklist first (do NOT delete anything until I explicitly approve each individual item):\n\n1. List what exists from this lab so I can choose what to keep vs. remove:\n   - Unmanaged solution <YOUR_SOLUTION_NAME> (note: deleting an unmanaged solution only removes the solution container — deleting the custom tables/apps/flows themselves requires explicit per-component removal in reverse dependency order, starting with apps/flows/BPF before tables).\n   - Dedicated sample technician Contacts created by Lab 1.3 / Seed-SampleData.ps1 (alex.lind@contoso.example and priya.nair@contoso.example — never touch other Contacts).\n   - Section 5 Power Apps Code App (\"Contoso Equipment Portal\" in <YOUR_ENV_ALIAS>).\n   - Section 6 Copilot Managed Runtime app (\"Technician Shift Workbench\" — removable via /delete-app / ms app delete only with explicit confirmation).\n   - Section 8 Copilot Studio agent & workflow (if created).\n   - Local gitignored artifacts: workspaces/ and .lab-state.json.\n2. Ask me specifically which items (if any) I want deleted, execute only the explicitly approved deletions in safe reverse-dependency order, and preserve all my saved power-platform-connect profiles and CLI logins intact."
             }
           ],

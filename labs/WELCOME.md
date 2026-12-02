@@ -23,7 +23,7 @@ cross-industry business scenario — **Contoso Equipment & Service Hub** — ins
 2. **Keep this guide open beside your AI agent:**
    - **In the GitHub Copilot desktop app:** Open `danieag/power-platform-cmr-labs` as a repository session and open this interactive guide right in your side pane (type `Start lab` or `Open lab guide`).
    - **In VS Code, Copilot CLI, or Claude Code:** Browse this web portal (or the Markdown files under `labs/`) side by side with your chat window.
-3. **Personalize once in the top bar:** Enter your **Environment Alias**, **Solution Name** (default `ContosoEquipmentHub`), and **Prefix** (default `dny` when importing the starter solution). Every **Copy Prompt** button across all 41 chapters updates automatically!
+3. **Personalize once in the top bar:** Enter your **Environment Alias**, **Solution Name** (default `ContosoEquipmentHub`), and **Prefix** (default `dny` when importing the starter solution). Every **Copy Prompt** button across all 42 chapters updates automatically!
 4. **Pick your starting pace in Lab 0.2:**
    - **Path A — Full Build (includes Dataverse plugin testing):** Create an empty unmanaged solution in Lab 0.2 and build the 4 custom tables, lookups, N:N relationship, and Alternate Keys hands-on in **Section 1** (`Labs 1.1–1.2`).
    - **Path B — Fast-Track Starter Import (~1 min):** Copy the **Path B** prompt right inside **Lab 0.2** to import our clean unmanaged starter zip (`assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip`), seed the 30 demo records + 2 dedicated technician Contacts in **Lab 1.3**, and jump straight into **Apps, Flows, Portals, or Agents**!

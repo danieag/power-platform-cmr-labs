@@ -173,9 +173,11 @@ foreach ($secDir in $sectionDirs) {
                 $subTitle = $sm.Groups[1].Value.Trim()
                 $subBody  = $sm.Groups[2].Value
                 $subCode  = Get-FirstCodeBlock -Text $subBody
+                $subNote  = ([regex]::Replace($subBody, '(?ms)```.*?```', '')).Trim()
                 if ($subCode) {
                     $promptsList.Add([ordered]@{
                         title = $subTitle
+                        note  = $subNote
                         text  = $subCode
                     })
                 }
@@ -185,6 +187,7 @@ foreach ($secDir in $sectionDirs) {
         if ($promptsList.Count -eq 0 -and $promptText) {
             $promptsList.Add([ordered]@{
                 title = "Personalized Copy Prompt"
+                note  = ""
                 text  = $promptText
             })
         }

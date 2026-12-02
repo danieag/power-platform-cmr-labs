@@ -148,6 +148,7 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 | `5.3` | Core | `labs/05-code-apps/03-add-m365-and-generic-connectors.md` |
 | `5.4` | Core | `labs/05-code-apps/04-add-workiq-and-copilot-studio.md` |
 | `5.5` | Core | `labs/05-code-apps/05-deploy-and-verify-end-to-end.md` |
+| `5.6` | Extended | `labs/05-code-apps/06-optional-ui-polish-and-design-skills.md` |
 | `6.1` | Extended | `labs/06-copilot-managed-runtime/01-scaffold-and-local-dev.md` |
 | `6.2` | Extended | `labs/06-copilot-managed-runtime/02-built-in-state-and-local-gateway.md` |
 | `6.3` | Extended | `labs/06-copilot-managed-runtime/03-connect-dataverse-and-m365.md` |

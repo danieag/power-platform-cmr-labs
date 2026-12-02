@@ -53,6 +53,7 @@ Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>, solut
 
 ## Next Step
 
-- **Core Apps & Automation Track complete!**
+- **Want to showcase how flexible Code Apps are?** Try the pick-any **[Lab 5.6 — Optional UI Polish Studio: Theme Toggle, Charts & Design Skills](06-optional-ui-polish-and-design-skills.md)** (Light/Dark toggle, click-to-filter Fleet Insights charts, Asset Inspector + CSV export, and an optional `impeccable` / `design-taste-frontend` visual craft pass!).
+- **Or move straight on — Core Apps & Automation Track complete!**
   - Continue into the Extended Tracks: **[Section 6 · Copilot Managed Runtime (Managed Apps)](../06-copilot-managed-runtime/README.md)** → **[Lab 6.1](../06-copilot-managed-runtime/01-scaffold-and-local-dev.md)**, OR
   - Jump to **[Section 7 · Power Pages](../07-power-pages/README.md)**, **[Section 8 · Copilot Studio](../08-copilot-studio/README.md)**, **[Section 9 · Pro-Dev Deep Dives](../09-pro-dev-deep-dives/README.md)**, or wrap up with **[Section 10 · ALM Export & Cleanup](../10-alm-and-cleanup/README.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).

@@ -38,6 +38,7 @@ tables from `assets/sample-data/standalone-seed-schema.json` or bind to standard
 | `/list-connections`, `/add-datasource`, `/add-office365`, `/add-teams`, `/add-connector` | Discovers environment connections, wires dedicated M365 connectors (`office365`, `teams`) via inline connection resolution (`PA_INLINE_CONNECTIONS=yes`), and shows the generic `/add-connector` path (`shared_office365users`). |
 | `/add-workiq`, `/add-mcscopilot` | Adds **Work IQ Copilot MCP** (`shared_a365copilotchatmcp`) with a stateless-tolerant JSON-RPC `McpSession` wrapper, and optionally wires **Microsoft Copilot Studio** (`microsoftcopilotstudio`) to invoke your Section 8 agent. |
 | `/deploy` | Validates `npm run build` (blocking deploy on TypeScript errors) and pushes production bundles into `<YOUR_SOLUTION_NAME>` via `pa app push --solution-id <solution-guid>`. |
+| **Optional UI & Design Skills** *(Lab 5.6)* | Pick-any React/Vite polish prompts: Light/Dark theme toggle, click-to-filter Fleet Insights charts, slide-over Asset Inspector + CSV export, and an optional `impeccable` / `design-taste-frontend` visual craft pass. |
 
 ## Chapters
 
@@ -48,6 +49,7 @@ tables from `assets/sample-data/standalone-seed-schema.json` or bind to standard
 | [5.3](03-add-m365-and-generic-connectors.md) | Connections, Outlook, Teams & Generic Connectors | ~10 min | `/list-connections`, `/add-datasource`, `/add-office365`, `/add-teams`, `/add-connector` |
 | [5.4](04-add-workiq-and-copilot-studio.md) | AI & Agent Integration: Work IQ & Copilot Studio | ~10 min | `/add-workiq`, `/add-mcscopilot` |
 | [5.5](05-deploy-and-verify-end-to-end.md) | Production Build, Deploy & Cross-App Verification | ~10 min | `/deploy` |
+| [5.6](06-optional-ui-polish-and-design-skills.md) | **Optional Bonus:** UI Polish Studio (Theme Toggle, Charts & Design Skills) | ~5–15 min | React/Vite flexibility + optional `impeccable` / `design-taste-frontend` + `/deploy` |
 
 ---
 

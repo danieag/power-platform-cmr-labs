@@ -691,25 +691,32 @@
     const next = idx < allChapters.length - 1 ? allChapters[idx + 1] : null;
     const isDone = state.completed.includes(ch.id);
     const promptSteps = Array.isArray(ch.prompts) && ch.prompts.length
-      ? ch.prompts.map((p) => ({ title: p.title || "Personalized Copy Prompt", text: interpolate(p.text) }))
-      : [{ title: "Personalized Copy Prompt", text: interpolate(ch.prompt) }];
+      ? ch.prompts.map((p) => ({ title: p.title || "Personalized Copy Prompt", note: p.note || "", text: interpolate(p.text) }))
+      : [{ title: "Personalized Copy Prompt", note: "", text: interpolate(ch.prompt) }];
     const livePrompt = promptSteps[0].text;
     const liveAltPrompt = ch.altPrompt ? interpolate(ch.altPrompt) : "";
     const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${ch.file}`;
     const multiStep = promptSteps.length > 1;
+    const pickAnyOptional = multiStep && (/optional|pick any/i.test(ch.mode || "") || promptSteps.every((s) => /^(Option|Bonus)\b/i.test(s.title)));
 
     const promptsHtml = promptSteps.map((step, i) => {
       const isFirst = i === 0;
       const isLast = i === promptSteps.length - 1;
-      const badgeLabel = multiStep ? `Step ${i + 1} of ${promptSteps.length}` : "Live-filled from top bar";
+      const badgeLabel = pickAnyOptional
+        ? `Optional · ${i + 1} of ${promptSteps.length}`
+        : (multiStep ? `Step ${i + 1} of ${promptSteps.length}` : "Live-filled from top bar");
+      const copyBtnLabel = pickAnyOptional
+        ? `Copy Option ${i + 1}`
+        : (multiStep ? `Copy Prompt ${i + 1}` : "Copy Prompt");
       return `
         <section class="card prompt-card">
           <h3>
             <span>${escapeHtml(step.title)}</span>
             <span class="badge">${escapeHtml(badgeLabel)}</span>
           </h3>
+          ${step.note ? `<div class="prose">${renderMarkdownBlock(interpolate(step.note))}</div>` : ""}
           <div class="prompt-actions">
-            <button class="btn btn-primary copy-step-btn" data-step-index="${i}" type="button">${multiStep ? `Copy Prompt ${i + 1}` : "Copy Prompt"}</button>
+            <button class="btn btn-primary copy-step-btn" data-step-index="${i}" type="button">${copyBtnLabel}</button>
             ${isLast && next ? `<button id="copyAndNextBtn" class="btn btn-success" type="button">Mark Done &amp; Copy Lab ${escapeHtml(next.id)} ➔</button>` : ""}
             ${isLast && !next ? `<button id="markDoneBtn" class="btn btn-success" type="button">${isDone ? "Completed ✓" : "Mark Chapter Complete"}</button>` : ""}
             ${isFirst ? `<button id="copyShortcutBtn" class="btn" type="button">Copy Repo Shortcut (Run Lab ${escapeHtml(ch.id)})</button>` : ""}
