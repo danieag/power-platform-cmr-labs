@@ -24,6 +24,13 @@ with `pa app push --solution-id <solution-guid>`.
 3. **Optional design-skill composition (`impeccable` / `design-taste-frontend`):** Option 4 demonstrates combining Microsoft's `code-apps-preview` data layer with an optional frontend craft/taste skill (or built-in visual polish if no external design skill is installed) — while keeping 100% of your data, metrics, and actions intact.
 4. **Ship when happy (`code-apps-preview` `/deploy`):** Once you love how it looks in `Local Play`, run `npm run build` + `pa app push --solution-id <solution-guid>` to update the hosted app inside `<YOUR_SOLUTION_NAME>`.
 
+## Visual Preview
+
+![Options 1–2 (Before Impeccable) — Light Mode Toggle & Collapsible Fleet Insights Charts (Condition Score by Site + Assets by Status Donut)](../../docs/images/sec05-lab56-light-mode-and-charts-before.png)
+![Option 2 — Interactive Cross-Filtering: Clicking 'Needs Service' on the Donut Chart Filters the Equipment Assets Grid Live with One-Click Reset](../../docs/images/sec05-lab56-interactive-chart-filtering.png)
+![Option 3 — Slide-Over Asset Inspector Drawer with Computed Warranty Countdown (486 days left), Condition Gauge & Linked Service Requests](../../docs/images/sec05-lab56-asset-inspector-drawer.png)
+![Option 4 (After Impeccable Visual Craft Pass) — Unified Hairline-Divided KPI Strip, Flattened Fleet Insights Split, Tabular Numerals & Export CSV](../../docs/images/sec05-lab56-impeccable-polished-light-mode.png)
+
 ## Copy Prompt
 
 > **How to run:** This chapter is **100% optional** — pick whichever mini-prompts look fun, copy them one at a time into your AI agent, and preview each change live via your `Local Play:` URL!

@@ -217,6 +217,16 @@ foreach ($secDir in $sectionDirs) {
             }
         }
         $studioPrep = ([regex]::Replace($studioPrepRaw, '(?m)^\s*!\[[^\]]*\]\([^)\s]+\)\s*$', '')).Trim()
+        $previewRaw = Get-SectionContent -Markdown $raw -Heading 'Visual Preview'
+        $previewImages = New-Object System.Collections.Generic.List[object]
+        if ($previewRaw) {
+            foreach ($im in [regex]::Matches($previewRaw, '!\[([^\]]*)\]\(([^)\s]+)\)')) {
+                $alt = $im.Groups[1].Value.Trim()
+                $rawSrc = $im.Groups[2].Value.Trim()
+                $webSrc = if ($rawSrc -match '^(?:\.\./)+docs/(images/.+)$') { $Matches[1] } else { $rawSrc }
+                $previewImages.Add([ordered]@{ alt = $alt; src = $webSrc })
+            }
+        }
         $expect = Get-SectionContent -Markdown $raw -Heading 'What to Expect & Approvals'
         $verify = Get-SectionContent -Markdown $raw -Heading 'Verify It Worked'
         $troubleshoot = Get-SectionContent -Markdown $raw -Heading 'Troubleshooting'
@@ -244,6 +254,7 @@ foreach ($secDir in $sectionDirs) {
             prereq           = $prereq
             studioPrep       = $studioPrep
             studioPrepImages = $studioPrepImages
+            previewImages    = $previewImages
             prompt           = $promptText
             prompts        = $promptsList
             altPromptTitle = $altPromptTitle

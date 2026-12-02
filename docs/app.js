@@ -748,6 +748,7 @@
       ${ch.goal ? `<section class="card prose"><h3>Goal</h3>${renderMarkdownBlock(interpolate(ch.goal))}</section>` : ""}
       ${ch.prereq ? `<section class="card prose"><h3>Prerequisites</h3>${renderMarkdownBlock(interpolate(ch.prereq))}</section>` : ""}
       ${ch.howItWorks ? `<section class="card prose"><h3>How It Works (Step-by-Step &amp; Skills Breakdown)</h3>${renderMarkdownBlock(interpolate(ch.howItWorks))}</section>` : ""}
+      ${Array.isArray(ch.previewImages) && ch.previewImages.length ? renderGallerySection(ch.previewImages, "Visual Preview — Live Progression") : ""}
       ${ch.studioPrep ? `
         <section class="card callout-warn prose">
           <h3>

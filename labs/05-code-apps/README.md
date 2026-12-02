@@ -12,6 +12,8 @@ Studio invocation, generic connectors, and production deployment.
 ![Service Requests CRUD — Log New Service Requests Against Dataverse & Notify via Outlook or Teams (Labs 5.2–5.3)](../../docs/images/sec05-code-app-service-requests-crud.png)
 ![Ask Work IQ Slide-Out Panel — M365 Copilot MCP Search for Equipment Manuals, Maintenance Notes & Warranties (Lab 5.4)](../../docs/images/sec05-code-app-ask-workiq-panel.png)
 ![First-Launch Connector Consent — Outlook, Teams, Office 365 Users & Work IQ Copilot MCP Wired Inside the Power Apps Host (Lab 5.5)](../../docs/images/sec05-code-app-connector-consent.png)
+![Optional Lab 5.6 — Light Mode, Click-to-Filter Fleet Insights Charts, Export CSV & Impeccable Visual Craft Pass](../../docs/images/sec05-lab56-impeccable-polished-light-mode.png)
+![Optional Lab 5.6 — Slide-Over Asset Inspector Drawer with Warranty Countdown & Linked Service Request History](../../docs/images/sec05-lab56-asset-inspector-drawer.png)
 
 ## Required Plugin & Prerequisites
 
