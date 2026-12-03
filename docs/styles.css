@@ -19,6 +19,9 @@
   --warn: #d29922;
   --warn-bg: rgba(210, 153, 34, 0.14);
   --warn-border: rgba(210, 153, 34, 0.45);
+  --danger: #f85149;
+  --danger-bg: rgba(248, 81, 73, 0.14);
+  --danger-border: rgba(248, 81, 73, 0.5);
   --prompt-bg: #0d1117;
   --prompt-text: #dbeafe;
   --prompt-card-tint: rgba(56, 189, 248, 0.06);
@@ -50,6 +53,9 @@
   --warn: #9a6700;
   --warn-bg: rgba(212, 167, 44, 0.16);
   --warn-border: rgba(154, 103, 0, 0.38);
+  --danger: #cf222e;
+  --danger-bg: rgba(207, 34, 46, 0.1);
+  --danger-border: rgba(207, 34, 46, 0.45);
   --prompt-bg: #f0f6fc;
   --prompt-text: #0a3069;
   --prompt-card-tint: rgba(9, 105, 218, 0.05);
@@ -664,6 +670,113 @@ body {
   background: var(--success-bg);
   border-color: var(--success);
   color: var(--success);
+}
+
+.btn-danger {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: #ffffff;
+}
+
+.reset-topbar-btn {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.reset-topbar-btn:hover {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease;
+  z-index: 70;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+}
+
+.modal-card h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  color: var(--text);
+}
+
+.modal-lead {
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: var(--danger);
+}
+
+.modal-note {
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.modal-tip {
+  background: var(--bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 12px;
+}
+
+.modal-tip code {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  background: var(--code-bg);
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: var(--text);
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
 }
 
 .prompt-pre {

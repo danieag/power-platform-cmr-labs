@@ -3,10 +3,12 @@ name: lab-navigator
 description: >-
   Guided lab conductor for the Power Platform & Copilot Managed Runtime Hands-On
   Labs repository. Trigger on "Start lab", "Next step", "Continue lab", "Lab
-  status", "Run Lab X.Y", "Jump to Section X", or when the user pastes a lab
-  chapter prompt inside this repository. Reads gitignored .lab-state.json to
-  auto-fill the learner's single environment alias/label, unmanaged solution name,
-  and publisher prefix, then hands off directly to the installed official Power
+  status", "Reset lab", "Run Lab X.Y", "Jump to Section X", or when the user
+  pastes a lab chapter prompt inside this repository. Reads gitignored
+  .lab-state.json (with user-level fallback ~/.copilot/power-platform-cmr-labs-state.json
+  so progress resumes seamlessly across worktrees and days) to auto-fill the
+  learner's single environment alias/label, unmanaged solution name, and
+  publisher prefix, then hands off directly to the installed official Power
   Platform / Dataverse / CMR / Copilot Studio skills (using power-platform-router
   when installed, or seamlessly continuing with the learner's own routing or
   CLI/MCP setup after a soft recommendation).
@@ -107,7 +109,12 @@ work is performed by the learner's installed official plugin skills**.
    by the product plugins before live writes, deploys, publishes, shares, or
    deletes.
 4. **Never write secrets or identities to tracked files.** Store only
-   non-sensitive lab preferences in `.lab-state.json` (which is gitignored):
+   non-sensitive lab preferences in `.lab-state.json` (which is gitignored) and
+   mirror the same non-sensitive JSON to the user-level fallback
+   `~/.copilot/power-platform-cmr-labs-state.json` (Windows:
+   `%USERPROFILE%\.copilot\power-platform-cmr-labs-state.json`) so progress
+   resumes automatically even if the learner opens a brand-new worktree or
+   fresh clone the next day:
    `envAlias`, `environmentUrl`, `environmentId`, `routingMode`,
    `solutionName`, `publisherName`, `publisherPrefix`, `completedChapters`,
    `currentChapter`, and optional `notes`. Never store tokens, passwords,
@@ -172,9 +179,18 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 
 ## Workflow
 
-### 1. Read `.lab-state.json` (if present)
+### 1. Read `.lab-state.json` (with User-Level Cross-Worktree Fallback)
 
-Check the repo root for `.lab-state.json`:
+1. Check the repo root for `.lab-state.json`.
+2. **Cross-worktree / next-day fallback:** If `.lab-state.json` is missing in
+   the repo root (for example, in a brand-new Copilot worktree or fresh clone),
+   check `~/.copilot/power-platform-cmr-labs-state.json` (Windows:
+   `%USERPROFILE%\.copilot\power-platform-cmr-labs-state.json`). If found,
+   hydrate `.lab-state.json` from it automatically and tell the learner briefly
+   that you resumed their saved progress (`currentChapter`, `envAlias`,
+   `solutionName`, `publisherPrefix`).
+3. Whenever writing state updates, write the same non-sensitive JSON to **both**
+   `.lab-state.json` AND `~/.copilot/power-platform-cmr-labs-state.json`.
 
 ```json
 {
@@ -193,17 +209,28 @@ Check the repo root for `.lab-state.json`:
 - If the user says **"Lab status"** or **"Where am I?"**: print a concise
   table of completed chapters, active settings (`envAlias`, `routingMode`,
   `solutionName`, `publisherPrefix`), and the next recommended chapter with a
-  copyable prompt.
-- If `.lab-state.json` does **not** exist yet and the user says **"Start lab"**
-  or **"Next step"**: open `labs/00-setup-and-solution/01-preflight-and-environment.md`
-  and guide them through Section 0 first (remembering the soft check — never
-  hard-block if `power-platform-router` / `power-platform-connect` is absent!).
-- If the user jumps straight to a later section (e.g., **"Run Lab 5.1"**) without
-  `.lab-state.json`: confirm their target environment (via `power-platform-router`
-  if installed, or via their active CLI/MCP/custom router setup), solution name,
-  and publisher prefix once, save `.lab-state.json`, and check whether that
-  section's prerequisite Dataverse tables exist (offering the standalone seed in
-  `assets/sample-data/` if they skipped Section 1).
+  copyable prompt (and refresh `labs-guide-portal` with `&done=` if available).
+- If the user says **"Reset lab"** or **"Reset lab progress"**:
+  1. **Always ask for explicit confirmation first** (via `ask_user` if
+     available): `"Progress from labs will be removed. Clear saved local state (.lab-state.json and ~/.copilot/power-platform-cmr-labs-state.json) and reset the lab portal? Your actual Power Platform environment and Dataverse solution will NOT be deleted."`
+  2. Only after the user confirms: delete `.lab-state.json` and
+     `~/.copilot/power-platform-cmr-labs-state.json` (if present), refresh the
+     side-pane `browser` canvas (`labs-guide-portal`) to
+     `https://danieag.github.io/power-platform-cmr-labs/?view=welcome&reset=1`
+     when `open_canvas` is available, and confirm that local lab progress has
+     been reset (ready for `Start lab` at Lab 0.1).
+- If neither `.lab-state.json` nor the fallback file exists yet and the user
+  says **"Start lab"** or **"Next step"**: open
+  `labs/00-setup-and-solution/01-preflight-and-environment.md` and guide them
+  through Section 0 first (remembering the soft check — never hard-block if
+  `power-platform-router` / `power-platform-connect` is absent!).
+- If the user jumps straight to a later section (e.g., **"Run Lab 5.1"**)
+  without saved state: confirm their target environment (via
+  `power-platform-router` if installed, or via their active CLI/MCP/custom
+  router setup), solution name, and publisher prefix once, save both state
+  files, and check whether that section's prerequisite Dataverse tables exist
+  (offering the standalone seed in `assets/sample-data/` if they skipped
+  Section 1).
 
 ### 2. Run the Selected Chapter
 
@@ -249,8 +276,9 @@ Check the repo root for `.lab-state.json`:
 
 Only after the chapter's verification succeeds:
 
-1. Update `.lab-state.json` (append the chapter ID to `completedChapters` and
-   set `currentChapter` to the next chapter ID).
+1. Update `.lab-state.json` and mirror it to
+   `~/.copilot/power-platform-cmr-labs-state.json` (append the chapter ID to
+   `completedChapters` and set `currentChapter` to the next chapter ID).
 2. If `open_canvas` is available, refresh the side-pane `browser` canvas
    (`instanceId: "labs-guide-portal"`) to the next chapter's URL with
    `&done=<comma-separated-completedChapters>` so the portal jumps straight to

@@ -94,30 +94,41 @@
   }
 
   let state = loadState();
-  // Apply optional URL query params (?view=welcome | ?section=02-model-apps-genpage | ?lab=1.3&env=...&sol=...&prefix=...&done=0.1-5.5)
+  // Apply optional URL query params (?view=welcome | ?section=02-model-apps-genpage | ?lab=1.3&env=...&sol=...&prefix=...&done=0.1-5.5 | ?reset=1)
   try {
     const params = new URLSearchParams(window.location.search || "");
-    const pView = params.get("view");
-    const pSection = params.get("section");
-    const pLab = params.get("lab");
-    if (pView === "welcome" && manifest.welcome) {
-      state.activeId = "welcome";
-    } else if (pSection && manifest.sections.some((s) => s.slug === pSection.trim())) {
-      state.activeId = `sec:${pSection.trim()}`;
-    } else if (pLab && allChapters.some((c) => c.id === pLab.trim())) {
-      state.activeId = pLab.trim();
-    }
-    const pEnv = params.get("env");
-    if (pEnv) state.envAlias = pEnv.trim();
-    const pSol = params.get("sol");
-    if (pSol) state.solutionName = pSol.trim();
-    const pPfx = params.get("prefix");
-    if (pPfx) state.publisherPrefix = pPfx.trim();
-    const pDone = params.get("done");
-    if (pDone !== null) {
-      const merged = new Set(Array.isArray(state.completed) ? state.completed : []);
-      parseDoneParam(pDone).forEach((id) => merged.add(id));
-      state.completed = Array.from(merged);
+    if (params.get("reset") === "1") {
+      state = { ...defaultState };
+      try {
+        const cleanUrl = new URL(window.location.href);
+        ["reset", "done", "lab", "section", "view", "env", "sol", "prefix"].forEach((k) => cleanUrl.searchParams.delete(k));
+        window.history.replaceState({}, "", cleanUrl.toString());
+      } catch {
+        // Ignore history API restrictions
+      }
+    } else {
+      const pView = params.get("view");
+      const pSection = params.get("section");
+      const pLab = params.get("lab");
+      if (pView === "welcome" && manifest.welcome) {
+        state.activeId = "welcome";
+      } else if (pSection && manifest.sections.some((s) => s.slug === pSection.trim())) {
+        state.activeId = `sec:${pSection.trim()}`;
+      } else if (pLab && allChapters.some((c) => c.id === pLab.trim())) {
+        state.activeId = pLab.trim();
+      }
+      const pEnv = params.get("env");
+      if (pEnv) state.envAlias = pEnv.trim();
+      const pSol = params.get("sol");
+      if (pSol) state.solutionName = pSol.trim();
+      const pPfx = params.get("prefix");
+      if (pPfx) state.publisherPrefix = pPfx.trim();
+      const pDone = params.get("done");
+      if (pDone !== null) {
+        const merged = new Set(Array.isArray(state.completed) ? state.completed : []);
+        parseDoneParam(pDone).forEach((id) => merged.add(id));
+        state.completed = Array.from(merged);
+      }
     }
   } catch {
     // Ignore malformed query strings
@@ -1029,22 +1040,68 @@
     });
   });
 
-  document.getElementById("resetProgressBtn").addEventListener("click", () => {
-    state.completed = [];
+  const resetModal = document.getElementById("resetModal");
+  const resetCancelBtn = document.getElementById("resetCancelBtn");
+  const resetConfirmBtn = document.getElementById("resetConfirmBtn");
+  const resetCopyAgentBtn = document.getElementById("resetCopyAgentBtn");
+  const topbarResetBtn = document.getElementById("topbarResetBtn");
+  const sidebarResetBtn = document.getElementById("resetProgressBtn");
+
+  function openResetModal() {
+    if (!resetModal) return;
+    resetModal.classList.add("open");
+    resetModal.setAttribute("aria-hidden", "false");
+    if (resetCancelBtn) resetCancelBtn.focus();
+  }
+
+  function closeResetModal() {
+    if (!resetModal) return;
+    resetModal.classList.remove("open");
+    resetModal.setAttribute("aria-hidden", "true");
+  }
+
+  function performLabReset() {
+    state = { ...defaultState };
+    envInput.value = state.envAlias;
+    solInput.value = state.solutionName;
+    prefixInput.value = state.publisherPrefix;
+    searchInput.value = "";
+    document.querySelectorAll(".track-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.track === "all");
+    });
     try {
       const url = new URL(window.location.href);
-      if (url.searchParams.has("done")) {
-        url.searchParams.delete("done");
-        window.history.replaceState({}, "", url.toString());
-      }
+      ["reset", "done", "lab", "section", "view", "env", "sol", "prefix"].forEach((k) => url.searchParams.delete(k));
+      window.history.replaceState({}, "", url.toString());
     } catch {
       // Ignore history API restrictions
     }
     saveState();
+    closeResetModal();
+    setDrawerOpen(false);
     updateProgress();
     renderNav();
     renderChapter();
+    window.scrollTo({ top: 0, behavior: "smooth" });
     showToast("Lab progress reset.");
+  }
+
+  if (topbarResetBtn) topbarResetBtn.addEventListener("click", openResetModal);
+  if (sidebarResetBtn) sidebarResetBtn.addEventListener("click", openResetModal);
+  if (resetCancelBtn) resetCancelBtn.addEventListener("click", closeResetModal);
+  if (resetConfirmBtn) resetConfirmBtn.addEventListener("click", performLabReset);
+  if (resetCopyAgentBtn) {
+    resetCopyAgentBtn.addEventListener("click", () => {
+      copyText("Reset lab", 'Copied "Reset lab" — paste in chat to clear agent state files too!');
+    });
+  }
+  if (resetModal) {
+    resetModal.addEventListener("click", (e) => {
+      if (e.target === resetModal) closeResetModal();
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeResetModal();
   });
 
   updateProgress();

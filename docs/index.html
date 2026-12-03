@@ -15,7 +15,7 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261203b" />
+  <link rel="stylesheet" href="styles.css?v=20261203c" />
 </head>
 <body>
   <header class="topbar">
@@ -41,6 +41,7 @@
           <span id="themeIcon" class="theme-icon" aria-hidden="true"></span>
           <span id="themeLabel">Light</span>
         </button>
+        <button id="topbarResetBtn" class="reset-topbar-btn" type="button" title="Reset saved lab progress">Reset lab</button>
       </div>
     </div>
     <div class="personalizer" aria-label="Prompt Personalizer">
@@ -79,7 +80,7 @@
       <nav id="navTree" class="nav-tree" aria-label="Lab Chapters"></nav>
       <div class="sidebar-footer">
         <a id="setupLink" href="https://github.com/danieag/power-platform-cmr-setup" target="_blank" rel="noopener">Prerequisites Setup Repo ↗</a>
-        <button id="resetProgressBtn" class="link-btn" type="button">Reset progress</button>
+        <button id="resetProgressBtn" class="link-btn" type="button">Reset lab</button>
       </div>
     </aside>
 
@@ -87,6 +88,20 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <div id="resetModal" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="resetModalTitle" aria-describedby="resetModalDesc" aria-hidden="true">
+    <div class="modal-card">
+      <h3 id="resetModalTitle">Reset lab?</h3>
+      <p id="resetModalDesc" class="modal-lead"><strong>Progress from labs will be removed.</strong></p>
+      <p class="modal-note">This clears all checked chapters, returns to Welcome, and resets saved portal fields in this browser. Your Power Platform environment and Dataverse solution are <strong>not</strong> deleted.</p>
+      <p class="modal-note modal-tip">Using an AI agent? Also type <code>Reset lab</code> in chat to clear your saved local state files (<code>.lab-state.json</code> &amp; <code>~/.copilot/power-platform-cmr-labs-state.json</code>).</p>
+      <div class="modal-actions">
+        <button id="resetCancelBtn" class="btn" type="button">Cancel</button>
+        <button id="resetCopyAgentBtn" class="btn" type="button" title="Copy 'Reset lab' command to clear agent state too">Copy "Reset lab"</button>
+        <button id="resetConfirmBtn" class="btn btn-danger" type="button">Reset lab</button>
+      </div>
+    </div>
+  </div>
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" aria-hidden="true">
     <div class="lightbox-inner">
@@ -96,7 +111,7 @@
     </div>
   </div>
 
-  <script src="labs-data.js?v=20261203b"></script>
-  <script src="app.js?v=20261203b"></script>
+  <script src="labs-data.js?v=20261203c"></script>
+  <script src="app.js?v=20261203c"></script>
 </body>
 </html>

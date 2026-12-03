@@ -15,11 +15,18 @@ It is the companion lab repo to
 Most learners open this folder and paste either a short command or a chapter's
 copyable prompt. Whenever the user sends a short lab-navigation prompt—such as
 *"Start lab"*, *"Open lab guide"*, *"Begin labs"*, *"Next step"*, *"Continue
-lab"*, *"Where am I?"*, *"Lab status"*, *"Run Lab 2.3"*, or *"Jump to Code
-Apps"*:
+lab"*, *"Where am I?"*, *"Lab status"*, *"Reset lab"*, *"Run Lab 2.3"*, or
+*"Jump to Code Apps"*:
 
 1. Load and follow `skills/lab-navigator/SKILL.md` immediately.
-2. Check whether `.lab-state.json` exists in the repository root:
+2. Check whether `.lab-state.json` exists in the repository root — and if
+   missing (e.g., in a new worktree), check the user-level fallback
+   `~/.copilot/power-platform-cmr-labs-state.json` and hydrate `.lab-state.json`
+   automatically (mirroring every non-sensitive state update to both files):
+   - If the user says **"Reset lab"**, ALWAYS ask for explicit confirmation
+     first (*"Progress from labs will be removed."*), then delete both local
+     state files (without touching cloud Power Platform resources) and refresh
+     `labs-guide-portal` with `?view=welcome&reset=1`.
    - If missing, start at **Section 0** (`labs/00-setup-and-solution/`) with a
      **lightweight, non-blocking** preflight:
      - `power-platform-router` and `power-platform-connect` are recommended,
