@@ -151,16 +151,18 @@ if (-not (Test-Path -LiteralPath $xlsxPath)) {
     }
 }
 
-$seedScriptPath = Join-Path $RepoRoot 'scripts\Seed-SampleData.ps1'
-if (-not (Test-Path -LiteralPath $seedScriptPath)) {
-    Add-Failure "Missing scripts/Seed-SampleData.ps1"
-} else {
-    $parseErrors = $null
-    [void][System.Management.Automation.Language.Parser]::ParseFile($seedScriptPath, [ref]$null, [ref]$parseErrors)
-    if ($parseErrors -and $parseErrors.Count -gt 0) {
-        Add-Failure "PowerShell syntax error(s) in scripts/Seed-SampleData.ps1: $($parseErrors[0].Message)"
+foreach ($psRel in @('scripts\Seed-SampleData.ps1', 'scripts\Remove-LabSolution.ps1')) {
+    $psFull = Join-Path $RepoRoot $psRel
+    if (-not (Test-Path -LiteralPath $psFull)) {
+        Add-Failure "Missing $psRel"
     } else {
-        Add-Pass "scripts/Seed-SampleData.ps1 syntax verified"
+        $parseErrors = $null
+        [void][System.Management.Automation.Language.Parser]::ParseFile($psFull, [ref]$null, [ref]$parseErrors)
+        if ($parseErrors -and $parseErrors.Count -gt 0) {
+            Add-Failure "PowerShell syntax error(s) in ${psRel}: $($parseErrors[0].Message)"
+        } else {
+            Add-Pass "$($psRel -replace '\\','/') syntax verified"
+        }
     }
 }
 

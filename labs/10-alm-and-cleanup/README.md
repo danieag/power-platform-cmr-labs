@@ -16,7 +16,7 @@ checklist when you are ready to clean up your sandbox.
 | Installed Skill / Tool | What It Does Behind the Scenes |
 | --- | --- |
 | `dataverse` (`dv-solution`) + `pac` | Audits all solution components in `<YOUR_SOLUTION_NAME>`, exports both unmanaged and managed `.zip` packages to `workspaces/alm-export/`, and unpacks source-control-ready XML via `pac solution unpack`. |
-| `copilot-managed-runtime` (`/delete-app`) + reverse-dependency checklist | Guides optional item-by-item cleanup (explaining why deleting an unmanaged solution wrapper alone does not remove underlying custom tables/apps) while preserving all saved CLI/router connections. |
+| `scripts/Remove-LabSolution.ps1` + `copilot-managed-runtime` (`/delete-app`) | Runs a read-only dry-run audit first, then cleanly removes `<YOUR_SOLUTION_NAME>` and all eligible unmanaged components in reverse-dependency order (protecting `contact`, managed components, and shared connection references) only after explicit confirmation. |
 
 ## Chapters
 

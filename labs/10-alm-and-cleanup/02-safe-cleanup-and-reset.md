@@ -1,49 +1,73 @@
 # Lab 10.2 — Optional Safe Teardown & Environment Reset
 
 > **Section:** 10 · ALM Export & Cleanup | **Time:** ~5 min | **Track:** Core | **Mode:** Optional Cleanup
-> **Plugins & Skills:** `power-platform-router`, `dv-solution`, `copilot-managed-runtime` (`/delete-app`)
+> **Plugins & Skills:** `power-platform-router`, `dv-solution`, `scripts/Remove-LabSolution.ps1`, `copilot-managed-runtime` (`/delete-app`)
 
 ## Goal
 
-Safely review and (only if you explicitly confirm each item!) clean up your
-lab resources so your developer/sandbox environment stays tidy — without ever
-touching your saved connection profile (`%LOCALAPPDATA%\PowerPlatformSetup\`) or
-unrelated apps/solutions.
+Safely audit and — **only if you explicitly confirm** — completely remove
+`<YOUR_SOLUTION_NAME>` **AND** every unmanaged object created inside it (BPFs,
+Cloud Flows, Model-Driven App, Generative Pages, Canvas App, Code App, Power
+Pages, custom tables in child-to-parent order, web resources, and custom
+security roles) using the bundled **`scripts/Remove-LabSolution.ps1`** teardown
+engine, while **strictly protecting** standard Microsoft tables (like
+`contact`), managed objects, shared connection references, unrelated solutions,
+and your saved CLI/router logins.
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 
-1. **Read-only teardown inventory (`power-platform-router` + `dv-solution`):** Lists every lab resource across Dataverse, Code Apps, Managed Apps (`/delete-app`), Copilot Studio, and local `workspaces/` without deleting anything yet.
-2. **Reverse-dependency explanation:** Clarifies why deleting an unmanaged solution container alone leaves custom tables and apps behind, and outlines safe reverse-dependency removal order.
-3. **Item-by-item approval:** Removes only items you explicitly confirm while keeping all saved `power-platform-connect` profiles and CLI logins untouched.
+1. **Read-only dry run first (`scripts/Remove-LabSolution.ps1`, dry-run by default):** Connects to `<YOUR_ENV_ALIAS>` (`AzureCli` or `DataverseCli`), hard-blocks `Production` environments and built-in/managed solutions, dynamically resolves all standard and modern (`>= 10000`) solution components via `solutioncomponentdefinitions`, and prints two crystal-clear lists:
+   - **`WILL DELETE` (ordered reverse-dependency plan):** Deactivates & deletes Business Process Flows + Cloud Flows → Model-Driven App, Site Map, Generative Page files/project, Canvas App & **Power Apps Code App** (`canvasapp`) → custom tables **only** (`IsCustomEntity=true && IsManaged=false`) sorted topologically child → parent via Kahn's algorithm → Web Resources → custom Security Roles → unmanaged Solution Wrapper.
+   - **`PROTECTED / WILL NOT BE DELETED`:** Standard Microsoft tables (`contact`, `account`, etc.), built-in template roles (`roletemplateid != null`), managed components, and **any component shared with another solution** (such as shared Connection References).
+2. **Explicit confirmation & multi-pass execution (`-Execute`):** Never deletes a single object until you inspect the dry-run inventory and explicitly approve (`-Execute -ConfirmSolutionName <YOUR_SOLUTION_NAME>`), optionally removing the 2 dedicated `@contoso.example` sample Contacts (`-IncludeSampleContacts`), an unused custom publisher (`-DeletePublisher`), and local lab state (`-CleanLocalState`).
+3. **External items outside Dataverse solutions:** Separately checks Section 6 Managed Apps (`/delete-app` / `ms app delete`), Section 8 Copilot Studio agents not added to the solution, and local `workspaces/` — leaving all `power-platform-connect` profiles and CLI logins untouched.
 
 ## Copy Prompt
 
-> **How to run:** Open this Markdown guide to see what each step does, then copy the full prompt below into your AI agent (if you completed the previous chapter here, the agent also prints this prompt pre-filled with your environment, solution, and prefix; `Run Lab 10.2` also works as a shortcut).
+> **How to run:** This chapter runs as a safe two-step flow — **Prompt 1** runs a 100% read-only dry-run audit first (zero changes!), and **Prompt 2** executes only what you explicitly confirm.
+
+### Prompt 1 — Read-Only Teardown Audit (Dry Run — Zero Changes)
 
 ```text
-Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup) to prepare a SAFE, READ-ONLY teardown checklist first (do NOT delete anything until I explicitly approve each individual item):
+Target environment <YOUR_ENV_ALIAS> and unmanaged solution <YOUR_SOLUTION_NAME> (using power-platform-router if installed, or my active CLI/MCP/custom environment setup) and run a 100% READ-ONLY teardown audit first (do NOT pass -Execute and do NOT delete anything yet):
 
-1. List what exists from this lab so I can choose what to keep vs. remove:
-   - Unmanaged solution <YOUR_SOLUTION_NAME> (note: deleting an unmanaged solution only removes the solution container — deleting the custom tables/apps/flows themselves requires explicit per-component removal in reverse dependency order, starting with apps/flows/BPF before tables).
-   - Dedicated sample technician Contacts created by Lab 1.3 / Seed-SampleData.ps1 (alex.lind@contoso.example and priya.nair@contoso.example — never touch other Contacts).
-   - Section 5 Power Apps Code App ("Contoso Equipment Portal" in <YOUR_ENV_ALIAS>).
-   - Section 6 Copilot Managed Runtime app ("Technician Shift Workbench" — removable via /delete-app / ms app delete only with explicit confirmation).
-   - Section 8 Copilot Studio agent & workflow (if created).
-   - Local gitignored artifacts: workspaces/ and .lab-state.json.
-2. Ask me specifically which items (if any) I want deleted, execute only the explicitly approved deletions in safe reverse-dependency order, and preserve all my saved power-platform-connect profiles and CLI logins intact.
+1. Run .\scripts\Remove-LabSolution.ps1 in its default read-only Dry Run mode against <YOUR_ENV_ALIAS>'s EnvironmentUrl and -SolutionName '<YOUR_SOLUTION_NAME>' (using -AuthMode Auto or -AuthMode DataverseCli as appropriate).
+2. Show me the complete output split clearly into:
+   - WILL DELETE (ordered reverse-dependency plan across flows, apps, Generative Pages, Code App, Canvas App, topologically sorted custom tables, web resources, custom roles, and the solution wrapper).
+   - PROTECTED / WILL NOT BE DELETED (confirming standard tables like contact, managed objects, and any connection references or components shared with other solutions are strictly skipped — and flagging if any components were mirrored into my Maker Portal Preferred Solution).
+   - OPTIONAL EXTRAS & EXTERNAL ITEMS: the 2 dedicated @contoso.example sample Contacts (alex.lind@contoso.example, priya.nair@contoso.example), custom publisher eligibility, Section 6 Managed App (ms app list), Section 8 Copilot Studio agent (if built), and local workspaces/ + .lab-state.json.
+3. Wait for my explicit decision on what (if anything) to delete before running any destructive command.
+```
+
+### Prompt 2 — Execute Confirmed Teardown (Only After Reviewing Prompt 1)
+
+```text
+I have reviewed the read-only dry-run inventory from Prompt 1 for <YOUR_SOLUTION_NAME> in <YOUR_ENV_ALIAS>. Ask me via confirmation which optional extras to include:
+- Remove unmanaged solution <YOUR_SOLUTION_NAME> and all eligible unmanaged components listed in the dry run (via .\scripts\Remove-LabSolution.ps1 -Execute -ConfirmSolutionName '<YOUR_SOLUTION_NAME>' — adding -IgnoreSharedSolutions '<PreferredSolutionName>' ONLY if I explicitly confirmed my Preferred Solution above).
+- Include the 2 dedicated @contoso.example sample Contacts (-IncludeSampleContacts)?
+- Delete unused custom publisher (-DeletePublisher)?
+- Remove local workspaces/ folder and reset local state (-CleanLocalState + refresh labs-guide-portal with ?view=welcome&reset=1)?
+- Remove Section 6 Managed App via /delete-app (ms app delete) if created?
+
+Execute ONLY what I explicitly approve, confirm that standard tables (such as contact) and shared/unrelated components remain untouched, and preserve all my saved power-platform-connect profiles and CLI logins intact.
 ```
 
 ## What to Expect & Approvals
 
-- **Important Dataverse rule:** deleting an *unmanaged* solution only deletes the solution wrapper, NOT the underlying custom tables, apps, or flows! To fully clean up an environment, remove dependent components first (Business Process Flows → Model-Driven App / Generative Pages → Canvas App / Power Pages / Cloud Flows → Child tables → Parent tables → Solution).
-- Nothing is deleted without your explicit item-by-item confirmation.
-- Your `power-platform-connect` saved bindings and CLI logins are **never** touched.
+- **Why a dedicated teardown script is required:** Deleting an *unmanaged* solution wrapper in Maker Portal or via `pac solution delete` leaves behind all custom tables, apps, flows, web resources, and roles in the Default solution. `scripts/Remove-LabSolution.ps1` removes every eligible unmanaged component inside `<YOUR_SOLUTION_NAME>` in strict reverse-dependency order (up to 3 retry passes) before deleting the solution wrapper and running `PublishAllXml`.
+- **Ironclad safety guardrails built into `scripts/Remove-LabSolution.ps1`:**
+  - **Dry-run by default** — zero writes unless `-Execute` AND exact `-ConfirmSolutionName` (or interactive typed confirmation) are provided.
+  - **Hard-blocks `Production` environments** and built-in/managed solutions (`Default`, `Active`, `Basic`, `Common Data Services Default Solution`, or any `IsManaged = true` solution).
+  - **NEVER deletes standard Microsoft tables** (`contact`, `account`, `systemuser`, etc. — requires `IsCustomEntity = true && IsManaged = false`), **NEVER deletes built-in Security Roles** (`roletemplateid != null`), and **NEVER deletes components shared with another solution** (for example, a shared Dataverse Connection Reference used by other demos).
+  - **Preferred Solution note:** If you have a personal **Preferred Solution** set in Maker Portal (where Dataverse automatically mirrors newly created unmanaged components), the dry run safely flags those items as protected and tells you the exact `-IgnoreSharedSolutions '<Name>'` flag to pass if you intentionally want them included (managed solutions and multi-solution shared items always remain protected).
+- **Dedicated Sandbox alternative:** If your entire Sandbox/Developer environment was created solely for this lab and contains nothing else, resetting the environment in **Power Platform Admin Center** (`pac admin reset`) also wipes everything in one step.
 
 ## Verify It Worked
 
-- [ ] You reviewed the complete lab inventory and consciously decided what to keep as a portfolio/demo vs. remove.
-- [ ] Any approved removals completed cleanly without leaving orphaned dependencies.
-- [ ] Local `workspaces/` and `.lab-state.json` were cleaned (if desired) while keeping your `power-platform-cmr-setup` connection profiles intact.
+- [ ] You reviewed the complete dry-run inventory and verified `contact` and any shared connection references/components appeared under **PROTECTED / WILL NOT BE DELETED**.
+- [ ] Any explicitly approved removals completed cleanly across all tiers (`PublishAllXml` succeeded with zero orphaned lab tables, apps, or flows).
+- [ ] Standard `contact` records (other than the 2 optional `@contoso.example` sample technicians, if selected) and unrelated solutions/apps remain completely intact.
+- [ ] Your `power-platform-cmr-setup` connection profiles and CLI logins were preserved untouched.
 
 ## Congratulations!
 
