@@ -213,10 +213,11 @@ Check the repo root for `.lab-state.json`:
      `canvasId: "browser"`, `instanceId: "labs-guide-portal"`), open or update
      the **public, unauthenticated** interactive lab portal in the side pane
      pointing directly at the active chapter with the learner's saved
-     `.lab-state.json` values pre-filled via query params:
-     `https://danieag.github.io/power-platform-cmr-labs/?lab=<id>&env=<envAlias>&sol=<solutionName>&prefix=<publisherPrefix>`
-     *(Only for this public static guide — never use the embedded `browser`
-     canvas for authenticated Power Platform/Microsoft 365 URLs.)*
+     `.lab-state.json` values (and completed chapters) synced via query params:
+     `https://danieag.github.io/power-platform-cmr-labs/?lab=<id>&env=<envAlias>&sol=<solutionName>&prefix=<publisherPrefix>&done=<comma-separated-completedChapters>`
+     *(Omit `&done=...` if `completedChapters` is empty. Only use this for the
+     public static guide — never use the embedded `browser` canvas for
+     authenticated Power Platform/Microsoft 365 URLs.)*
    - Also share clickable links to the Section `README.md` AND the active
      chapter `.md` guide (and optionally open the `.md` file in the `editor`
      canvas if the user prefers Markdown).
@@ -249,8 +250,13 @@ Only after the chapter's verification succeeds:
 
 1. Update `.lab-state.json` (append the chapter ID to `completedChapters` and
    set `currentChapter` to the next chapter ID).
-2. Summarize what was built/verified in 2–4 concise bullets.
-3. **Present the next chapter transparently so the learner learns real prompt craft:**
+2. If `open_canvas` is available, refresh the side-pane `browser` canvas
+   (`instanceId: "labs-guide-portal"`) to the next chapter's URL with
+   `&done=<comma-separated-completedChapters>` so the portal jumps straight to
+   the next lab and automatically checks off completed chapters in its progress
+   bar.
+3. Summarize what was built/verified in 2–4 concise bullets.
+4. **Present the next chapter transparently so the learner learns real prompt craft:**
    - Share a clickable Markdown link to the **next chapter's `.md` guide** (and
      to the next **Section `README.md`** when crossing into a new section) and
      invite the learner to click/open it to review what each step does and which

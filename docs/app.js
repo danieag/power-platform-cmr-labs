@@ -46,7 +46,7 @@
   }
 
   let state = loadState();
-  // Apply optional URL query params (?view=welcome | ?section=02-model-apps-genpage | ?lab=1.3&env=...&sol=...&prefix=...)
+  // Apply optional URL query params (?view=welcome | ?section=02-model-apps-genpage | ?lab=1.3&env=...&sol=...&prefix=...&done=0.1,0.2)
   try {
     const params = new URLSearchParams(window.location.search || "");
     const pView = params.get("view");
@@ -65,6 +65,17 @@
     if (pSol) state.solutionName = pSol.trim();
     const pPfx = params.get("prefix");
     if (pPfx) state.publisherPrefix = pPfx.trim();
+    const pDone = params.get("done");
+    if (pDone !== null) {
+      const validIds = new Set(allChapters.map((c) => c.id));
+      const merged = new Set(Array.isArray(state.completed) ? state.completed : []);
+      pDone
+        .split(",")
+        .map((s) => s.trim())
+        .filter((id) => validIds.has(id))
+        .forEach((id) => merged.add(id));
+      state.completed = Array.from(merged);
+    }
   } catch {
     // Ignore malformed query strings
   }
@@ -667,7 +678,21 @@
     const idx = state.completed.indexOf(id);
     const shouldAdd = typeof forceVal === "boolean" ? forceVal : idx === -1;
     if (shouldAdd && idx === -1) state.completed.push(id);
-    if (!shouldAdd && idx !== -1) state.completed.splice(idx, 1);
+    if (!shouldAdd && idx !== -1) {
+      state.completed.splice(idx, 1);
+      try {
+        const url = new URL(window.location.href);
+        const pDone = url.searchParams.get("done");
+        if (pDone !== null) {
+          const remaining = pDone.split(",").map((s) => s.trim()).filter((v) => v && v !== id);
+          if (remaining.length) url.searchParams.set("done", remaining.join(","));
+          else url.searchParams.delete("done");
+          window.history.replaceState({}, "", url.toString());
+        }
+      } catch {
+        // Ignore history API restrictions
+      }
+    }
     saveState();
     updateProgress();
     renderNav();
@@ -928,6 +953,15 @@
 
   document.getElementById("resetProgressBtn").addEventListener("click", () => {
     state.completed = [];
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("done")) {
+        url.searchParams.delete("done");
+        window.history.replaceState({}, "", url.toString());
+      }
+    } catch {
+      // Ignore history API restrictions
+    }
     saveState();
     updateProgress();
     renderNav();
