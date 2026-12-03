@@ -130,6 +130,7 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 | `1.2` | Core | `labs/01-dataverse/02-relationships-and-alternate-keys.md` |
 | `1.3` | Core | `labs/01-dataverse/03-sample-data-and-upserts.md` |
 | `1.4` | Core | `labs/01-dataverse/04-queries-analytics-and-security.md` |
+| `1.5` | Extended | `labs/01-dataverse/05-optional-dataverse-deep-dive.md` |
 | `2.1` | Core | `labs/02-model-apps-genpage/01-build-operations-console.md` |
 | `2.2` | Core | `labs/02-model-apps-genpage/02-quickview-and-business-process-flow.md` |
 | `2.3` | Core | `labs/02-model-apps-genpage/03-command-button-html-widget-and-branding.md` |

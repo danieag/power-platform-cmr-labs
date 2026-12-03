@@ -48,4 +48,5 @@ Present the results as clean summary tables.
 
 ## Next Step
 
-- Section 1 complete! Continue to **[Section 2 · Model-Driven Apps & Generative Pages](../02-model-apps-genpage/README.md)** → **[Lab 2.1 — Build the Operations Console](../02-model-apps-genpage/01-build-operations-console.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).
+- **Optional Bonus:** Try **[Lab 1.5 — Optional Dataverse Deep Dive: Security Roles, Forms/Views, MCP Q&A, Admin & Managed Export](05-optional-dataverse-deep-dive.md)** to test `dv-security`, `dv-metadata` forms/views, Dataverse MCP Q&A, `dv-admin`, and `dv-solution` managed export.
+- **Core Track:** Continue directly to **[Section 2 · Model-Driven Apps & Generative Pages](../02-model-apps-genpage/README.md)** → **[Lab 2.1 — Build the Operations Console](../02-model-apps-genpage/01-build-operations-console.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).
