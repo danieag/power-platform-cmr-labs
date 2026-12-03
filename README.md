@@ -139,7 +139,7 @@ flowchart TB
 | Section | Chapters | Time | Plugin / Skills Tested | Start |
 | --- | --- | --- | --- | --- |
 | **0 · Setup & Solution Anchor** | 2 | ~15 min | `power-platform-router`, `dv-solution` | [Open Section 0](labs/00-setup-and-solution/README.md) |
-| **1 · Dataverse** | 4 | ~35 min | `dataverse` (`dv-metadata`, `dv-data`, `dv-query`, `dv-security`) | [Open Section 1](labs/01-dataverse/README.md) |
+| **1 · Dataverse** | 5 *(4 + 1 opt.)* | ~35 min | `dataverse` (`dv-metadata`, `dv-data`, `dv-query`, `dv-security`, `dv-admin`, `dv-solution`) | [Open Section 1](labs/01-dataverse/README.md) |
 | **2 · Model-Driven Apps & Generative Pages** | 5 | ~35 min | `model-apps` (`/app-builder`, `/genpage`) | [Open Section 2](labs/02-model-apps-genpage/README.md) |
 | **3 · Power Automate** | 4 | ~35 min | `power-automate` (`/browse-flows`, `/create-flow`, `/manage-flows`, `/debug-flow`, `/diagnose-flow`) | [Open Section 3](labs/03-power-automate/README.md) |
 | **4 · Canvas Apps** | 4 | ~35 min | `canvas-apps` (`/configure-canvas-mcp`, `/add-data-source`, `/canvas-app`) | [Open Section 4](labs/04-canvas-apps/README.md) |

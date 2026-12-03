@@ -45,8 +45,10 @@ seed sample records, and jump directly to Section 2+.
 | `dv-overview` | Selects the right Dataverse surface (MCP, Dataverse CLI, or Python SDK — never Node.js or hand-edited solution XML) and enforces casing/prefix safety rules. |
 | `dv-metadata` | Authors and publishes custom tables, Choice columns, 1:N lookups, N:N relationships, and Alternate Keys scoped to your single unmanaged solution. |
 | `dv-data` | Runs FK-ordered bulk loads from CSV, resolves Choice labels dynamically from metadata, performs idempotent Alternate-Key upserts, and associates N:N records. |
-| `dv-query` | Executes server-side FetchXML aggregations (`GROUP BY`, `SUM`, `AVG`) and N:N `link-entity` joins directly against Dataverse. |
-| `dv-security` | Inspects user security roles and verifies every created schema component belongs cleanly to your unmanaged solution. |
+| `dv-query` | Executes server-side FetchXML aggregations (`GROUP BY`, `SUM`, `AVG`), N:N `link-entity` joins, and natural-language Q&A via Dataverse MCP or CLI. |
+| `dv-security` | Inspects user security roles, authors least-privilege custom table roles, and verifies every created schema component belongs cleanly to your unmanaged solution. |
+| `dv-admin` | Inspects organization governance/audit settings and manages table-level auditing *(Optional Lab 1.5)*. |
+| `dv-solution` | Exports managed/unmanaged solution packages and promotes solutions across non-Production environments *(Optional Lab 1.5 & Section 10)*. |
 
 ## Chapters
 
@@ -56,6 +58,7 @@ seed sample records, and jump directly to Section 2+.
 | [1.2](02-relationships-and-alternate-keys.md) | 1:N Lookups, N:N Relationships & Alternate Keys | ~10 min | `dv-metadata` |
 | [1.3](03-sample-data-and-upserts.md) | Seed Realistic Sample Data & Idempotent Upserts | ~10 min | `dv-data` |
 | [1.4](04-queries-analytics-and-security.md) | FetchXML Analytics, Schema Inspection & Security | ~5 min | `dv-query`, `dv-security` |
+| [1.5](05-optional-dataverse-deep-dive.md) | *(Optional)* Dataverse Deep Dive: Security Roles, Views/Forms, MCP Q&A, Admin & Managed Export | ~5–15 min | `dv-security`, `dv-metadata`, `dv-query`, `dv-admin`, `dv-solution` |
 
 ---
 
