@@ -45,8 +45,56 @@
     }
   }
 
+  const orderedIds = allChapters.map((c) => c.id);
+  const validIdSet = new Set(orderedIds);
+
+  function parseDoneParam(raw) {
+    const out = [];
+    String(raw || "")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean)
+      .forEach((token) => {
+        if (token.includes("-")) {
+          const parts = token.split("-").map((s) => s.trim());
+          if (parts.length === 2) {
+            const sIdx = orderedIds.indexOf(parts[0]);
+            const eIdx = orderedIds.indexOf(parts[1]);
+            if (sIdx !== -1 && eIdx !== -1 && sIdx <= eIdx) {
+              for (let k = sIdx; k <= eIdx; k++) out.push(orderedIds[k]);
+            }
+          }
+        } else if (validIdSet.has(token)) {
+          out.push(token);
+        }
+      });
+    return out;
+  }
+
+  function compactDoneIds(ids) {
+    const set = new Set(ids);
+    const idxs = [];
+    orderedIds.forEach((id, i) => {
+      if (set.has(id)) idxs.push(i);
+    });
+    if (!idxs.length) return "";
+    const ranges = [];
+    let start = idxs[0];
+    let prev = idxs[0];
+    for (let i = 1; i < idxs.length; i++) {
+      if (idxs[i] === prev + 1) {
+        prev = idxs[i];
+      } else {
+        ranges.push(prev - start >= 2 ? `${orderedIds[start]}-${orderedIds[prev]}` : idxs.slice(idxs.indexOf(start), idxs.indexOf(prev) + 1).map((x) => orderedIds[x]).join(","));
+        start = prev = idxs[i];
+      }
+    }
+    ranges.push(prev - start >= 2 ? `${orderedIds[start]}-${orderedIds[prev]}` : idxs.slice(idxs.indexOf(start), idxs.indexOf(prev) + 1).map((x) => orderedIds[x]).join(","));
+    return ranges.join(",");
+  }
+
   let state = loadState();
-  // Apply optional URL query params (?view=welcome | ?section=02-model-apps-genpage | ?lab=1.3&env=...&sol=...&prefix=...&done=0.1,0.2)
+  // Apply optional URL query params (?view=welcome | ?section=02-model-apps-genpage | ?lab=1.3&env=...&sol=...&prefix=...&done=0.1-5.5)
   try {
     const params = new URLSearchParams(window.location.search || "");
     const pView = params.get("view");
@@ -67,13 +115,8 @@
     if (pPfx) state.publisherPrefix = pPfx.trim();
     const pDone = params.get("done");
     if (pDone !== null) {
-      const validIds = new Set(allChapters.map((c) => c.id));
       const merged = new Set(Array.isArray(state.completed) ? state.completed : []);
-      pDone
-        .split(",")
-        .map((s) => s.trim())
-        .filter((id) => validIds.has(id))
-        .forEach((id) => merged.add(id));
+      parseDoneParam(pDone).forEach((id) => merged.add(id));
       state.completed = Array.from(merged);
     }
   } catch {
@@ -458,12 +501,38 @@
 
       matching.forEach((ch) => {
         const isDone = state.completed.includes(ch.id);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `nav-item${ch.id === state.activeId ? " active" : ""}${isDone ? " done" : ""}`;
-        btn.innerHTML = `<span class="nav-status">${isDone ? "✓" : ""}</span><span class="nav-id">${escapeHtml(ch.id)}</span><span class="nav-label">${escapeHtml(ch.title)}</span>`;
-        btn.addEventListener("click", () => navigateTo(ch.id));
-        secEl.appendChild(btn);
+        const row = document.createElement("div");
+        row.className = `nav-row${ch.id === state.activeId ? " active" : ""}${isDone ? " done" : ""}`;
+
+        const chk = document.createElement("button");
+        chk.type = "button";
+        chk.className = "nav-check";
+        chk.setAttribute("role", "checkbox");
+        chk.setAttribute("aria-checked", String(isDone));
+        chk.setAttribute("aria-label", `Mark Lab ${ch.id} as ${isDone ? "not done" : "done"}`);
+        chk.title = isDone ? `Mark Lab ${ch.id} as not done` : `Mark Lab ${ch.id} as done`;
+        chk.textContent = isDone ? "✓" : "";
+        chk.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleComplete(ch.id);
+          if (
+            state.activeId === ch.id ||
+            state.activeId === "welcome" ||
+            (typeof state.activeId === "string" && state.activeId.startsWith("sec:"))
+          ) {
+            renderChapter();
+          }
+        });
+
+        const linkBtn = document.createElement("button");
+        linkBtn.type = "button";
+        linkBtn.className = "nav-link";
+        linkBtn.innerHTML = `<span class="nav-id">${escapeHtml(ch.id)}</span><span class="nav-label">${escapeHtml(ch.title)}</span>`;
+        linkBtn.addEventListener("click", () => navigateTo(ch.id));
+
+        row.appendChild(chk);
+        row.appendChild(linkBtn);
+        secEl.appendChild(row);
       });
 
       navTree.appendChild(secEl);
@@ -590,14 +659,16 @@
     const chaptersListHtml = (sec.chapters || []).map((ch) => {
       const isDone = state.completed.includes(ch.id);
       return `
-        <button class="chapter-row-btn${isDone ? " done" : ""}" type="button" data-ch-id="${escapeHtml(ch.id)}">
-          <div class="chapter-row-left">
-            <span class="nav-status" style="${isDone ? "background:var(--success-bg);border-color:var(--success);color:var(--success);" : ""}">${isDone ? "✓" : ""}</span>
-            <span class="nav-id">Lab ${escapeHtml(ch.id)}</span>
-            <span class="chapter-row-title">${escapeHtml(ch.title)}</span>
-          </div>
-          <span class="chapter-row-meta">${escapeHtml(ch.time || "")}</span>
-        </button>
+        <div class="chapter-row${isDone ? " done" : ""}">
+          <button class="nav-check chapter-check" type="button" data-check-id="${escapeHtml(ch.id)}" role="checkbox" aria-checked="${isDone}" aria-label="Mark Lab ${escapeHtml(ch.id)} as ${isDone ? "not done" : "done"}" title="${isDone ? `Mark Lab ${escapeHtml(ch.id)} as not done` : `Mark Lab ${escapeHtml(ch.id)} as done`}">${isDone ? "✓" : ""}</button>
+          <button class="chapter-row-open" type="button" data-ch-id="${escapeHtml(ch.id)}">
+            <div class="chapter-row-left">
+              <span class="nav-id">Lab ${escapeHtml(ch.id)}</span>
+              <span class="chapter-row-title">${escapeHtml(ch.title)}</span>
+            </div>
+            <span class="chapter-row-meta">${escapeHtml(ch.time || "")}</span>
+          </button>
+        </div>
       `;
     }).join("");
 
@@ -664,10 +735,20 @@
     const nextSecBtn = document.getElementById("nextSecBtn");
     if (nextSecBtn && nextSec) nextSecBtn.addEventListener("click", () => navigateTo(`sec:${nextSec.slug}`));
 
-    chapterView.querySelectorAll(".chapter-row-btn").forEach((btn) => {
+    chapterView.querySelectorAll(".chapter-row-open").forEach((btn) => {
       btn.addEventListener("click", () => {
         const cid = btn.getAttribute("data-ch-id");
         if (cid) navigateTo(cid);
+      });
+    });
+
+    chapterView.querySelectorAll(".chapter-check").forEach((chk) => {
+      chk.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const cid = chk.getAttribute("data-check-id");
+        if (!cid) return;
+        toggleComplete(cid);
+        renderSectionOverview(slug);
       });
     });
 
@@ -678,20 +759,17 @@
     const idx = state.completed.indexOf(id);
     const shouldAdd = typeof forceVal === "boolean" ? forceVal : idx === -1;
     if (shouldAdd && idx === -1) state.completed.push(id);
-    if (!shouldAdd && idx !== -1) {
-      state.completed.splice(idx, 1);
-      try {
-        const url = new URL(window.location.href);
-        const pDone = url.searchParams.get("done");
-        if (pDone !== null) {
-          const remaining = pDone.split(",").map((s) => s.trim()).filter((v) => v && v !== id);
-          if (remaining.length) url.searchParams.set("done", remaining.join(","));
-          else url.searchParams.delete("done");
-          window.history.replaceState({}, "", url.toString());
-        }
-      } catch {
-        // Ignore history API restrictions
+    if (!shouldAdd && idx !== -1) state.completed.splice(idx, 1);
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has("done")) {
+        const compact = compactDoneIds(state.completed);
+        if (compact) url.searchParams.set("done", compact);
+        else url.searchParams.delete("done");
+        window.history.replaceState({}, "", url.toString());
       }
+    } catch {
+      // Ignore history API restrictions
     }
     saveState();
     updateProgress();

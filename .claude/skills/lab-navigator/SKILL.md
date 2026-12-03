@@ -214,8 +214,9 @@ Check the repo root for `.lab-state.json`:
      the **public, unauthenticated** interactive lab portal in the side pane
      pointing directly at the active chapter with the learner's saved
      `.lab-state.json` values (and completed chapters) synced via query params:
-     `https://danieag.github.io/power-platform-cmr-labs/?lab=<id>&env=<envAlias>&sol=<solutionName>&prefix=<publisherPrefix>&done=<comma-separated-completedChapters>`
-     *(Omit `&done=...` if `completedChapters` is empty. Only use this for the
+     `https://danieag.github.io/power-platform-cmr-labs/?lab=<id>&env=<envAlias>&sol=<solutionName>&prefix=<publisherPrefix>&done=<completedIds-or-ranges>`
+     *(Supports comma-separated IDs and compact ranges like `done=0.1-5.5`;
+     omit `&done=...` if `completedChapters` is empty. Only use this for the
      public static guide — never use the embedded `browser` canvas for
      authenticated Power Platform/Microsoft 365 URLs.)*
    - Also share clickable links to the Section `README.md` AND the active
