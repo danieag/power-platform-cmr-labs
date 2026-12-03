@@ -75,8 +75,9 @@ Apps"*:
    gitignored) so the lab documentation repo stays clean.
 7. **After each verified chapter:** update `.lab-state.json`, update the
    side-pane `browser` canvas (`labs-guide-portal`) to the next chapter's URL
-   (`https://danieag.github.io/power-platform-cmr-labs/?lab=<nextId>&env=...&sol=...&prefix=...`)
-   when `open_canvas` is available, report what was verified, and present both:
+   (`https://danieag.github.io/power-platform-cmr-labs/?lab=<nextId>&env=...&sol=...&prefix=...&done=<completedIds>`)
+   when `open_canvas` is available (auto-advancing the guide and checking off
+   completed chapters in its sidebar), report what was verified, and present both:
    - Clickable Markdown link(s) to open the next chapter's guide (and Section
      `README.md` when starting a new section) so the learner can read what each
      step does and which installed skills are exercised, and
