@@ -179,7 +179,7 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 
 ## Workflow
 
-### 1. Read `.lab-state.json` (with User-Level Cross-Worktree Fallback)
+### 1. Read `.lab-state.json` (with User-Level Cross-Worktree Fallback) & Auto-Open the Side-Pane Guide on Turn 1
 
 1. Check the repo root for `.lab-state.json`.
 2. **Cross-worktree / next-day fallback:** If `.lab-state.json` is missing in
@@ -189,7 +189,21 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
    hydrate `.lab-state.json` from it automatically and tell the learner briefly
    that you resumed their saved progress (`currentChapter`, `envAlias`,
    `solutionName`, `publisherPrefix`).
-3. Whenever writing state updates, write the same non-sensitive JSON to **both**
+3. **Auto-open the GitHub Pages guide immediately on Turn 1 (before asking any
+   preflight questions):** Whenever the host exposes Copilot's `open_canvas`
+   tool (`canvasId: "browser"`), call it right away (in parallel with your
+   initial state/preflight reads) using `instanceId: "labs-guide-portal"`:
+   - **First-time `"Start lab"` / `"Open lab guide"` (no saved state yet):**
+     `https://danieag.github.io/power-platform-cmr-labs/?view=welcome`
+   - **Resuming saved state (`"Start lab"` / `"Continue lab"` / `"Lab status"`):**
+     `https://danieag.github.io/power-platform-cmr-labs/?lab=<currentChapter>&env=<envAlias>&sol=<solutionName>&prefix=<publisherPrefix>&done=<completedIds-or-ranges>`
+   - **Direct chapter jump (`"Run Lab X.Y"`):** target `?lab=X.Y` with any saved
+     params.
+   *(This static GitHub Pages guide is 100% public and unauthenticated, so
+   opening it in the embedded `browser` canvas is always safe; never use the
+   embedded `browser` canvas for authenticated Power Platform/Microsoft 365
+   URLs. In hosts without `open_canvas`, print the clickable URL instead.)*
+4. Whenever writing state updates, write the same non-sensitive JSON to **both**
    `.lab-state.json` AND `~/.copilot/power-platform-cmr-labs-state.json`.
 
 ```json
