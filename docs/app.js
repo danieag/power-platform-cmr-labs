@@ -38,6 +38,9 @@
       if (!parsed.defaultPrefixV2 && merged.publisherPrefix === "clab") {
         merged.publisherPrefix = "dny";
       }
+      if (merged.trackFilter === "Deep Dive") {
+        merged.trackFilter = "all";
+      }
       merged.defaultPrefixV2 = true;
       return merged;
     } catch {
@@ -480,7 +483,12 @@
 
     manifest.sections.forEach((sec) => {
       const matching = (sec.chapters || []).filter((ch) => {
-        if (state.trackFilter !== "all" && !ch.track.startsWith(state.trackFilter)) return false;
+        if (state.trackFilter === "CMR") {
+          const slug = String(sec.slug || "");
+          if (!slug.startsWith("00-") && !slug.startsWith("01-") && !slug.startsWith("06-")) return false;
+        } else if (state.trackFilter !== "all" && !ch.track.startsWith(state.trackFilter)) {
+          return false;
+        }
         if (!q) return true;
         return (
           ch.id.toLowerCase().includes(q) ||
