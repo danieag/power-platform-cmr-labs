@@ -400,6 +400,18 @@ window.LABS_MANIFEST = {
         {
           "alt": "Live Fleet Pulse — Dynamic HTML Web Resource Widget Querying Live Dataverse KPIs (Lab 2.3)",
           "src": "images/sec02-html-widget-live-fleet-pulse.png"
+        },
+        {
+          "alt": "Optional Lab 2.6 (Option 1) — Live MSN Weather Site Field Weather Card Inside Fleet Health & SLA Command Center",
+          "src": "images/sec02-lab26-weather-connector.png"
+        },
+        {
+          "alt": "Optional Lab 2.6 (Options 2 & 4) — Embedded Record-Linked Asset Pulse Form Tab, Form Assist & Copilot Row Summary Card",
+          "src": "images/sec02-lab26-asset-pulse-tab-and-copilot-summary.png"
+        },
+        {
+          "alt": "Optional Lab 2.6 (Option 3) — 420px Request Triage Side Pane Launched via Client API Command Button on Service Request",
+          "src": "images/sec02-lab26-triage-side-pane.png"
         }
       ],
       "track": "Core",
@@ -600,7 +612,20 @@ window.LABS_MANIFEST = {
           "prereq": "",
           "studioPrep": "",
           "studioPrepImages": [],
-          "previewImages": [],
+          "previewImages": [
+            {
+              "alt": "Option 1 — Live MSN Weather Site Field Weather Card Inside Fleet Health & SLA Command Center",
+              "src": "images/sec02-lab26-weather-connector.png"
+            },
+            {
+              "alt": "Options 2 & 4 — Embedded Record-Linked Asset Pulse Form Tab, Form Assist & Custom Copilot Row Summary Card",
+              "src": "images/sec02-lab26-asset-pulse-tab-and-copilot-summary.png"
+            },
+            {
+              "alt": "Option 3 — 420px Request Triage Side Pane Launched from Service Request Command Bar via Client API",
+              "src": "images/sec02-lab26-triage-side-pane.png"
+            }
+          ],
           "prompt": "Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup). Use model-apps /genpage (Edit flow, working directory workspaces/fleet-command-center) to add live site weather to \"Fleet Health & SLA Command Center\":\n\n1. Use genpage-connector-builder to bind the MSN Weather connector (shared_msnweather, CurrentWeather operation) via connectors.json — reuse an existing shared_msnweather connection reference if one exists, or create <YOUR_PREFIX>_msnweather in solution <YOUR_SOLUTION_NAME> bound to an existing MSN Weather connection.\n2. Read <YOUR_PREFIX>_city from <YOUR_PREFIX>_sitelocation and render a compact \"Site Field Weather\" Fluent card directly below the KPI strip using Celsius (units: 'C'):\n   - Selected site with city: call CurrentWeather and show temperature, conditions, wind, humidity, and a color-coded Field Advisory badge (isolate connector errors to this card).\n   - \"All Sites\" selected: show a short prompt to pick a site for live weather; if a site has no city, show a short fallback note.\n3. Keep all existing KPIs, charts, Warranty Watchlist, and inline status actions intact.\n4. Show the edit plan for my approval before modifying and redeploying.",
           "prompts": [
             {

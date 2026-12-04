@@ -15,6 +15,12 @@ Explore four advanced ways to extend your **Contoso Operations Console** and
 
 Run **any one, several, or all** of these optional prompts!
 
+## Visual Preview
+
+![Option 1 — Live MSN Weather Site Field Weather Card Inside Fleet Health & SLA Command Center](../../docs/images/sec02-lab26-weather-connector.png)
+![Options 2 & 4 — Embedded Record-Linked Asset Pulse Form Tab, Form Assist & Custom Copilot Row Summary Card](../../docs/images/sec02-lab26-asset-pulse-tab-and-copilot-summary.png)
+![Option 3 — 420px Request Triage Side Pane Launched from Service Request Command Bar via Client API](../../docs/images/sec02-lab26-triage-side-pane.png)
+
 ## How It Works (Step-by-Step & Skills Breakdown)
 
 1. **MSN Weather connector (`genpage-connector-builder`):** Discovers or creates a Dataverse connection reference for `shared_msnweather`, writes `connectors.json`, and binds `CurrentWeather` into your Generative Page.
