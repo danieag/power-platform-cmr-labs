@@ -67,10 +67,10 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
    - Deploy solution-only (--solution <YOUR_SOLUTION_NAME>, omit --add-to-sitemap and --app-id) so it stays off the left navigation.
    - Read the active Service Request from pageInput.recordId (show a simple 1-line message if opened without a recordId).
    - Show the Service Request details alongside the linked asset's Condition Score, Status, and Warranty Expiry, plus a "Mark Triage Complete & Close" button that sets <YOUR_PREFIX>_triagecomplete = true (advancing Open -> In Triage if needed), calls dataApi.setPageOutput({ updated: true }) via the narrow runtime type cast, and closes with Xrm.Navigation.navigateBack().
-2. Using the deployed pageId GUID, update workspaces/operations-console/app-spec.json via /app-builder to add a MainTab button "Triage Side Pane" on <YOUR_PREFIX>_servicerequest backed by web resource <YOUR_PREFIX>_servicerequest_triage_pane.js that opens the page in a 420px right-hand side pane:
+2. Using the deployed pageId GUID, pull a fresh app spec via `download-model-app.js` into workspaces/operations-console-triage (so all live Generative Pages are preserved — do not reuse an older Lab 2.3 app-spec.json), set solution.uniqueName to "<YOUR_SOLUTION_NAME>", omit unchanged vectorIcon keys on existing entities, add JS web resource <YOUR_PREFIX>_servicerequest_triage_pane.js, and add a MainTab button "Triage Side Pane" on <YOUR_PREFIX>_servicerequest that opens the page in a 420px right-hand side pane:
    Xrm.Navigation.navigateTo({ pageType: "generative", pageId: "<deployed-page-id>", entityName: "<YOUR_PREFIX>_servicerequest", recordId: primaryControl.data.entity.getId().replace(/[{}]/g, "") }, { target: 2, position: 2, width: { value: 420, unit: "px" } })
    and calls primaryControl.data.refresh(false) when result?.returnValue?.updated is true.
-   Apply with `build-model-app.js --apply --changed-only --publish` (skipping a separate dry-run after approval) so only `web-resources`, `commands`, and `publish` run without disturbing GenPages added outside app-spec.json.
+   Apply with `build-model-app.js --apply --publish --verify` (existing forms, views, charts, security roles, Lab 2.3's Equipment Asset button, and all Generative Pages stay untouched).
 3. Show one combined plan (GenPage + command-bar button) for my approval before applying.
 ```
 
@@ -90,7 +90,7 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
 
 ## What to Expect & Approvals
 
-- **Pacing (~6–10 min per `/genpage` option):** `/genpage` runs headless discovery and two-round plan-provenance sub-agents before compiling and publishing (typically ~5 min of planner overhead even on small pages). Deploying form/side-pane pages solution-only (no `--add-to-sitemap`) and applying `/app-builder` updates with `--changed-only --publish` eliminates redundant rebuilds and sitemap halts.
+- **Pacing (~5–10 min per option) & Safe Isolation:** All four options can be run in **any order** without breaking one another — Options 2 & 3 deploy form/side-pane pages solution-only (no `--add-to-sitemap`), and Options 3 & 4 pull a fresh spec via `download-model-app.js` (omitting unchanged `vectorIcon` keys) so live Generative Pages, Lab 2.3's button, and Option 2's form tab are never dropped or halted on `pages-removed`. `/genpage` options typically spend ~5 min in headless discovery/plan-provenance sub-agents before compiling.
 - **MSN Weather (Option 1):** No extra license or feature flag required; `genpage-connector-builder` reuses an existing `shared_msnweather` connection reference or creates `<YOUR_PREFIX>_msnweather` in `<YOUR_SOLUTION_NAME>` bound to your existing MSN Weather connection.
 - **Form-Tab Embed (Option 2):** Because `/app-builder`'s `forms[].genPages` CLI step is currently blocked (`form-page-embeds-incomplete`), embedding through `dv-metadata` (`MscrmControls.UxAgentControl`) or Power Apps Maker Portal gives you the real native form-tab experience right now.
 - **Side Pane Command Bar (Option 3):** Placed on `<YOUR_PREFIX>_servicerequest` (no existing command bar) so it won't conflict with Lab 2.3's `Flag Needs Service` button on `<YOUR_PREFIX>_equipmentasset`.
