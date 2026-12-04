@@ -70,6 +70,7 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
 2. Using the deployed pageId GUID, update workspaces/operations-console/app-spec.json via /app-builder to add a MainTab button "Triage Side Pane" on <YOUR_PREFIX>_servicerequest backed by web resource <YOUR_PREFIX>_servicerequest_triage_pane.js that opens the page in a 420px right-hand side pane:
    Xrm.Navigation.navigateTo({ pageType: "generative", pageId: "<deployed-page-id>", entityName: "<YOUR_PREFIX>_servicerequest", recordId: primaryControl.data.entity.getId().replace(/[{}]/g, "") }, { target: 2, position: 2, width: { value: 420, unit: "px" } })
    and calls primaryControl.data.refresh(false) when result?.returnValue?.updated is true.
+   Apply with `build-model-app.js --apply --changed-only --publish` (skipping a separate dry-run after approval) so only `web-resources`, `commands`, and `publish` run without disturbing GenPages added outside app-spec.json.
 3. Show one combined plan (GenPage + command-bar button) for my approval before applying.
 ```
 
@@ -84,12 +85,12 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
 2. Add an ai block to app-spec.json enabling appFeatures (formFill, nlSearch, nlChart) and custom Copilot Row Summaries on:
    - <YOUR_PREFIX>_equipmentasset: summarize Asset Tag, Status, Condition Score, Warranty Expiry, and Purchase Cost, flagging maintenance or warranty risks in one concise paragraph.
    - <YOUR_PREFIX>_servicerequest: summarize Request Code, Priority, Status, Estimated Cost, and Issue Summary, highlighting urgency and budget impact.
-3. Show the preflight report and dry-run plan for my approval, then apply, publish, and verify.
+3. Show the preflight report and planned changes for my approval, then apply with `--changed-only --publish` (so only AI settings run without touching GenPages added outside app-spec.json) and verify.
 ```
 
 ## What to Expect & Approvals
 
-- **Pacing (~5–8 min per `/genpage` option):** Even small edits go through `/genpage`'s auth preflight, live page download, headless discovery/planner sub-agents, and plan-provenance verification before compiling and publishing. Pre-specifying details (like `<YOUR_PREFIX>_msnweather` and `units: 'C'`) keeps clarification rounds to a minimum.
+- **Pacing (~6–10 min per `/genpage` option):** `/genpage` runs headless discovery and two-round plan-provenance sub-agents before compiling and publishing (typically ~5 min of planner overhead even on small pages). Deploying form/side-pane pages solution-only (no `--add-to-sitemap`) and applying `/app-builder` updates with `--changed-only --publish` eliminates redundant rebuilds and sitemap halts.
 - **MSN Weather (Option 1):** No extra license or feature flag required; `genpage-connector-builder` reuses an existing `shared_msnweather` connection reference or creates `<YOUR_PREFIX>_msnweather` in `<YOUR_SOLUTION_NAME>` bound to your existing MSN Weather connection.
 - **Form-Tab Embed (Option 2):** Because `/app-builder`'s `forms[].genPages` CLI step is currently blocked (`form-page-embeds-incomplete`), embedding through `dv-metadata` (`MscrmControls.UxAgentControl`) or Power Apps Maker Portal gives you the real native form-tab experience right now.
 - **Side Pane Command Bar (Option 3):** Placed on `<YOUR_PREFIX>_servicerequest` (no existing command bar) so it won't conflict with Lab 2.3's `Flag Needs Service` button on `<YOUR_PREFIX>_equipmentasset`.
