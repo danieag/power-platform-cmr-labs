@@ -1,22 +1,20 @@
 # Section 10 · ALM Solution Export, Unpack & Safe Cleanup
 
-Bring the entire **Contoso Equipment & Service Hub** journey full circle:
-audit every single component accumulated inside your one unmanaged solution
-(`<YOUR_SOLUTION_NAME>`), export both **unmanaged** and **managed** `.zip`
-packages, unpack the solution into clean source-controllable files via
-`dv-solution` / `pac solution unpack`, and review a safe, optional teardown
-checklist when you are ready to clean up your sandbox.
+Wrap up your **Contoso Equipment & Service Hub** journey cleanly: audit everything inside `<YOUR_SOLUTION_NAME>`, export managed and unmanaged deployment packages, unpack them for Git source control, and optionally clean up your sandbox safely.
 
-## Required Plugin / Tools
+## Quick Facts
 
-- `dataverse` (`dv-solution`) and/or `pac` CLI (`pac solution export` / `pac solution unpack`)
+- **Plugin / Tools:** `dataverse` (`dv-solution`), `pac` CLI, `scripts/Remove-LabSolution.ps1`
+- **Time:** ~15 min
+- **Safety Gate:** Every teardown starts with a read-only dry run and protects standard tables (`contact`) and shared resources
 
-## Skills You'll Test in This Section
+## Skills in This Section
 
-| Installed Skill / Tool | What It Does Behind the Scenes |
-| --- | --- |
-| `dataverse` (`dv-solution`) + `pac` | Audits all solution components in `<YOUR_SOLUTION_NAME>`, exports both unmanaged and managed `.zip` packages to `workspaces/alm-export/`, and unpacks source-control-ready XML via `pac solution unpack`. |
-| `scripts/Remove-LabSolution.ps1` + `copilot-managed-runtime` (`/delete-app`) | Runs a read-only dry-run audit first, then cleanly removes `<YOUR_SOLUTION_NAME>` and all eligible unmanaged components in reverse-dependency order (protecting `contact`, managed components, and shared connection references) only after explicit confirmation. |
+| Skill | What It Does | Common Use Cases |
+| --- | --- | --- |
+| `dv-solution` | Audits solution components, exports managed and unmanaged `.zip` packages, and checks deployment readiness. | Preparing a clean release package from Dev before promoting to Test or Production. |
+| `pac solution unpack` | Unpacks a solution `.zip` into human-readable files ready for Git diffs and pull requests. | Storing Power Platform solutions in GitHub/Azure DevOps for code review and CI/CD. |
+| `Remove-LabSolution.ps1` + `/delete-app` | Removes lab components in safe reverse-dependency order (and optionally removes your Section 6 Managed App). | Resetting a sandbox or trial environment cleanly after a workshop or demo. |
 
 ## Chapters
 
@@ -27,4 +25,4 @@ checklist when you are ready to clean up your sandbox.
 
 ---
 
-Open **[Lab 10.1 — Solution Component Audit, Export & Unpack](01-solution-audit-export-and-unpack.md)** to read the full step breakdown and copy its prompt into your agent.
+Open **[Lab 10.1 — Solution Component Audit, Export & Unpack](01-solution-audit-export-and-unpack.md)** to begin.

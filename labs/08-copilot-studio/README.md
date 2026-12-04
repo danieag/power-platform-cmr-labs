@@ -1,31 +1,22 @@
 # Section 8 · Copilot Studio: MCP-First Agent & Workflow Authoring
 
-Build and test an AI **Contoso Equipment Desk Agent** and a companion **Agent
-Escalation Workflow** in your lab environment `<YOUR_ENV_ALIAS>` using the
-official **Copilot Studio MCP server** (`@microsoft/copilot-studio-mcp@latest`)
-installed by `danieag/power-platform-cmr-setup`.
+Create, test, and publish a cloud **Contoso Equipment Desk Agent** and an automated **Agent Workflow** directly through the official **Copilot Studio MCP server** — no local YAML cloning required.
 
-## MCP-First vs. Classic Local YAML
+## Quick Facts
 
-- **This section uses the MCP-first cloud workflow** (`agent-authoring`,
-  `workflow-design`, `workflow-authoring`, `testing-and-credits`) — no local
-  `pac copilot clone` or `agent.mcs.yml` files are required!
-- If you are maintaining a classic YAML-cloned agent instead, use the separate
-  Copilot Studio YAML plugin (`Advisor` / `Author` / `Manage` / `Test`
-  sub-agents).
+- **Surface:** `copilot-studio` MCP (`@microsoft/copilot-studio-mcp@latest`)
+- **Time:** ~30 min
+- **Workflow Style:** **MCP-first cloud authoring** — builds & saves drafts straight in your environment (no `pac copilot clone` needed)
+- **Standalone:** Yes — and publishing in Lab 8.3 also lets you connect your agent to the Section 5 Code App!
 
-## Required Setup
+## Skills in This Server (`copilot-studio` MCP)
 
-- `@microsoft/copilot-studio-mcp@latest` registered via `danieag/power-platform-cmr-setup` (`MCP` stage) and linked to `<YOUR_ENV_ALIAS>` via `power-platform-router`.
-- **Standalone capable:** works completely standalone, and once published in Lab 8.3 it also unlocks `/add-mcscopilot` inside your Section 5 Power Apps Code App!
-
-## Skills You'll Test in This Section
-
-| Installed Skill | What It Does Behind the Scenes |
-| --- | --- |
-| `agent-authoring` | Authors revision-protected saved Copilot Studio agent drafts directly in the cloud via Copilot Studio MCP (`discover_resources`, verified bindings, explicit publish gate) — no local `agent.mcs.yml` clone needed. |
-| `workflow-design`, `workflow-authoring` | Plans clean, reliable Copilot Studio workflows (steps, data coverage, AI usage, destination outputs) and saves validated workflow drafts with verified bindings. |
-| `testing-and-credits` | Previews draft agents, runs workflow tests, and reports real Copilot Credits capacity & consumption via `get_consumption` without assuming zero usage. |
+| Skill | What It Does | Common Use Cases |
+| --- | --- | --- |
+| `agent-authoring` | Creates, configures, and publishes Copilot Studio AI agents directly in the cloud with verified knowledge & tools. | Standing up an internal helpdesk, IT/field support assistant, or equipment Q&A agent from plain English. |
+| `workflow-design` | Plans clean, reliable agent workflows before building — clarifying triggers, data sources, AI steps, and outputs. | Designing multi-step triage digests or escalation routines without over-complicating them. |
+| `workflow-authoring` | Validates and saves agent workflows directly into your Copilot Studio environment. | Turning a workflow plan into an executable, versioned agent flow. |
+| `testing-and-credits` | Tests draft agents & workflows before publishing and checks real **Copilot Credits** usage and remaining capacity. | Verifying agent answers and estimating real credit cost before rolling out to users. |
 
 ## Chapters
 
@@ -37,4 +28,4 @@ installed by `danieag/power-platform-cmr-setup`.
 
 ---
 
-Open **[Lab 8.1 — Author the Equipment Desk Agent Draft](01-author-equipment-desk-agent.md)** to read the full step breakdown and copy its prompt into your agent.
+Open **[Lab 8.1 — Author the Equipment Desk Agent Draft](01-author-equipment-desk-agent.md)** to begin.

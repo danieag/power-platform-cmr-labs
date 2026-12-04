@@ -1,33 +1,31 @@
 # Section 6 · Copilot Managed Runtime (Managed Apps)
 
-Build a companion **Technician Shift Workbench** Microsoft Managed App using
-the **`copilot-managed-runtime` plugin** and **`@microsoft/cmr-cli` (`ms`)** —
-exploring how Managed Apps differ from Power Apps Code Apps while connecting to
-the exact same lab Dataverse tables.
+Build a local-first **Technician Shift Workbench** Microsoft Managed App using the **`copilot-managed-runtime` plugin** (`ms` CLI) — complete with built-in app state, organization connector checks, live Dataverse data, and instant share links.
+
+## Quick Facts
+
+- **Plugin:** `copilot-managed-runtime` *(`@microsoft/cmr-cli` / `ms` — requires Node.js 24.11+)*
+- **Time:** ~40 min
+- **Hosting Boundary:** Hosted in your personal developer environment (outside Dataverse solutions), while still connecting live to your lab Dataverse tables
+- **Standalone:** Yes — works completely standalone with built-in app state even if you skipped Section 1
 
 ## Managed Apps (`ms`) vs. Power Apps Code Apps (`pa`)
 
 | Dimension | Power Apps Code Apps (Section 5) | Copilot Managed Runtime (Section 6) |
 | --- | --- | --- |
-| CLI & Config | `@microsoft/power-apps-cli` (`pa`), `power.config.json` | `@microsoft/cmr-cli` (`ms`), `ms.config.json` |
-| Auth & Hosting | Power Platform environment via `pa app init` / `pa app push` | Personal developer environment via `ms auth login` / `ms app deploy` |
-| Local Dev Loop | `npm run dev` / `pa app push` | `ms app dev` + App Player (and `localGateway` for built-in state) |
-| Built-in App State | Uses Dataverse / external connectors | Optional built-in NoSQL `/state` + file attachments |
-| Dataverse Solution | **Yes** — push into a solution via `pa app push --solution-id <guid>` | **No** — app hosted outside Dataverse solutions; connects to existing tables via `/add-dataverse` |
+| CLI & Hosting | `pa` CLI inside a Power Platform environment | `ms` CLI in your personal developer environment |
+| Built-in App State | Uses Dataverse or external connectors | Includes optional built-in NoSQL `/state` + file storage |
+| Dataverse Solution | **Yes** (`pa app push --solution-id <guid>`) | **No** — standalone app hosting; binds existing Dataverse tables |
+| Sharing | Power Platform app sharing | One-command JIT tenant share links (`ms app share-link`) |
 
-## Required Plugin & Prerequisites
+## Skills in This Plugin (`copilot-managed-runtime`)
 
-- `copilot-managed-runtime` *(from `microsoft/Copilot-Managed-Runtime` — requires Git with Credential Manager, **Node.js 24.11.0+**, and `@microsoft/cmr-cli` (`ms`))*
-- **Standalone capable:** works completely standalone with `/state` and M365 connectors even if you skipped Section 1!
-
-## Skills You'll Test in This Section
-
-| Installed Skill | What It Does Behind the Scenes |
-| --- | --- |
-| `/create-app`, `/dev` | Validates Node `24.11.0+`, Git Credential Manager, and `@microsoft/cmr-cli` (`ms`), scaffolds a React/Vite Managed App (`ms app create`), and launches live local dev (`ms app dev` + App Player). |
-| `/state` | Checks `ms feature status --name state --json` while signed in, defines typed NoSQL collections via `ms project state`, generates TypeScript clients, and enables `copilotManagedRuntime({ devMode: 'localGateway' })`. |
-| `/list-connectors`, `/add-dataverse`, `/add-office365-users` | Inspects org DLP allow/block status, binds existing Dataverse tables (`shared_commondataserviceforapps`, table mode — never creates tables), and adds Office 365 Users action bindings. |
-| `/deploy`, `/play`, `/share`, `/share-link`, `/list-apps` | Syncs Git (`add`/`commit`/`push`), ships to cloud via `ms app deploy`, opens live URL (`ms app play`), inspects inventory, and manages JIT tenant share links (`create`, `list`, `revoke`). |
+| Skill | What It Does | Common Use Cases |
+| --- | --- | --- |
+| `/create-app`, `/dev` | Scaffolds a Managed App and runs the local App Player with instant live reload. | Going from idea to running React app with Microsoft auth in minutes. |
+| `/state` | Sets up built-in NoSQL app storage and local gateway testing with zero external database setup. | Saving shift checklists, personal notes, drafts, or lightweight app data right inside the app. |
+| `/list-connectors`, `/add-dataverse`, `/add-office365-users` | Checks which connectors your org's DLP policy allows, then wires existing Dataverse tables and M365 user profiles. | Connecting your Managed App to existing corporate Dataverse records and M365 identities. |
+| `/deploy`, `/play`, `/share`, `/share-link` | Syncs Git, deploys to the cloud, opens the live app, and creates or revokes shareable links for teammates. | Publishing internal tools and sharing them across your team in seconds. |
 
 ## Chapters
 
@@ -40,4 +38,4 @@ the exact same lab Dataverse tables.
 
 ---
 
-Open **[Lab 6.1 — Sign In, Scaffold & Run Local App Player](01-scaffold-and-local-dev.md)** to read the full step breakdown and copy its prompt into your agent.
+Open **[Lab 6.1 — Sign In, Scaffold & Run Local App Player](01-scaffold-and-local-dev.md)** to begin.

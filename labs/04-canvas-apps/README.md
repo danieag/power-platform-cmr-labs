@@ -1,35 +1,27 @@
 # Section 4 · Canvas Apps with Live Studio Coauthoring
 
-Build and iteratively enhance a responsive **Contoso Field Check-In** Canvas App
-inside solution `<YOUR_SOLUTION_NAME>` using the **`canvas-apps` plugin** and
-the **Canvas Authoring MCP server** — watching `.pa.yaml` screens compile live
-straight into your open Power Apps Studio session.
+Co-build a responsive **Contoso Field Check-In** Canvas App live inside your open **Power Apps Studio** tab using the **`canvas-apps` plugin** — watching screens, filters, and forms appear in real time as your AI agent edits the app with you.
+
+## Quick Facts
+
+- **Plugin:** `canvas-apps` *(Canvas Authoring MCP from `microsoft/power-platform-skills` — needs .NET 10 SDK)*
+- **Time:** ~35 min
+- **Key Tip:** Keep your Power Apps Studio browser tab open with **Coauthoring** enabled for the whole section
+- **Standalone:** Yes — works with sample data or any Dataverse/SharePoint table if you skipped Section 1
 
 ## What You'll Build (Visual Preview)
 
 ![Contoso Field Check-In — Responsive Multi-Screen Asset Directory Generated Live in Power Apps Studio via Canvas Authoring MCP (Labs 4.3–4.4)](../../docs/images/sec04-canvas-app-field-checkin-directory.png)
 ![Live Coauthoring Session — Canvas Authoring Agent Editing via MCP with All 3 Lab Dataverse Tables Bound in Studio (Labs 4.1–4.2)](../../docs/images/sec04-mcp-coauthoring-and-dataverse-tables.png)
 
-## Required Plugin & Prerequisites
+## Skills in This Plugin (`canvas-apps`)
 
-- `canvas-apps` *(from `microsoft/power-platform-skills` — requires Git and **.NET 10 SDK**)*
-- An open **Power Apps Studio** browser tab for a saved Canvas App created inside `<YOUR_SOLUTION_NAME>` with **Settings → Updates → Coauthoring** enabled.
-- **Important:** keep that Power Apps Studio browser tab open for the entire section; closing it ends the MCP coauthoring session.
-
-## Standalone Option
-
-If you skipped Section 1, you can still run Labs 4.1, 4.3, and 4.4 using
-in-memory sample data (or connect any existing Dataverse/SharePoint table in
-Lab 4.2).
-
-## Skills You'll Test in This Section
-
-| Installed Skill | What It Does Behind the Scenes |
-| --- | --- |
-| `/configure-canvas-mcp` | Parses `ENV_ID`, `APP_ID`, and `ENVIRONMENT_CATEGORY` from your open Power Apps Studio URL and connects the `.NET 10` Canvas Authoring MCP server to your live coauthoring tab. |
-| `/add-data-source` | Guides you through adding Dataverse tables inside Power Apps Studio's Data panel (since coding agents cannot add Canvas connections programmatically) and verifies live schemas via `list_data_sources` + `get_data_source_schema`. |
-| `/canvas-app` (CREATE) | Syncs into a clean `.pa.yaml`-only directory (`sync_canvas`), runs 5 staged design specialists (`functionality` → `screens` → `layout` → `discovery` → `builder`), and compiles live into Studio (`compile_canvas`). |
-| `/canvas-app` (EDIT) | Pulls fresh YAML state, selects Direct/Partitioned/Planned edits while preserving control names and live bindings, and runs `check_accessibility` and `check_app` diagnostics. |
+| Skill | What It Does | Common Use Cases |
+| --- | --- | --- |
+| `/configure-canvas-mcp` | Links your AI agent directly to your open Power Apps Studio coauthoring session from the Studio URL. | Connecting your agent to any existing or blank Canvas App so changes appear live in Studio. |
+| `/add-data-source` | Walks you through binding tables in Studio's Data panel and verifies the exact live column schemas. | Preparing Dataverse or SharePoint tables so generated Power Fx formulas never guess column names. |
+| `/canvas-app` *(Create)* | Plans screens, layouts, and controls in stages, then generates responsive multi-screen Canvas experiences live into Studio. | Rapidly scaffolding tablet or mobile field apps (directories, check-in forms, inspection screens). |
+| `/canvas-app` *(Edit & Diagnostics)* | Syncs your latest Studio changes, makes targeted UI/formula updates, and runs App Checker & Accessibility checks. | Adding KPI banners, filter pills, or fixing performance and accessibility warnings on existing apps. |
 
 ## Chapters
 
@@ -42,4 +34,4 @@ Lab 4.2).
 
 ---
 
-Open **[Lab 4.1 — Create Solution Canvas App & Connect MCP](01-create-app-and-connect-coauthoring.md)** to read the full step breakdown and copy its prompt into your agent.
+Open **[Lab 4.1 — Create Solution Canvas App & Connect MCP](01-create-app-and-connect-coauthoring.md)** to begin.
