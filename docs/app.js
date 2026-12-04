@@ -481,11 +481,16 @@
       navTree.appendChild(wBtn);
     }
 
+    const CORE_INCLUDE_SECTIONS = ["01-", "02-", "03-", "05-", "08-"];
+
     manifest.sections.forEach((sec) => {
+      const slug = String(sec.slug || "");
       const matching = (sec.chapters || []).filter((ch) => {
         if (state.trackFilter === "CMR") {
-          const slug = String(sec.slug || "");
           if (!slug.startsWith("00-") && !slug.startsWith("01-") && !slug.startsWith("06-")) return false;
+        } else if (state.trackFilter === "Core") {
+          const inCoreOptionalSection = CORE_INCLUDE_SECTIONS.some((p) => slug.startsWith(p));
+          if (!ch.track.startsWith("Core") && !inCoreOptionalSection) return false;
         } else if (state.trackFilter !== "all" && !ch.track.startsWith(state.trackFilter)) {
           return false;
         }
