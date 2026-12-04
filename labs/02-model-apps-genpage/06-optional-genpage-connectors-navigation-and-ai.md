@@ -43,16 +43,17 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
 
 ### Option 2 — Embed a Record-Linked Generative Page in a Form Tab
 
-Build an **Asset Pulse** Generative Page that reads the currently open **Equipment Asset** record and embed it directly as a tab on the **Equipment Asset** form — showing live service history, total repair spend, and a quick-log action right inside the record.
+Build a form-only **Asset Pulse** Generative Page that reads the currently open **Equipment Asset** record and embed it directly as a tab on the **Equipment Asset** form — no extra sitemap entry needed.
 
 ```text
-Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup). Build a record-linked Generative Page and embed it as a tab on the Equipment Asset form:
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup). Build a compact, form-only Generative Page and embed it as a tab on the Equipment Asset form:
 
-1. Use model-apps /genpage (Create flow, working directory workspaces/asset-pulse-tab, English UI, existing tables only, no connectors or Custom APIs) to build a compact Generative Page named "Asset Pulse" inside "Contoso Operations Console" (solution <YOUR_SOLUTION_NAME>) bound to <YOUR_PREFIX>_equipmentasset, <YOUR_PREFIX>_servicerequest, and <YOUR_PREFIX>_sitelocation:
-   - Reads the open record from pageInput.recordId and pageInput.entityName (showing an Equipment Asset picker if opened directly outside a form).
-   - Shows the asset's live Condition Score gauge, Warranty status, Site Location, total Service Request count & estimated spend, a list of linked Service Requests, and a quick "+ Log Service Request" inline action.
-2. Once "Asset Pulse" is deployed with its pageId GUID, use dv-metadata to add a single-component tab named "Asset Pulse" to the Operations Equipment Asset Main form embedding the page via MscrmControls.UxAgentControl (classid {F9A8A302-114E-466A-B582-6771B2AE0D92}, static RefId = <deployed-page-id>), and publish the table. (Do not use app-builder's forms[].genPages since the CLI currently blocks automated form embeds.)
-3. Show each plan for my approval before deploying or updating the form.
+1. Use model-apps /genpage (Create flow, working directory workspaces/asset-pulse-tab, English UI, existing tables only, no connectors or Custom APIs) to build "Asset Pulse" bound to <YOUR_PREFIX>_equipmentasset, <YOUR_PREFIX>_servicerequest, and <YOUR_PREFIX>_sitelocation:
+   - Deploy solution-only (--solution <YOUR_SOLUTION_NAME>, omit --add-to-sitemap and --app-id) so it stays off the left navigation and skips an unnecessary app republish.
+   - Read the open record from pageInput.recordId and pageInput.entityName (show a simple 1-line message if opened outside a form — no standalone picker needed).
+   - Keep the UI compact: 4-card pulse strip (Condition Score gauge, Warranty status, Site Location, Service Request count & spend), linked Service Requests list, and a minimal inline "+ Log Service Request" bar (Title, Priority, Estimated Cost).
+2. Using the deployed pageId GUID, use dv-metadata to add a single-component tab named "Asset Pulse" to the Operations Equipment Asset Main form embedding the page via MscrmControls.UxAgentControl (classid {F9A8A302-114E-466A-B582-6771B2AE0D92}, static RefId = <deployed-page-id>), and publish <YOUR_PREFIX>_equipmentasset. (Do not use app-builder's forms[].genPages since the CLI currently blocks automated form embeds.)
+3. Show one combined plan (GenPage + FormXML tab) for my approval before deploying and updating the form.
 ```
 
 ### Option 3 — Open a Generative Page as a Side Pane via Client API (`Xrm.Navigation.navigateTo`)
@@ -60,16 +61,16 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
 Add a **Triage Side Pane** button to the **Service Request** form that opens a slide-out Generative Page for that record, updates Dataverse, and automatically refreshes the form when closed.
 
 ```text
-Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup). Combine /genpage and /app-builder to launch a Generative Page from a form button via Client API:
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup). Combine /genpage and /app-builder to launch a form-only Generative Page from a Service Request button via Client API:
 
-1. Use /genpage (Create flow, working directory workspaces/request-triage-pane, English UI, existing tables only, no connectors or Custom APIs) to create a compact page named "Request Triage Pane" in "Contoso Operations Console" (solution <YOUR_SOLUTION_NAME>) bound to <YOUR_PREFIX>_servicerequest and <YOUR_PREFIX>_equipmentasset:
-   - Reads the active Service Request from pageInput.recordId (with a picker fallback if opened directly).
-   - Shows the Service Request details alongside the linked asset's Condition Score, Status, and Warranty Expiry.
-   - Includes a "Mark Triage Complete & Close" button that sets <YOUR_PREFIX>_triagecomplete = true (and advances Open -> In Triage if needed), calls dataApi.setPageOutput({ updated: true }) using the narrow runtime type cast, and closes with Xrm.Navigation.navigateBack().
-2. Once deployed with its pageId GUID, update workspaces/operations-console/app-spec.json via /app-builder to add a MainTab button "Triage Side Pane" on <YOUR_PREFIX>_servicerequest backed by web resource <YOUR_PREFIX>_servicerequest_triage_pane.js that opens the page in a 420px right-hand side pane:
+1. Use /genpage (Create flow, working directory workspaces/request-triage-pane, English UI, existing tables only, no connectors or Custom APIs) to create a compact page named "Request Triage Pane" bound to <YOUR_PREFIX>_servicerequest and <YOUR_PREFIX>_equipmentasset:
+   - Deploy solution-only (--solution <YOUR_SOLUTION_NAME>, omit --add-to-sitemap and --app-id) so it stays off the left navigation.
+   - Read the active Service Request from pageInput.recordId (show a simple 1-line message if opened without a recordId).
+   - Show the Service Request details alongside the linked asset's Condition Score, Status, and Warranty Expiry, plus a "Mark Triage Complete & Close" button that sets <YOUR_PREFIX>_triagecomplete = true (advancing Open -> In Triage if needed), calls dataApi.setPageOutput({ updated: true }) via the narrow runtime type cast, and closes with Xrm.Navigation.navigateBack().
+2. Using the deployed pageId GUID, update workspaces/operations-console/app-spec.json via /app-builder to add a MainTab button "Triage Side Pane" on <YOUR_PREFIX>_servicerequest backed by web resource <YOUR_PREFIX>_servicerequest_triage_pane.js that opens the page in a 420px right-hand side pane:
    Xrm.Navigation.navigateTo({ pageType: "generative", pageId: "<deployed-page-id>", entityName: "<YOUR_PREFIX>_servicerequest", recordId: primaryControl.data.entity.getId().replace(/[{}]/g, "") }, { target: 2, position: 2, width: { value: 420, unit: "px" } })
    and calls primaryControl.data.refresh(false) when result?.returnValue?.updated is true.
-3. Show each plan for my approval before applying.
+3. Show one combined plan (GenPage + command-bar button) for my approval before applying.
 ```
 
 ### Option 4 — Copilot Row Summaries (Insight Cards) & App AI Features
