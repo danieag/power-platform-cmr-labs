@@ -140,7 +140,7 @@ flowchart TB
 | --- | --- | --- | --- | --- |
 | **0 · Setup & Solution Anchor** | 2 | ~15 min | `power-platform-router`, `dv-solution` | [Open Section 0](labs/00-setup-and-solution/README.md) |
 | **1 · Dataverse** | 5 *(4 + 1 opt.)* | ~35 min | `dataverse` (`dv-metadata`, `dv-data`, `dv-query`, `dv-security`, `dv-admin`, `dv-solution`) | [Open Section 1](labs/01-dataverse/README.md) |
-| **2 · Model-Driven Apps & Generative Pages** | 5 | ~35 min | `model-apps` (`/app-builder`, `/genpage`) | [Open Section 2](labs/02-model-apps-genpage/README.md) |
+| **2 · Model-Driven Apps & Generative Pages** | 6 *(5 + 1 opt.)* | ~35 min | `model-apps` (`/app-builder`, `/genpage`, `genpage-connector-builder`) | [Open Section 2](labs/02-model-apps-genpage/README.md) |
 | **3 · Power Automate** | 4 | ~35 min | `power-automate` (`/browse-flows`, `/create-flow`, `/manage-flows`, `/debug-flow`, `/diagnose-flow`) | [Open Section 3](labs/03-power-automate/README.md) |
 | **4 · Canvas Apps** | 4 | ~35 min | `canvas-apps` (`/configure-canvas-mcp`, `/add-data-source`, `/canvas-app`) | [Open Section 4](labs/04-canvas-apps/README.md) |
 | **5 · Power Apps Code Apps** | 5 + 1 optional | ~50 min | `code-apps-preview` (`/create-code-app`, `/add-dataverse`, `/list-connections`, `/add-office365`, `/add-teams`, `/add-workiq`, `/add-mcscopilot`, `/add-connector`, `/deploy`) + optional UI Polish Studio | [Open Section 5](labs/05-code-apps/README.md) |

@@ -53,4 +53,5 @@ Show me the edit plan for approval before modifying and redeploying the page.
 
 ## Next Step
 
-- Section 2 complete! Continue to **[Section 3 · Power Automate](../03-power-automate/README.md)** → **[Lab 3.1 — Discover Environment & Connectors](../03-power-automate/01-discover-environment-and-connectors.md)** — open its Markdown guide to review the steps and copy the full prompt.
+- **Optional Bonus:** Try **[Lab 2.6 — Optional Deep Dive: External Connectors, Form-Tab Embeds, Client API Navigation & Copilot Summaries](06-optional-genpage-connectors-navigation-and-ai.md)** to add live MSN Weather, embed a Generative Page inside a Form tab, open a side pane via `Xrm.Navigation.navigateTo`, or enable Copilot Row Summaries.
+- **Core Track:** Continue directly to **[Section 3 · Power Automate](../03-power-automate/README.md)** → **[Lab 3.1 — Discover Environment & Connectors](../03-power-automate/01-discover-environment-and-connectors.md)** — open its Markdown guide to review the steps and copy the full prompt.

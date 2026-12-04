@@ -42,6 +42,7 @@ automatically detects and **reuses** your existing tables inside `<YOUR_SOLUTION
 | [2.3](03-command-button-html-widget-and-branding.md) | Command Button, Dynamic HTML Widget & App Branding *(1 batched deploy)* | ~5 min | `model-apps` (`/app-builder` `commands[]`, HTML `webResources[]`, `app.theme`) |
 | [2.4](04-create-generative-page.md) | Create a Data-Bound Generative Page (`Fleet Command Center`) *(2 short prompts: Plan → Deploy)* | ~10 min | `model-apps` (`/genpage` create + `RuntimeTypes` + D3.js) |
 | [2.5](05-edit-generative-page-data.md) | Edit the Generative Page to Add Specific Data & Actions | ~10 min | `model-apps` (`/genpage` edit) |
+| [2.6](06-optional-genpage-connectors-navigation-and-ai.md) | *(Optional)* Deep Dive: External Connectors (MSN Weather), Form-Tab Embeds, Client API Side Panes & Copilot Summaries | ~5–15 min | `model-apps` (`genpage-connector-builder`, `/genpage`, `/app-builder`), `dv-metadata` |
 
 ---
 
