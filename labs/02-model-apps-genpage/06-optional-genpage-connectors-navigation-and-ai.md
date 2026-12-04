@@ -79,13 +79,13 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
 Check which built-in AI features are enabled in your environment and configure tailored **Copilot Row Summaries** on your **Equipment Asset** and **Service Request** forms.
 
 ```text
-Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup). Use model-apps /app-builder on workspaces/operations-console/app-spec.json:
+Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup). Use model-apps /app-builder to enable App AI features and Copilot Row Summaries on "Contoso Operations Console":
 
-1. Run ai-preflight.js against <YOUR_ENV_ALIAS> and report which AI features (Form Fill Assist, NL Grid Search, NL Chart, Copilot Row Summaries) are enabled vs. disabled in this environment.
-2. Add an ai block to app-spec.json enabling appFeatures (formFill, nlSearch, nlChart) and custom Copilot Row Summaries on:
-   - <YOUR_PREFIX>_equipmentasset: summarize Asset Tag, Status, Condition Score, Warranty Expiry, and Purchase Cost, flagging maintenance or warranty risks in one concise paragraph.
-   - <YOUR_PREFIX>_servicerequest: summarize Request Code, Priority, Status, Estimated Cost, and Issue Summary, highlighting urgency and budget impact.
-3. Show the preflight report and planned changes for my approval, then apply with `--changed-only --publish` (so only AI settings run without touching GenPages added outside app-spec.json) and verify.
+1. Run ai-preflight.js against <YOUR_ENV_ALIAS> (app <YOUR_PREFIX>_contosooperationsconsole) and report which AI features (Form Fill Assist, NL Grid Search, NL Chart, Copilot Row Summaries) are enabled vs. disabled in this environment.
+2. Pull a fresh spec with download-model-app.js into workspaces/operations-console-ai (so all live Generative Pages are included and preserved — do not reuse an older Lab 2.3 app-spec.json), set solution.uniqueName to "<YOUR_SOLUTION_NAME>", omit unchanged vectorIcon keys on existing entities to skip redundant icon re-uploads, and add an ai block enabling appFeatures (formFill: true, nlSearch: true, nlChart: true) plus custom Copilot Row Summaries (summaries.default: "off") on:
+   - <YOUR_PREFIX>_equipmentasset: summarize Asset Tag, Status, Condition Score, Warranty Expiry, and Purchase Cost, flagging maintenance or warranty risks in one concise paragraph (no raw GUIDs).
+   - <YOUR_PREFIX>_servicerequest: summarize Request Code, Priority, Status, Estimated Cost, and Issue Summary, highlighting urgency and budget impact (no raw GUIDs).
+3. Show the preflight report and planned ai block for my approval, then lint and apply with `build-model-app.js --apply --publish --verify`.
 ```
 
 ## What to Expect & Approvals
