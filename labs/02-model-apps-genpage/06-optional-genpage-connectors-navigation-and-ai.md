@@ -33,10 +33,12 @@ Pull live local weather for each Site Location into your **Fleet Health & SLA Co
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup). Use model-apps /genpage (Edit flow, working directory workspaces/fleet-command-center) to add live site weather to "Fleet Health & SLA Command Center":
 
-1. Use genpage-connector-builder to discover and bind the MSN Weather connector (shared_msnweather, CurrentWeather operation) via connectors.json (confirm before creating any new connection reference).
-2. Read <YOUR_PREFIX>_city from <YOUR_PREFIX>_sitelocation. When a specific Site Location is selected, display a compact "Site Field Weather" card (temperature, conditions, wind/humidity, and a field advisory badge); when "All Sites" is selected, prompt the user to select a site.
+1. Use genpage-connector-builder to bind the MSN Weather connector (shared_msnweather, CurrentWeather operation) via connectors.json — reuse an existing shared_msnweather connection reference if one exists, or create <YOUR_PREFIX>_msnweather in solution <YOUR_SOLUTION_NAME> bound to an existing MSN Weather connection.
+2. Read <YOUR_PREFIX>_city from <YOUR_PREFIX>_sitelocation and render a compact "Site Field Weather" Fluent card directly below the KPI strip using Celsius (units: 'C'):
+   - Selected site with city: call CurrentWeather and show temperature, conditions, wind, humidity, and a color-coded Field Advisory badge (isolate connector errors to this card).
+   - "All Sites" selected: show a short prompt to pick a site for live weather; if a site has no city, show a short fallback note.
 3. Keep all existing KPIs, charts, Warranty Watchlist, and inline status actions intact.
-4. Show the edit plan and connector binding contract for my approval before applying.
+4. Show the edit plan for my approval before modifying and redeploying.
 ```
 
 ### Option 2 — Embed a Record-Linked Generative Page in a Form Tab
@@ -46,10 +48,10 @@ Build an **Asset Pulse** Generative Page that reads the currently open **Equipme
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup). Build a record-linked Generative Page and embed it as a tab on the Equipment Asset form:
 
-1. Use model-apps /genpage (Create flow, working directory workspaces/asset-pulse-tab) to build a compact Generative Page named "Asset Pulse" inside "Contoso Operations Console" (solution <YOUR_SOLUTION_NAME>) bound to <YOUR_PREFIX>_equipmentasset, <YOUR_PREFIX>_servicerequest, and <YOUR_PREFIX>_sitelocation:
+1. Use model-apps /genpage (Create flow, working directory workspaces/asset-pulse-tab, English UI, existing tables only, no connectors or Custom APIs) to build a compact Generative Page named "Asset Pulse" inside "Contoso Operations Console" (solution <YOUR_SOLUTION_NAME>) bound to <YOUR_PREFIX>_equipmentasset, <YOUR_PREFIX>_servicerequest, and <YOUR_PREFIX>_sitelocation:
    - Reads the open record from pageInput.recordId and pageInput.entityName (showing an Equipment Asset picker if opened directly outside a form).
    - Shows the asset's live Condition Score gauge, Warranty status, Site Location, total Service Request count & estimated spend, a list of linked Service Requests, and a quick "+ Log Service Request" inline action.
-2. After "Asset Pulse" is deployed and we have its pageId GUID, use dv-metadata to add a single-component tab named "Asset Pulse" to the Operations Equipment Asset Main form embedding the page via MscrmControls.UxAgentControl (classid {F9A8A302-114E-466A-B582-6771B2AE0D92}, static RefId = <deployed-page-id>), and publish the table. (Note: do not use app-builder's forms[].genPages since the CLI currently blocks automated form embeds.)
+2. Once "Asset Pulse" is deployed with its pageId GUID, use dv-metadata to add a single-component tab named "Asset Pulse" to the Operations Equipment Asset Main form embedding the page via MscrmControls.UxAgentControl (classid {F9A8A302-114E-466A-B582-6771B2AE0D92}, static RefId = <deployed-page-id>), and publish the table. (Do not use app-builder's forms[].genPages since the CLI currently blocks automated form embeds.)
 3. Show each plan for my approval before deploying or updating the form.
 ```
 
@@ -60,11 +62,11 @@ Add a **Triage Side Pane** button to the **Service Request** form that opens a s
 ```text
 Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <YOUR_PREFIX>, using power-platform-router if installed or my active CLI/MCP/custom environment setup). Combine /genpage and /app-builder to launch a Generative Page from a form button via Client API:
 
-1. Use /genpage (Create flow, working directory workspaces/request-triage-pane) to create a compact page named "Request Triage Pane" in "Contoso Operations Console" (solution <YOUR_SOLUTION_NAME>) bound to <YOUR_PREFIX>_servicerequest and <YOUR_PREFIX>_equipmentasset:
+1. Use /genpage (Create flow, working directory workspaces/request-triage-pane, English UI, existing tables only, no connectors or Custom APIs) to create a compact page named "Request Triage Pane" in "Contoso Operations Console" (solution <YOUR_SOLUTION_NAME>) bound to <YOUR_PREFIX>_servicerequest and <YOUR_PREFIX>_equipmentasset:
    - Reads the active Service Request from pageInput.recordId (with a picker fallback if opened directly).
    - Shows the Service Request details alongside the linked asset's Condition Score, Status, and Warranty Expiry.
    - Includes a "Mark Triage Complete & Close" button that sets <YOUR_PREFIX>_triagecomplete = true (and advances Open -> In Triage if needed), calls dataApi.setPageOutput({ updated: true }) using the narrow runtime type cast, and closes with Xrm.Navigation.navigateBack().
-2. Once deployed with its pageId GUID, update workspaces/operations-console/app-spec.json via /app-builder to add a MainTab button "Triage Side Pane" on <YOUR_PREFIX>_servicerequest whose JS web resource opens the page in a right-hand side pane:
+2. Once deployed with its pageId GUID, update workspaces/operations-console/app-spec.json via /app-builder to add a MainTab button "Triage Side Pane" on <YOUR_PREFIX>_servicerequest backed by web resource <YOUR_PREFIX>_servicerequest_triage_pane.js that opens the page in a 420px right-hand side pane:
    Xrm.Navigation.navigateTo({ pageType: "generative", pageId: "<deployed-page-id>", entityName: "<YOUR_PREFIX>_servicerequest", recordId: primaryControl.data.entity.getId().replace(/[{}]/g, "") }, { target: 2, position: 2, width: { value: 420, unit: "px" } })
    and calls primaryControl.data.refresh(false) when result?.returnValue?.updated is true.
 3. Show each plan for my approval before applying.
@@ -86,7 +88,8 @@ Target environment <YOUR_ENV_ALIAS> and solution <YOUR_SOLUTION_NAME> (prefix <Y
 
 ## What to Expect & Approvals
 
-- **MSN Weather (Option 1):** No extra license or feature flag required; `genpage-connector-builder` reuses an existing `shared_msnweather` connection or asks before creating a new connection reference.
+- **Pacing (~5–8 min per `/genpage` option):** Even small edits go through `/genpage`'s auth preflight, live page download, headless discovery/planner sub-agents, and plan-provenance verification before compiling and publishing. Pre-specifying details (like `<YOUR_PREFIX>_msnweather` and `units: 'C'`) keeps clarification rounds to a minimum.
+- **MSN Weather (Option 1):** No extra license or feature flag required; `genpage-connector-builder` reuses an existing `shared_msnweather` connection reference or creates `<YOUR_PREFIX>_msnweather` in `<YOUR_SOLUTION_NAME>` bound to your existing MSN Weather connection.
 - **Form-Tab Embed (Option 2):** Because `/app-builder`'s `forms[].genPages` CLI step is currently blocked (`form-page-embeds-incomplete`), embedding through `dv-metadata` (`MscrmControls.UxAgentControl`) or Power Apps Maker Portal gives you the real native form-tab experience right now.
 - **Side Pane Command Bar (Option 3):** Placed on `<YOUR_PREFIX>_servicerequest` (no existing command bar) so it won't conflict with Lab 2.3's `Flag Needs Service` button on `<YOUR_PREFIX>_equipmentasset`.
 - **AI Preflight (Option 4):** Read-only check; any AI toggle disabled in Power Platform Admin Center is skipped cleanly with a warning instead of failing deployment.
