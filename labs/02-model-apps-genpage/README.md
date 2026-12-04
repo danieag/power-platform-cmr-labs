@@ -1,11 +1,13 @@
 # Section 2 · Model-Driven Apps & Generative Pages
 
-Build an enterprise-grade back-office **Operations Console** on top of your
-Dataverse tables using the **`model-apps` plugin** in **fast, bite-sized
-steps** — starting with a lean working app in ~3 minutes, then layering on a
-dynamic QuickView form card, a 4-stage Business Process Flow, a modern
-command-bar button, a dynamic HTML Web Resource widget, app branding, and
-finally custom **React 17 + Fluent UI v9 + D3.js Generative Pages** (`/genpage`).
+Build a polished back-office **Operations Console** in bite-sized steps using the **`model-apps` plugin** — starting with forms and views, then layering on process bars, custom buttons, branding, AI summaries, and interactive **React + Fluent UI Generative Pages**.
+
+## Quick Facts
+
+- **Plugin:** `model-apps` *(from `microsoft/power-platform-skills`)*
+- **Time:** ~35 min *(plus optional Lab 2.6 bonus tracks)*
+- **What You'll Build:** Contoso Operations Console, 4-stage Service Lifecycle BPF, QuickView card, custom command buttons, live HTML widget, and custom Generative Pages
+- **Standalone:** Yes — if you skipped Section 1, `/app-builder` can create and seed the 4 tables for you in Lab 2.1
 
 ## What You'll Build (Visual Preview)
 
@@ -17,24 +19,13 @@ finally custom **React 17 + Fluent UI v9 + D3.js Generative Pages** (`/genpage`)
 ![Optional Lab 2.6 (Options 2 & 4) — Embedded Record-Linked Asset Pulse Form Tab, Form Assist & Copilot Row Summary Card](../../docs/images/sec02-lab26-asset-pulse-tab-and-copilot-summary.png)
 ![Optional Lab 2.6 (Option 3) — 420px Request Triage Side Pane Launched via Client API Command Button on Service Request](../../docs/images/sec02-lab26-triage-side-pane.png)
 
-## Required Plugin
+## Skills in This Plugin (`model-apps`)
 
-- `model-apps` *(from `microsoft/power-platform-skills` — requires Git, Node.js 22+, .NET 10 SDK, PAC CLI > 2.10.0, Azure CLI)*
-
-## Standalone Option
-
-If you skipped Section 1, **`/app-builder` can create the 4 tables and seed
-sample data for you in Lab 2.1** — just tell the agent in Lab 2.1 that the
-tables don't exist yet and point it to `assets/sample-data/standalone-seed-schema.json`.
-If you completed Section 1 (or imported the starter zip), `/app-builder`
-automatically detects and **reuses** your existing tables inside `<YOUR_SOLUTION_NAME>`.
-
-## Skills You'll Test in This Section
-
-| Installed Skill | What It Does Behind the Scenes |
-| --- | --- |
-| `model-apps` (`/app-builder`) | Authors a lean declarative **App Spec JSON**, renders ASCII preview wireframes in chat for review before deploying, and then incrementally layers on a **dynamic QuickView card** (`forms[].quickViews[]`), a linear **Business Process Flow**, **modern command-bar buttons** (`commands[]`), a **dynamic HTML Web Resource** (`$webresource:`), and **app header themes** (`app.theme`) via `cds-maker-sdk`. |
-| `model-apps` (`/genpage`) | Orchestrates `genpage-planner`, `genpage-page-builder`, and `genpage-edit-planner` to generate, type-check (`RuntimeTypes.ts`), deploy, and iteratively edit single-file **React 17 + Fluent UI v9 + D3.js** Generative Pages directly inside your Model-Driven App. |
+| Skill | What It Does | Common Use Cases |
+| --- | --- | --- |
+| `/app-builder` | Designs, previews (as wireframes), builds, and updates complete Model-Driven Apps — forms, views, charts, process bars, buttons, branding, roles, and AI summaries. | Standing up a back-office operations app, adding guided stages or custom toolbar buttons, or turning on Copilot Row Summaries. |
+| `/genpage` | Creates and iteratively edits custom React + Fluent UI **Generative Pages** inside your Model-Driven App, with live Dataverse data and D3.js charts. | Executive KPI dashboards, interactive watchlists, record-linked form tabs, or slide-out triage side panes. |
+| `genpage-connector-builder` *(via `/genpage`)* | Connects a Generative Page to external Power Platform connectors (like MSN Weather or SharePoint) using Dataverse connection references. | Blending external data (weather, SharePoint docs, REST APIs) right next to your Dataverse records *(Optional Lab 2.6)*. |
 
 ## Chapters
 
@@ -49,4 +40,4 @@ automatically detects and **reuses** your existing tables inside `<YOUR_SOLUTION
 
 ---
 
-Open **[Lab 2.1 — Plan & Build a Lean Operations Console](01-build-operations-console.md)** to read the step breakdown and copy Prompt 1 into your agent.
+Open **[Lab 2.1 — Plan & Build a Lean Operations Console](01-build-operations-console.md)** to begin.

@@ -1,46 +1,32 @@
 # Section 5 · Power Apps Code Apps: Full Skill Showcase
 
-Build a modern React + Vite + TypeScript **Contoso Equipment & Dispatch
-Portal** using the **`code-apps-preview` plugin** (`pa` CLI) — systematically
-exercising **every skill** in the Code Apps plugin: scaffolding, Dataverse CRUD
-codegen, connection discovery, M365 connectors, Work IQ Copilot Search, Copilot
-Studio invocation, generic connectors, and production deployment.
+Build a modern React + Vite web app (**Contoso Equipment & Dispatch Portal**) hosted directly inside Power Apps using the **`code-apps-preview` plugin** (`pa` CLI) — with live local hot reload, Dataverse CRUD, Outlook/Teams actions, and Work IQ search.
+
+## Quick Facts
+
+- **Plugin:** `code-apps-preview` *(Power Apps `pa` CLI from `microsoft/power-platform-skills`)*
+- **Time:** ~50 min *(plus optional Lab 5.6 UI Polish Studio)*
+- **Solution Membership:** **Yes** — `pa app push --solution-id <guid>` packages the app right inside `<YOUR_SOLUTION_NAME>`
+- **Local Preview Loop:** Run `npm run dev` to get a clickable `Local Play` URL that renders inside the real Power Apps host with live connectors!
 
 ## What You'll Build (Visual Preview)
 
-![Contoso Equipment Portal — Live Dataverse KPI Bar, Filterable Equipment Assets Grid & Office 365 Profile Badge (Labs 5.2–5.3)](../../docs/images/sec05-code-app-equipment-assets-dashboard.png)
+![Contoso Equipment Portal — Light-Mode Power Apps Code App with Live Dataverse KPIs, Fleet Insights Charts & Work IQ](../../docs/images/sec05-code-app-welcome-light.png)
 ![Service Requests CRUD — Log New Service Requests Against Dataverse & Notify via Outlook or Teams (Labs 5.2–5.3)](../../docs/images/sec05-code-app-service-requests-crud.png)
 ![Ask Work IQ Slide-Out Panel — M365 Copilot MCP Search for Equipment Manuals, Maintenance Notes & Warranties (Lab 5.4)](../../docs/images/sec05-code-app-ask-workiq-panel.png)
 ![First-Launch Connector Consent — Outlook, Teams, Office 365 Users & Work IQ Copilot MCP Wired Inside the Power Apps Host (Lab 5.5)](../../docs/images/sec05-code-app-connector-consent.png)
 ![Optional Lab 5.6 — Light Mode, Click-to-Filter Fleet Insights Charts, Export CSV & Impeccable Visual Craft Pass](../../docs/images/sec05-lab56-impeccable-polished-light-mode.png)
 ![Optional Lab 5.6 — Slide-Over Asset Inspector Drawer with Warranty Countdown & Linked Service Request History](../../docs/images/sec05-lab56-asset-inspector-drawer.png)
 
-## Required Plugin & Prerequisites
+## Skills in This Plugin (`code-apps-preview`)
 
-- `code-apps-preview` *(from `microsoft/power-platform-skills` — requires Git and Node.js 22+; installs `@microsoft/power-apps-cli@^1.3.0` locally in the project)*
-- **Solution & Product Boundary Note:**
-  - **Code Apps (`pa`, `power.config.json`)** are distinct from **Copilot Managed Runtime Managed Apps (`ms`, `ms.config.json` — covered in Section 6)**.
-  - Unlike Managed Apps (`ms`), **Power Apps Code Apps *do* support Dataverse solution membership:** passing **`--solution-id <solution-guid>`** (the Dataverse `solutionid` GUID of `<YOUR_SOLUTION_NAME>`) to `pa app push` adds the Code App directly into `<YOUR_SOLUTION_NAME>` instead of dropping it into your Default/preferred solution!
-- **Live Local Preview Loop (Labs 5.2–5.4):**
-  - Lab 5.1 pushes the blank Vite template once to verify hosting and solution membership; during Labs **5.2, 5.3, and 5.4**, you don't push unfinished builds to the hosted app.
-  - Instead, the Vite template includes **`@microsoft/power-apps-vite`**, so running **`npm run dev`** prints a clickable **`Local Play:` URL** (`https://apps.powerapps.com/play/e/<environmentId>/a/local?_localAppUrl=...&_localConnectionUrl=...`). Opening that URL in the browser profile signed into `<YOUR_ENV_ALIAS>` renders your local app **inside the real Power Apps host** with hot reload and live Dataverse/M365/Work IQ connectors — and auto-restarts whenever `power.config.json` gains a new connector!
-
-## Standalone Option
-
-If you skipped Section 1, `/add-dataverse` in Lab 5.2 can either create the
-tables from `assets/sample-data/standalone-seed-schema.json` or bind to standard
-`account` / `contact` tables so you can still exercise every Code App skill.
-
-## Skills You'll Test in This Section
-
-| Installed Skill | What It Does Behind the Scenes |
-| --- | --- |
-| `/create-code-app` | Scaffolds official React/Vite template via `npx degit`, installs project-local `@microsoft/power-apps-cli@^1.3.0` (`pa`), initializes `power.config.json`, runs baseline `pa app push --solution-id <solution-guid>` into `<YOUR_SOLUTION_NAME>`, and creates `memory-bank.md`. |
-| `/add-dataverse` | Runs `pa app add data-source --connector dataverse --table ...` to generate typed TypeScript `*Model.ts` and `*Service.ts` CRUD clients for your existing lab Dataverse tables. |
-| `/list-connections`, `/add-datasource`, `/add-office365`, `/add-teams`, `/add-connector` | Discovers environment connections, wires dedicated M365 connectors (`office365`, `teams`) via inline connection resolution (`PA_INLINE_CONNECTIONS=yes`), and shows the generic `/add-connector` path (`shared_office365users`). |
-| `/add-workiq`, `/add-mcscopilot` | Adds **Work IQ Copilot MCP** (`shared_a365copilotchatmcp`) with a stateless-tolerant JSON-RPC `McpSession` wrapper, and optionally wires **Microsoft Copilot Studio** (`microsoftcopilotstudio`) to invoke your Section 8 agent. |
-| `/deploy` | Validates `npm run build` (blocking deploy on TypeScript errors) and pushes production bundles into `<YOUR_SOLUTION_NAME>` via `pa app push --solution-id <solution-guid>`. |
-| **Optional UI & Design Skills** *(Lab 5.6)* | Pick-any React/Vite polish prompts: Light/Dark theme toggle, click-to-filter Fleet Insights charts, slide-over Asset Inspector + CSV export, and an optional `impeccable` / `design-taste-frontend` visual craft pass. |
+| Skill | What It Does | Common Use Cases |
+| --- | --- | --- |
+| `/create-code-app` | Scaffolds a React/Vite Power Apps Code App, links it to your environment (`power.config.json`), and pushes an initial hosted version. | Starting a full custom React app that runs inside Power Apps governance and Entra SSO. |
+| `/add-dataverse` | Connects your app to Dataverse tables and generates ready-to-use TypeScript data services. | Building rich custom grids, dashboards, and CRUD forms on top of live Dataverse tables. |
+| `/list-connections`, `/add-office365`, `/add-teams`, `/add-connector` | Finds existing M365 connections and wires Outlook, Teams, Office 365 Users, SharePoint, Excel, or custom connectors. | Sending dispatch emails, posting Teams escalations, or showing the signed-in user's profile badge. |
+| `/add-workiq`, `/add-mcscopilot` | Connects **Work IQ Copilot Search** (M365 emails/docs) and **Copilot Studio agents** directly into your React UI. | Adding an "Ask Work IQ" drawer for manuals/history or invoking a custom Copilot Studio agent. |
+| `/deploy` | Verifies a clean production build and pushes your app directly into your Power Platform solution. | Shipping tested UI changes to users with a single Power Apps play link. |
 
 ## Chapters
 
@@ -55,4 +41,4 @@ tables from `assets/sample-data/standalone-seed-schema.json` or bind to standard
 
 ---
 
-Open **[Lab 5.1 — Scaffold, Initialize & Baseline Push](01-scaffold-init-and-baseline-push.md)** to read the full step breakdown and copy its prompt into your agent.
+Open **[Lab 5.1 — Scaffold, Initialize & Baseline Push](01-scaffold-init-and-baseline-push.md)** to begin.

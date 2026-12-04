@@ -1,54 +1,29 @@
 # Section 1 · Dataverse: Schema, Relationships, Data & Analytics
 
-Build the shared relational data backbone for **Contoso Equipment & Service
-Hub** inside your single unmanaged solution (`<YOUR_SOLUTION_NAME>`) using the
-official **Dataverse plugin** (`dv-overview`, `dv-metadata`, `dv-data`,
-`dv-query`, `dv-security`).
+Design and populate the shared relational database for **Contoso Equipment & Service Hub** inside `<YOUR_SOLUTION_NAME>` using natural language with Microsoft's official **Dataverse plugin**.
 
-## Data Model You Will Build
+## Quick Facts
 
-```mermaid
-erDiagram
-    ASSET_CATEGORY ||--o{ EQUIPMENT_ASSET : "categorizes (1:N)"
-    SITE_LOCATION ||--o{ EQUIPMENT_ASSET : "houses (1:N)"
-    EQUIPMENT_ASSET ||--o{ SERVICE_REQUEST : "has requests (1:N)"
-    SITE_LOCATION ||--o{ SERVICE_REQUEST : "reported at (1:N)"
-    EQUIPMENT_ASSET }o--o{ CONTACT : "authorized operators (N:N)"
-```
-
-All four custom tables follow strict **dependency-tier order** (Tier 0 → Tier 1
-→ Tier 2), include **Alternate Keys** for idempotent upserts, and inherit your
-custom publisher prefix (`<YOUR_PREFIX>_`).
+- **Plugin:** `dataverse` *(from `microsoft/power-platform-skills`)*
+- **Time:** ~35 min *(or ~5 min if you imported the Path B starter zip and only run Lab 1.3)*
+- **What You'll Create:** 4 linked tables (`Asset Category`, `Site Location`, `Equipment Asset`, `Service Request`) + `Contact` N:N operators + 30 seeded records
+- **Fast-Track:** Already imported the [starter solution zip](../../assets/starter-solution/README.md)? Skip Labs 1.1–1.2 and start at Lab 1.3!
 
 ## What You'll Build (Visual Preview)
 
 ![Contoso Equipment Hub Solution Overview — 4 Custom Dataverse Tables & Contact N:N](../../docs/images/sec01-dataverse-solution-tables.png)
 
-*Unmanaged solution `ContosoEquipmentHub` in Power Apps Maker Portal showing all 4 custom tables (`Asset Category`, `Site Location`, `Equipment Asset`, `Service Request`) plus the `Contact` reference used by the N:N `Authorized Operators` relationship.*
+## Skills in This Plugin (`dataverse`)
 
-## Required Plugin
-
-- `dataverse` *(opt-in plugin from `danieag/power-platform-cmr-setup`)*
-
-## Fast-Track Alternative
-
-Already comfortable with Dataverse schema creation and want to jump straight to
-Apps & Flows? See
-[`assets/starter-solution/README.md`](../../assets/starter-solution/README.md)
-to import the unmanaged starter solution zip in ~30 seconds, run **Lab 1.3** to
-seed sample records, and jump directly to Section 2+.
-
-## Skills You'll Test in This Section
-
-| Installed Skill | What It Does Behind the Scenes |
-| --- | --- |
-| `dv-overview` | Selects the right Dataverse surface (MCP, Dataverse CLI, or Python SDK — never Node.js or hand-edited solution XML) and enforces casing/prefix safety rules. |
-| `dv-metadata` | Authors and publishes custom tables, Choice columns, 1:N lookups, N:N relationships, and Alternate Keys scoped to your single unmanaged solution. |
-| `dv-data` | Runs FK-ordered bulk loads from CSV, resolves Choice labels dynamically from metadata, performs idempotent Alternate-Key upserts, and associates N:N records. |
-| `dv-query` | Executes server-side FetchXML aggregations (`GROUP BY`, `SUM`, `AVG`), N:N `link-entity` joins, and natural-language Q&A via Dataverse MCP or CLI. |
-| `dv-security` | Inspects user security roles, authors least-privilege custom table roles, and verifies every created schema component belongs cleanly to your unmanaged solution. |
-| `dv-admin` | Inspects organization governance/audit settings and manages table-level auditing *(Optional Lab 1.5)*. |
-| `dv-solution` | Exports managed/unmanaged solution packages and promotes solutions across non-Production environments *(Optional Lab 1.5 & Section 10)*. |
+| Skill | What It Does | Common Use Cases |
+| --- | --- | --- |
+| `dv-overview` | Acts as the smart traffic controller — picks the right tool (MCP, CLI, or SDK) and enforces naming safety. | Starting any Dataverse task without worrying which API or CLI command to call. |
+| `dv-metadata` | Creates and updates tables, columns, choices, relationships, alternate keys, views, and forms. | Standing up a new business data model or tweaking an existing form or view. |
+| `dv-data` | Loads CSV/Excel records, updates rows safely, and avoids duplicates using alternate keys. | Importing demo data, migrating spreadsheets, or updating records in bulk. |
+| `dv-query` | Answers plain-English questions, runs aggregations (counts, sums, averages), and joins related tables. | Quick business insights like *"which site has the highest open repair cost?"* |
+| `dv-security` | Inspects and builds security roles, table permissions, and user/team access. | Setting up least-privilege roles (e.g., Technician vs. Manager) before go-live. |
+| `dv-admin` | Checks environment settings, auditing, retention, and recycle bin governance. | Turning on table auditing or reviewing environment hygiene *(Optional Lab 1.5)*. |
+| `dv-solution` | Packages, exports (managed & unmanaged), and promotes solutions between environments. | Moving your finished work from Dev to Test or Production *(Lab 1.5 & Section 10)*. |
 
 ## Chapters
 
@@ -62,4 +37,4 @@ seed sample records, and jump directly to Section 2+.
 
 ---
 
-Open **[Lab 1.1 — Custom Tables, Columns & Choice Sets](01-tables-and-columns.md)** to read the step-by-step guide and copy its prompt into your agent.
+Open **[Lab 1.1 — Custom Tables, Columns & Choice Sets](01-tables-and-columns.md)** to begin.

@@ -1,8 +1,13 @@
 # Section 3 · Power Automate Cloud Flows & Diagnostics
 
-Build, validate, publish, test, surgically edit, and diagnose Power Automate
-cloud flows connected to **Contoso Equipment & Service Hub** using the
-**`power-automate` plugin** (FlowAgent MCP server).
+Build, test, surgically edit, and troubleshoot real **Power Automate cloud flows** connected to **Contoso Equipment & Service Hub** using the **`power-automate` plugin** (FlowAgent MCP).
+
+## Quick Facts
+
+- **Plugin:** `power-automate` *(FlowAgent MCP from `microsoft/power-platform-skills`)*
+- **Time:** ~35 min
+- **What You'll Build:** Escalation summary cloud flow with live run testing, automatic backups, and a guided Break → Diagnose → Repair drill
+- **Standalone:** Yes — works even without Section 1 using standard Dataverse `accounts` or a standalone summary flow
 
 ## What You'll Build (Visual Preview)
 
@@ -11,25 +16,14 @@ cloud flows connected to **Contoso Equipment & Service Hub** using the
 ![Live Run Outputs — Select Digest Lines & Compose Escalation Summary ($2,200 Highest Cost across 4 Requests)](../../docs/images/sec03-flow-run-outputs-digest-summary.png)
 ![FlowAgent /diagnose-flow — High-Confidence Root-Cause Analysis & Approval-Gated Surgical Repair (Lab 3.4)](../../docs/images/sec03-flowagent-diagnose-and-surgical-repair.png)
 
-## Required Plugin
+## Skills in This Plugin (`power-automate`)
 
-- `power-automate` *(from `microsoft/power-platform-skills` — requires Git, Node.js, Azure CLI + FlowAgent MCP linked to your saved environment via `power-platform-router`)*
-
-## Standalone Option
-
-Works standalone even without Section 1 — if you skipped Section 1, tell the
-agent in Lab 3.2 to query standard Dataverse `accounts` or run a pure Compose +
-notification flow so you can still test validation, surgical edits, backups, and
-failed-run diagnosis end to end.
-
-## Skills You'll Test in This Section
-
-| Installed Skill | What It Does Behind the Scenes |
-| --- | --- |
-| `/route-environments`, `/browse-flows` | Verifies FlowAgent MCP identity (`whoami`), selects your target environment, lists flows with pagination cursors, checks active connections, and inspects real connector operation schemas (`get_connector`, `get_operation_details`). |
-| `/create-flow` | Enforces modern `OpenApiConnection` definitions (`$authentication` + `$connections`), validates with `validate_flow` and `preflight_flow`, creates in `Stopped` state, and enables via `publish_flow` only after approval. |
-| `/manage-flows` & `edit_flow` | Runs flows live with `run_flow (wait: true)`, previews targeted JSON diffs (`preview_update`), edits one branch surgically without rewriting the whole flow, and maintains rollback backups (`list_backups`, `restore_backup`). |
-| `/debug-flow`, `/diagnose-flow` | Runs `diagnose_run` + `get_run_actions` + `get_run_action_content`, maps the `runAfter` dependency graph, separates **Root Failures** from **Cascading Skips**, and applies surgical repairs. |
+| Skill | What It Does | Common Use Cases |
+| --- | --- | --- |
+| `/route-environments`, `/browse-flows` | Checks which environment you're in, lists existing flows, and inspects active connections and connector actions. | Discovering what's already running in an environment before building something new. |
+| `/create-flow` | Designs, pre-validates, creates, and publishes brand-new cloud flows with clean modern connector bindings. | Automating alerts, daily digests, approvals, or Dataverse escalations from plain English. |
+| `/manage-flows` | Triggers live test runs, applies small surgical edits without rewriting the whole flow, and saves automatic rollback backups. | Tweaking one action, threshold, or email template safely on an existing flow. |
+| `/debug-flow`, `/diagnose-flow` | Inspects failed run histories, pinpoints the exact failing action vs. skipped downstream steps, and proposes a targeted fix. | Troubleshooting broken production or sandbox flows in seconds instead of clicking through every box. |
 
 ## Chapters
 
@@ -42,4 +36,4 @@ failed-run diagnosis end to end.
 
 ---
 
-Open **[Lab 3.1 — Discover Environment, Connections & Operations](01-discover-environment-and-connectors.md)** to read the full step breakdown and copy its prompt into your agent.
+Open **[Lab 3.1 — Discover Environment, Connections & Operations](01-discover-environment-and-connectors.md)** to begin.

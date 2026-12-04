@@ -550,6 +550,191 @@
     });
   }
 
+  const SECTION_ICONS = {
+    "00": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+    "01": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>',
+    "02": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
+    "03": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+    "04": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h5"/></svg>',
+    "05": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
+    "06": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>',
+    "07": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+    "08": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+    "09": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+    "10": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>',
+  };
+
+  function getSectionIcon(slug) {
+    const num = String(slug || "").slice(0, 2);
+    return SECTION_ICONS[num] || SECTION_ICONS["00"];
+  }
+
+  function parseMarkdownTable(md) {
+    const lines = String(md || "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    for (let i = 0; i < lines.length - 1; i++) {
+      if (lines[i].includes("|") && isTableSepLine(lines[i + 1])) {
+        const headers = parseTableCells(lines[i]);
+        const rows = [];
+        for (let j = i + 2; j < lines.length && lines[j].includes("|"); j++) {
+          rows.push(parseTableCells(lines[j]));
+        }
+        return { headers, rows };
+      }
+    }
+    return null;
+  }
+
+  function renderQuickFactsBlock(body) {
+    const items = [];
+    String(body || "").split(/\r?\n/).forEach((rawLine) => {
+      const m = rawLine.trim().match(/^[-*]\s+\*\*([^*:]+):?\*\*:?\s*(.+)$/);
+      if (m) items.push({ label: m[1].trim(), value: m[2].trim() });
+    });
+    if (!items.length) return null;
+    return `
+      <div class="facts-grid">
+        ${items.map((it) => `
+          <div class="fact-tile">
+            <span class="fact-label">${escapeHtml(it.label)}</span>
+            <span class="fact-value">${formatInline(it.value)}</span>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderVisualStepsBlock(body) {
+    const items = [];
+    String(body || "").split(/\r?\n/).forEach((rawLine) => {
+      const m = rawLine.trim().match(/^(\d+)\.\s+\*\*([^*:]+):?\*\*:?\s*(.+)$/);
+      if (m) items.push({ num: m[1], title: m[2].trim(), desc: m[3].trim() });
+    });
+    if (!items.length) return null;
+    return `
+      <div class="steps-grid">
+        ${items.map((it) => `
+          <div class="step-card">
+            <div class="step-num">${escapeHtml(it.num)}</div>
+            <div class="step-body">
+              <div class="step-title">${formatInline(it.title)}</div>
+              <div class="step-desc">${formatInline(it.desc)}</div>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderSkillCardsBlock(body) {
+    const tbl = parseMarkdownTable(body);
+    if (!tbl || tbl.headers.length < 3 || !tbl.rows.length) return null;
+    return `
+      <div class="skill-cards-grid">
+        ${tbl.rows.map((r) => `
+          <article class="skill-card">
+            <div class="skill-card-head">${formatInline(r[0] || "")}</div>
+            <p class="skill-card-desc">${formatInline(r[1] || "")}</p>
+            <div class="skill-card-use">
+              <span class="skill-use-label">Common use cases</span>
+              <span>${formatInline(r[2] || "")}</span>
+            </div>
+          </article>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function renderScenarioVisualDiagram() {
+    const workloads = [
+      { num: "02", name: "Model-Driven App & GenPages", sub: "Back-office console & React dashboards" },
+      { num: "03", name: "Power Automate", sub: "Escalations, testing & diagnostics" },
+      { num: "04", name: "Canvas App", sub: "Live Studio coauthoring" },
+      { num: "05", name: "Power Apps Code App", sub: "React/Vite + M365 + Work IQ" },
+      { num: "06", name: "Managed App (CMR)", sub: "Local-first app + built-in state" },
+      { num: "07", name: "Power Pages Portal", sub: "External vendor SPA + AI summary" },
+      { num: "08", name: "Copilot Studio", sub: "Cloud AI agent & workflows" },
+      { num: "09", name: "Pro-Dev Deep Dives", sub: "PCF, MCP Apps, Mobile & Mining" },
+    ];
+    return `
+      <div class="arch-visual">
+        <div class="arch-core">
+          <div class="arch-core-badge">ONE SHARED DATAVERSE CORE</div>
+          <div class="arch-core-title">${escapeHtml(interpolate("<YOUR_SOLUTION_NAME>"))}</div>
+          <div class="arch-core-pills">
+            <span>Asset Categories</span>
+            <span>Site Locations (5)</span>
+            <span>Equipment Assets</span>
+            <span>Service Requests</span>
+            <span>Contacts (N:N)</span>
+          </div>
+        </div>
+        <div class="arch-arrow" aria-hidden="true">↓ Powers 8 connected experiences ↓</div>
+        <div class="arch-spokes">
+          ${workloads.map((w) => `
+            <div class="arch-spoke">
+              <span class="arch-spoke-icon">${SECTION_ICONS[w.num] || ""}</span>
+              <div>
+                <div class="arch-spoke-name">${escapeHtml(w.name)}</div>
+                <div class="arch-spoke-sub">${escapeHtml(w.sub)}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+  function renderIntroCardBlock(block, isWelcome) {
+    const heading = block.heading || "";
+    const body = interpolate(block.body || "");
+
+    if (/^Quick Facts$/i.test(heading)) {
+      const factsHtml = renderQuickFactsBlock(body);
+      if (factsHtml) {
+        return `<section class="card card-facts"><h3>${formatInline(heading)}</h3>${factsHtml}</section>`;
+      }
+    }
+
+    if (/^(How It Works|Two Ways to Start)/i.test(heading)) {
+      const stepsHtml = renderVisualStepsBlock(body);
+      if (stepsHtml) {
+        return `<section class="card"><h3>${formatInline(heading)}</h3>${stepsHtml}</section>`;
+      }
+    }
+
+    if (/^Skills in /i.test(heading)) {
+      const cardsHtml = renderSkillCardsBlock(body);
+      if (cardsHtml) {
+        return `
+          <section class="card">
+            <h3>
+              <span>${formatInline(heading)}</span>
+              <span class="badge">Plain-English guide</span>
+            </h3>
+            ${cardsHtml}
+          </section>
+        `;
+      }
+    }
+
+    if (isWelcome && /^One Shared Scenario/i.test(heading)) {
+      return `
+        <section class="card prose">
+          <h3>${formatInline(heading)}</h3>
+          ${renderScenarioVisualDiagram()}
+          ${renderMarkdownBlock(body)}
+        </section>
+      `;
+    }
+
+    return `
+      <section class="card prose">
+        <h3>${formatInline(heading)}</h3>
+        ${renderMarkdownBlock(body)}
+      </section>
+    `;
+  }
+
   function renderWelcomeView() {
     const w = manifest.welcome;
     if (!w) {
@@ -560,20 +745,26 @@
     const sec2 = manifest.sections.find((s) => s.slug.startsWith("02-"));
     const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${w.file}`;
 
-    const blocksHtml = (w.blocks || []).map((b) => `
-      <section class="card prose">
-        <h3>${formatInline(b.heading)}</h3>
-        ${renderMarkdownBlock(interpolate(b.body))}
-      </section>
-    `).join("");
+    const blocksHtml = (w.blocks || []).map((b) => renderIntroCardBlock(b, true)).join("");
 
     const sectionTilesHtml = manifest.sections.map((sec) => {
       const doneInSec = (sec.chapters || []).filter((c) => state.completed.includes(c.id)).length;
-      const imgNote = Array.isArray(sec.images) && sec.images.length ? ` · ${sec.images.length} screenshot${sec.images.length > 1 ? "s" : ""}` : "";
+      const totalInSec = (sec.chapters || []).length;
+      const num = String(sec.slug || "").slice(0, 2);
+      const shortName = String(sec.title || "").replace(/^Section\s+\d+\s*[·\-–—]\s*/i, "");
+      const imgNote = Array.isArray(sec.images) && sec.images.length ? ` · ${sec.images.length} preview${sec.images.length > 1 ? "s" : ""}` : "";
+      const summary = String(sec.summary || "").replace(/\*\*([^*]+)\*\*/g, "$1").replace(/`([^`]+)`/g, "$1");
+      const trimmedSummary = summary.length > 110 ? summary.slice(0, 108).trim() + "…" : summary;
       return `
         <button class="section-tile" type="button" data-sec-slug="${escapeHtml(sec.slug)}">
-          <span class="section-tile-title">${escapeHtml(sec.title)}</span>
-          <span class="section-tile-meta">${escapeHtml(sec.track)} · ${(sec.chapters || []).length} labs (${doneInSec} done)${imgNote}</span>
+          <div class="section-tile-top">
+            <span class="section-tile-icon">${getSectionIcon(sec.slug)}</span>
+            <span class="section-tile-num">Section ${escapeHtml(num)}</span>
+            <span class="section-tile-track">${escapeHtml(sec.track)}</span>
+          </div>
+          <span class="section-tile-title">${escapeHtml(shortName)}</span>
+          ${trimmedSummary ? `<span class="section-tile-desc">${escapeHtml(trimmedSummary)}</span>` : ""}
+          <span class="section-tile-meta">${totalInSec} labs (${doneInSec} done)${imgNote}</span>
         </button>
       `;
     }).join("");
@@ -586,7 +777,7 @@
       </div>
 
       <div class="badges">
-        <span class="badge accent">Introduction</span>
+        <span class="badge accent">Interactive Guide</span>
         <span class="badge">${manifest.sections.length} Sections</span>
         <span class="badge">${allChapters.length} Hands-On Labs</span>
         <span class="badge">Scenario: ${escapeHtml(manifest.scenario)}</span>
@@ -608,8 +799,8 @@
 
       <section class="card">
         <h3>
-          <span>Browse All ${manifest.sections.length} Lab Sections</span>
-          <span class="badge">Click any section for its overview &amp; chapters</span>
+          <span>Explore All ${manifest.sections.length} Lab Sections</span>
+          <span class="badge">Click any card to open its overview &amp; skills</span>
         </h3>
         <div class="section-grid">${sectionTilesHtml}</div>
       </section>
@@ -660,12 +851,7 @@
     const doneInSec = (sec.chapters || []).filter((c) => state.completed.includes(c.id)).length;
     const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${sec.readmeFile}`;
 
-    const blocksHtml = (sec.introBlocks || []).map((b) => `
-      <section class="card prose">
-        <h3>${formatInline(b.heading)}</h3>
-        ${renderMarkdownBlock(interpolate(b.body))}
-      </section>
-    `).join("");
+    const blocksHtml = (sec.introBlocks || []).map((b) => renderIntroCardBlock(b, false)).join("");
 
     const chaptersListHtml = (sec.chapters || []).map((ch) => {
       const isDone = state.completed.includes(ch.id);
@@ -691,12 +877,15 @@
       </div>
 
       <div class="badges">
-        <span class="badge accent">Section Introduction</span>
+        <span class="badge accent">Section Overview</span>
         <span class="badge">${escapeHtml(sec.track)}</span>
         <span class="badge">${(sec.chapters || []).length} Chapters</span>
         ${doneInSec === (sec.chapters || []).length && (sec.chapters || []).length > 0 ? '<span class="badge done">✓ Section Completed</span>' : `<span class="badge">${doneInSec} / ${(sec.chapters || []).length} done</span>`}
       </div>
-      <h2 class="chapter-title">${escapeHtml(sec.title)}</h2>
+      <div class="section-title-row">
+        <span class="section-hero-icon">${getSectionIcon(sec.slug)}</span>
+        <h2 class="chapter-title">${escapeHtml(sec.title)}</h2>
+      </div>
 
       <section class="card welcome-hero prose">
         ${renderMarkdownBlock(interpolate(sec.intro || sec.summary))}

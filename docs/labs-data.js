@@ -8,29 +8,29 @@ window.LABS_MANIFEST = {
   "welcome": {
     "title": "Welcome — Power Platform & CMR Hands-On Skills Labs",
     "file": "labs/WELCOME.md",
-    "intro": "Welcome! This hands-on lab series walks you through **testing Microsoft's\nofficial Power Platform, Dataverse, Copilot Managed Runtime, and Copilot Studio\nAI plugins and skills** inside **GitHub Copilot** (desktop app, VS Code, or CLI)\nor **Claude Code** — using real, verified prompts against your own\nnon-production environment.",
+    "intro": "Test Microsoft's official AI coding plugins for **Power Platform**, **Dataverse**, **Copilot Managed Runtime**, and **Copilot Studio** right inside **GitHub Copilot** or **Claude Code** — using real, ready-to-paste prompts against your own non-production environment.",
     "blocks": [
       {
-        "heading": "What These Labs Are For",
-        "body": "Instead of isolated toy snippets, every core section builds on one realistic,\ncross-industry business scenario — **Contoso Equipment & Service Hub** — inside\n**one Power Platform environment** and **one unmanaged Dataverse solution**\n(`ContosoEquipmentHub`):\n\n- **Track fleet equipment** across five operating sites (Oslo, Stockholm, Amsterdam, Munich, Seattle) with condition scores, purchase costs, warranty expiry dates, and authorized operators.\n- **Manage service requests** from logging through triage, repair, verification, escalation, and executive reporting.\n- **See the same live Dataverse records appear simultaneously** across a Model-Driven App, a custom React/Fluent Generative Page, Power Automate flows, a Canvas App, a Power Apps Code App, a Copilot Managed Runtime app, a Power Pages portal, and a Copilot Studio agent!"
+        "heading": "How It Works (4 Quick Steps)",
+        "body": "1. **Install prerequisites once:** Run [`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup) to install only the CLIs and plugins for the tracks you want.\n2. **Personalize the top bar:** Set your **Environment Alias**, **Solution Name** (`ContosoEquipmentHub`), and **Prefix** (`dny`) once — every **Copy Prompt** across all 44 labs updates automatically.\n3. **Pick your pace in Lab 0.2:** Choose **Path A** to build the 4 Dataverse tables from scratch, or **Path B** (~1 min starter zip import) to jump straight into Apps, Flows, Portals, or Agents.\n4. **Paste, review & approve:** Every prompt previews plans and dry-runs before writing to your environment — and Lab 0.1 automatically blocks `Production` environments."
       },
       {
-        "heading": "How to Use These Labs",
-        "body": "1. **Install prerequisites first:** Run [`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup) to install only the Windows CLIs and official Microsoft plugins needed for the tracks you want to test.\n2. **Keep this guide open beside your AI agent:**\n   - **In the GitHub Copilot desktop app:** Open `danieag/power-platform-cmr-labs` as a repository session and open this interactive guide right in your side pane (type `Start lab` or `Open lab guide`).\n   - **In VS Code, Copilot CLI, or Claude Code:** Browse this web portal (or the Markdown files under `labs/`) side by side with your chat window.\n3. **Personalize once in the top bar:** Enter your **Environment Alias**, **Solution Name** (default `ContosoEquipmentHub`), and **Prefix** (default `dny` when importing the starter solution). Every **Copy Prompt** button across all 42 chapters updates automatically!\n4. **Pick your starting pace in Lab 0.2:**\n   - **Path A — Full Build (includes Dataverse plugin testing):** Create an empty unmanaged solution in Lab 0.2 and build the 4 custom tables, lookups, N:N relationship, and Alternate Keys hands-on in **Section 1** (`Labs 1.1–1.2`).\n   - **Path B — Fast-Track Starter Import (~1 min):** Copy the **Path B** prompt right inside **Lab 0.2** to import our clean unmanaged starter zip (`assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip`), seed the 30 demo records + 2 dedicated technician Contacts in **Lab 1.3**, and jump straight into **Apps, Flows, Portals, or Agents**!\n5. **Follow every approval gate:** Every lab prompt previews plans, dry-runs, or wireframes before mutating Dataverse, deploying apps, or publishing flows — and Lab 0.1 blocks `Production`-type environments automatically so you can experiment safely."
+        "heading": "One Shared Scenario: Contoso Equipment & Service Hub",
+        "body": "Every section connects to **one realistic business app** inside **one environment** and **one unmanaged solution** (`ContosoEquipmentHub`):\n\n- **Shared fleet data:** Equipment assets across 5 sites (Oslo, Stockholm, Amsterdam, Munich, Seattle) with condition scores, costs, warranties, and authorized operators.\n- **End-to-end service lifecycle:** Log issues, triage repairs, escalate high-cost work, and view executive health metrics.\n- **See live data sync everywhere:** Create or update one record and watch it appear live across your Model-Driven App, Generative Pages, Cloud Flows, Canvas App, Code App, Managed App, Power Pages portal, and Copilot Studio agent."
       },
       {
-        "heading": "Plugins & Skills Used Throughout These Labs",
-        "body": "| Section | Plugin / Surface | Marketplace / Source | What You'll Build & Test |\n| --- | --- | --- | --- |\n| **0 · Setup & Solution Anchor** | `power-platform-router` *(optional)*, `dv-solution`, `pac` CLI | `danieag/power-platform-cmr-setup` | Pick one non-Production environment (device-code or saved router) and set up `ContosoEquipmentHub` (Path A empty or Path B starter import). |\n| **1 · Dataverse** | `dataverse` (`dv-overview`, `dv-metadata`, `dv-data`, `dv-query`, `dv-security`) | `microsoft/power-platform-skills` | 4 dependency-tiered custom tables, 1:N lookups, N:N `Authorized Operators`, 4 Alternate Keys, idempotent CSV upserts, and FetchXML analytics. |\n| **2 · Model-Driven Apps & GenPages** | `model-apps` (`/app-builder`, `/genpage`) | `microsoft/power-platform-skills` | Lean Operations Console, dynamic QuickView form card, 4-stage BPF, modern command-bar button, dynamic HTML web resource, app theme, and React 17 + Fluent UI v9 + D3.js Generative Page (create & iterative edit). |\n| **3 · Power Automate** | `power-automate` (FlowAgent MCP: `/browse-flows`, `/create-flow`, `/manage-flows`, `/debug-flow`, `/diagnose-flow`) | `microsoft/power-platform-skills` | Validated `OpenApiConnection` escalation flow, live run-and-wait testing, surgical `edit_flow` + backups, and a controlled Break → Diagnose → Repair drill. |\n| **4 · Canvas Apps** | `canvas-apps` (Canvas Authoring MCP: `/configure-canvas-mcp`, `/add-data-source`, `/canvas-app`) | `microsoft/power-platform-skills` | Live Studio coauthoring `.pa.yaml` Field Check-In app (CREATE + targeted EDIT + `check_accessibility` & `check_app`). |\n| **5 · Power Apps Code Apps** | `code-apps-preview` (`pa` CLI: `/create-code-app`, `/add-dataverse`, `/list-connections`, `/add-office365`, `/add-teams`, `/add-connector`, `/add-workiq`, `/add-mcscopilot`, `/deploy`) | `microsoft/power-platform-skills` | Full React/Vite Code App connected to Dataverse CRUD, Outlook, Teams, Office 365 Users, Work IQ Copilot Search, and Copilot Studio. |\n| **6 · Copilot Managed Runtime** | `copilot-managed-runtime` (`ms` CLI: `/create-app`, `/state`, `/list-connectors`, `/add-dataverse`, `/add-office365-users`, `/dev`, `/deploy`, `/play`, `/share-link`) | `microsoft/Copilot-Managed-Runtime` | Local-dev-first Microsoft Managed App (`Technician Shift Workbench`) with built-in NoSQL `/state` (`localGateway`), org DLP check, Dataverse binding, and JIT share links. |\n| **7 · Power Pages** | `power-pages` (`/create-site`, `/setup-solution`, `/create-webroles`, `/integrate-webapi`, `/audit-permissions`, `/add-cloud-flow`, `/add-ai-webapi`, `/security-review`, `/deploy-site`, `/activate-site`, `/test-site`) | `microsoft/power-platform-skills` | External React SPA Vendor & Service Portal with least-privilege Web API, deterministic 1–5 permission grading, cloud flow trigger, AI Data Summarization, and Playwright runtime testing. |\n| **8 · Copilot Studio** | `copilot-studio` MCP (`agent-authoring`, `workflow-design`, `workflow-authoring`, `testing-and-credits`) | `@microsoft/copilot-studio-mcp` | MCP-first cloud Equipment Desk Agent & Triage Digest Workflow with preview testing and real Copilot Credits inspection. |\n| **9 · Pro-Dev & Preview Deep Dives** | `pcf`, `mcp-apps`, `mobile-app` *(Private Preview)*, `process-intelligence` | `microsoft/power-platform-skills` | Pick-your-own modules: React PCF Condition Gauge control, Codeful MCP Tool + HTML widget, Expo Native Mobile App + Offline Profile, and Process Mining investigation. |\n| **10 · ALM Export & Cleanup** | `dataverse` (`dv-solution`), `pac solution export/unpack` | `microsoft/power-platform-skills` | Full component audit of `ContosoEquipmentHub`, unmanaged + managed `.zip` export, source-control unpack, and optional safe teardown. |"
+        "heading": "Plugins & Tracks at a Glance",
+        "body": "| Section | Plugin | What It Lets You Build |\n| --- | --- | --- |\n| **0 · Setup** | `power-platform-router` *(optional)*, `pac` | Connect one safe non-Production environment and anchor `ContosoEquipmentHub`. |\n| **1 · Dataverse** | `dataverse` | Tables, relationships, sample data, analytics, security roles, and solution packaging. |\n| **2 · Model-Driven & GenPages** | `model-apps` | Back-office console, business process flows, custom buttons, AI summaries, and React/Fluent pages. |\n| **3 · Power Automate** | `power-automate` | Automated cloud flows, live run testing, surgical edits, and root-cause failure diagnosis. |\n| **4 · Canvas Apps** | `canvas-apps` | Live Power Apps Studio coauthoring to generate and refine custom low-code screens. |\n| **5 · Power Apps Code Apps** | `code-apps-preview` | Full React/Vite web apps hosted in Power Apps with Dataverse, M365, and Work IQ. |\n| **6 · Managed Apps (CMR)** | `copilot-managed-runtime` | Local-first React apps with built-in state, DLP checks, cloud deploy, and quick share links. |\n| **7 · Power Pages** | `power-pages` | External-facing customer/vendor portals with role security, Web API, and AI summaries. |\n| **8 · Copilot Studio** | `copilot-studio` MCP | Cloud AI agents and agent workflows with built-in evaluation and credit tracking. |\n| **9 · Pro-Dev Deep Dives** | `pcf`, `mcp-apps`, `mobile-app`, `process-intelligence` | Custom UI controls, MCP widgets, native mobile apps, and process mining analysis. |\n| **10 · ALM & Cleanup** | `dataverse`, `pac` | Solution audit, managed/unmanaged export, source-control unpack, and safe cleanup. |"
       }
     ],
     "images": [
       {
-        "alt": "Fleet Health & SLA Command Center — Generative Page inside Contoso Operations Console",
-        "src": "images/sec02-genpage-fleet-command-center.png"
+        "alt": "Contoso Equipment Portal — Light-Mode Power Apps Code App with Live Dataverse KPIs, Click-to-Filter Charts & Work IQ",
+        "src": "images/sec05-code-app-welcome-light.png"
       },
       {
-        "alt": "Contoso Equipment Portal — React/Vite Power Apps Code App with Live Dataverse CRUD, M365 Connectors & Work IQ",
-        "src": "images/sec05-code-app-equipment-assets-dashboard.png"
+        "alt": "Fleet Health & SLA Command Center — Generative Page inside Contoso Operations Console",
+        "src": "images/sec02-genpage-fleet-command-center.png"
       },
       {
         "alt": "Service Request Form — Active 4-Stage Business Process Flow & Dynamic Equipment Health QuickView Card",
@@ -47,20 +47,20 @@ window.LABS_MANIFEST = {
       "slug": "00-setup-and-solution",
       "title": "Section 0 · Setup, Environment Verification & Single-Solution Anchor",
       "readmeFile": "labs/00-setup-and-solution/README.md",
-      "summary": "Before building any apps, flows, or tables, verify that your local tools, installed plugins, and saved environment connection from [`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup) work together — and create **one unmanaged Dataverse solution** with a **custom publisher prefix** that every Dataverse-backed lab will reuse.",
-      "intro": "Before building any apps, flows, or tables, verify that your local tools,\ninstalled plugins, and saved environment connection from\n[`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup)\nwork together — and create **one unmanaged Dataverse solution** with a **custom\npublisher prefix** that every Dataverse-backed lab will reuse.",
+      "summary": "Pick **one safe non-Production environment** and anchor **one unmanaged solution** (`<YOUR_SOLUTION_NAME>`) so every app, table, flow, and portal you build stays neatly grouped and easy to export or clean up later.",
+      "intro": "Pick **one safe non-Production environment** and anchor **one unmanaged solution** (`<YOUR_SOLUTION_NAME>`) so every app, table, flow, and portal you build stays neatly grouped and easy to export or clean up later.",
       "introBlocks": [
         {
-          "heading": "Why One Environment & One Solution?",
-          "body": "- *(Recommended, optional)* **`power-platform-router`** reads your saved\n  binding in `%LOCALAPPDATA%\\PowerPlatformSetup\\connections\\<alias>.json`, so\n  you confirm **Environment X + Solution Y** once instead of repeatedly looking\n  up URLs, Environment IDs, or Tenant IDs. If you already use your own custom\n  routing skill or direct CLI/MCP logins, Lab 0.1 treats this as a **soft\n  check** and lets you **Continue anyway**.\n- Keeping every table, form, view, Model-Driven App, Generative Page, Cloud\n  Flow, Canvas App, Power Pages site, and PCF control inside **one unmanaged\n  solution** (`ContosoEquipmentHub`) mirrors real Power Platform ALM and makes\n  Section 10 (solution export, unpack, and cleanup) effortless.\n- Never use the built-in `Default` solution or the `new_` publisher prefix —\n  every table and column permanently inherits its publisher prefix."
+          "heading": "Quick Facts",
+          "body": "- **Plugin / Tools:** `power-platform-router` *(optional)*, `pac` CLI, `dv-solution`\n- **Time:** ~7–15 min *(~2 min with Path B starter zip)*\n- **Safety Gate:** Automatically blocks `Production` environments\n- **Sign-In Model:** Just-in-time — only sign into PAC CLI here; other tools authenticate when their section starts"
         },
         {
-          "heading": "Which Sign-Ins Are Needed When?",
-          "body": "You do **not** need to sign into every CLI and MCP server up front in Lab 0.1.\nOnce **PAC CLI** is signed in and pointed at your chosen environment, most\nsolution/metadata/app steps work right away — additional sign-ins happen **just\nin time** only when you reach a section that uses them:\n\n| Tool / Auth Surface | Used By | When Sign-In Happens |\n| --- | --- | --- |\n| **PAC CLI (`pac auth`)** | Sections 0, 2 (`model-apps`), 7 (`power-pages`), 9A (`pcf`), 9B (`mcp-apps`), 10 (`dv-solution`) | Lab 0.1 (device code or existing profile) |\n| **Azure CLI (`az login`)** | Sections 2 (`model-apps`), 3 (`power-automate`), 7 (`power-pages`), 9A (`pcf`), 9C (`mobile-app`), 9D (`process-intelligence`) | Once, when you first run a section that needs `az` |\n| **Dataverse CLI / MCP** | Section 1 (`dataverse`) — shares one MSAL cache with Python SDK | Section 1 (if not already connected) |\n| **Power Apps Code CLI (`pa`)** | Section 5 (`code-apps-preview`) | First `pa app init` in Lab 5.1 (browser login) |\n| **Managed Runtime CLI (`ms`)** | Section 6 (`copilot-managed-runtime`) | `ms auth login` in Lab 6.1 |\n| **Workload MCPs** | Section 3 (FlowAgent), Section 4 (Canvas Studio tab), Section 8 (Copilot Studio) | Host-managed sign-in when you open that section |"
+          "heading": "Two Ways to Start (Inside Lab 0.2)",
+          "body": "1. **Path A — Full Build (learn Dataverse too):** Create an empty unmanaged solution with your own prefix in Lab 0.2, then build all 4 tables hands-on in [Section 1 · Dataverse](../01-dataverse/README.md).\n2. **Path B — Fast-Track Starter Import (~1 min):** Import [`ContosoEquipmentHub_Starter_Unmanaged.zip`](../../assets/starter-solution/README.md) in Lab 0.2 (all 4 tables, lookups, and keys pre-built with prefix `dny_`), seed sample data in Lab 1.3, and jump straight into Apps, Flows, Portals, or Agents."
         },
         {
-          "heading": "Two Ways to Set Up Your Lab Solution & Tables (Inside Lab 0.2)",
-          "body": "After **Lab 0.1** confirms your target environment, **Lab 0.2** gives you two\nready-to-copy prompts right on the same page:\n\n- **Path A — Full Build (Tests the Dataverse plugin):** Create an empty\n  unmanaged solution with your own custom publisher prefix in **Lab 0.2**, then\n  build the 4 tables, lookups, N:N relationship, keys, and sample data hands-on\n  in **[Section 1 · Dataverse](../01-dataverse/README.md)** (`Labs 1.1–1.4`).\n- **Path B — Fast-Track Starter Import (~1 min):** Copy the **Path B\n  Alternative Prompt** right inside **Lab 0.2** to import\n  [`ContosoEquipmentHub_Starter_Unmanaged.zip`](../../assets/starter-solution/README.md)\n  (publisher `dny` / prefix `dny_`, all 4 tables, lookups, N:N, and 4 Alternate\n  Keys pre-built) and jump straight to **Lab 1.3** + **Sections 2–7**!"
+          "heading": "Skills in This Section",
+          "body": "| Skill | What It Does | Common Use Cases |\n| --- | --- | --- |\n| `power-platform-router` *(optional)* | Remembers your environment alias, URL, and MCP server links across sessions so you don't repeat them. | Switching safely between Dev, Test, and Demo environments without typing URLs. |\n| `pac` CLI | Connects to Power Platform, lists environments, and imports/exports solutions. | Quick environment checks, device-code login, and fast starter solution imports. |\n| `dv-solution` | Creates publishers and unmanaged solutions and tracks solution components cleanly. | Starting a new project with a dedicated custom publisher prefix (avoiding `new_` / `Default`). |\n| `lab-navigator` | Saves your chosen environment, solution, prefix, and lab progress locally across sessions. | Picking up right where you left off tomorrow with auto-filled copy prompts. |"
         }
       ],
       "images": [],
@@ -140,24 +140,16 @@ window.LABS_MANIFEST = {
       "slug": "01-dataverse",
       "title": "Section 1 · Dataverse: Schema, Relationships, Data & Analytics",
       "readmeFile": "labs/01-dataverse/README.md",
-      "summary": "Build the shared relational data backbone for **Contoso Equipment & Service Hub** inside your single unmanaged solution (`<YOUR_SOLUTION_NAME>`) using the official **Dataverse plugin** (`dv-overview`, `dv-metadata`, `dv-data`, `dv-query`, `dv-security`).",
-      "intro": "Build the shared relational data backbone for **Contoso Equipment & Service\nHub** inside your single unmanaged solution (`<YOUR_SOLUTION_NAME>`) using the\nofficial **Dataverse plugin** (`dv-overview`, `dv-metadata`, `dv-data`,\n`dv-query`, `dv-security`).",
+      "summary": "Design and populate the shared relational database for **Contoso Equipment & Service Hub** inside `<YOUR_SOLUTION_NAME>` using natural language with Microsoft's official **Dataverse plugin**.",
+      "intro": "Design and populate the shared relational database for **Contoso Equipment & Service Hub** inside `<YOUR_SOLUTION_NAME>` using natural language with Microsoft's official **Dataverse plugin**.",
       "introBlocks": [
         {
-          "heading": "Data Model You Will Build",
-          "body": "All four custom tables follow strict **dependency-tier order** (Tier 0 → Tier 1\n→ Tier 2), include **Alternate Keys** for idempotent upserts, and inherit your\ncustom publisher prefix (`<YOUR_PREFIX>_`)."
+          "heading": "Quick Facts",
+          "body": "- **Plugin:** `dataverse` *(from `microsoft/power-platform-skills`)*\n- **Time:** ~35 min *(or ~5 min if you imported the Path B starter zip and only run Lab 1.3)*\n- **What You'll Create:** 4 linked tables (`Asset Category`, `Site Location`, `Equipment Asset`, `Service Request`) + `Contact` N:N operators + 30 seeded records\n- **Fast-Track:** Already imported the [starter solution zip](../../assets/starter-solution/README.md)? Skip Labs 1.1–1.2 and start at Lab 1.3!"
         },
         {
-          "heading": "Required Plugin",
-          "body": "- `dataverse` *(opt-in plugin from `danieag/power-platform-cmr-setup`)*"
-        },
-        {
-          "heading": "Fast-Track Alternative",
-          "body": "Already comfortable with Dataverse schema creation and want to jump straight to\nApps & Flows? See\n[`assets/starter-solution/README.md`](../../assets/starter-solution/README.md)\nto import the unmanaged starter solution zip in ~30 seconds, run **Lab 1.3** to\nseed sample records, and jump directly to Section 2+."
-        },
-        {
-          "heading": "Skills You'll Test in This Section",
-          "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `dv-overview` | Selects the right Dataverse surface (MCP, Dataverse CLI, or Python SDK — never Node.js or hand-edited solution XML) and enforces casing/prefix safety rules. |\n| `dv-metadata` | Authors and publishes custom tables, Choice columns, 1:N lookups, N:N relationships, and Alternate Keys scoped to your single unmanaged solution. |\n| `dv-data` | Runs FK-ordered bulk loads from CSV, resolves Choice labels dynamically from metadata, performs idempotent Alternate-Key upserts, and associates N:N records. |\n| `dv-query` | Executes server-side FetchXML aggregations (`GROUP BY`, `SUM`, `AVG`), N:N `link-entity` joins, and natural-language Q&A via Dataverse MCP or CLI. |\n| `dv-security` | Inspects user security roles, authors least-privilege custom table roles, and verifies every created schema component belongs cleanly to your unmanaged solution. |\n| `dv-admin` | Inspects organization governance/audit settings and manages table-level auditing *(Optional Lab 1.5)*. |\n| `dv-solution` | Exports managed/unmanaged solution packages and promotes solutions across non-Production environments *(Optional Lab 1.5 & Section 10)*. |"
+          "heading": "Skills in This Plugin (`dataverse`)",
+          "body": "| Skill | What It Does | Common Use Cases |\n| --- | --- | --- |\n| `dv-overview` | Acts as the smart traffic controller — picks the right tool (MCP, CLI, or SDK) and enforces naming safety. | Starting any Dataverse task without worrying which API or CLI command to call. |\n| `dv-metadata` | Creates and updates tables, columns, choices, relationships, alternate keys, views, and forms. | Standing up a new business data model or tweaking an existing form or view. |\n| `dv-data` | Loads CSV/Excel records, updates rows safely, and avoids duplicates using alternate keys. | Importing demo data, migrating spreadsheets, or updating records in bulk. |\n| `dv-query` | Answers plain-English questions, runs aggregations (counts, sums, averages), and joins related tables. | Quick business insights like *\"which site has the highest open repair cost?\"* |\n| `dv-security` | Inspects and builds security roles, table permissions, and user/team access. | Setting up least-privilege roles (e.g., Technician vs. Manager) before go-live. |\n| `dv-admin` | Checks environment settings, auditing, retention, and recycle bin governance. | Turning on table auditing or reviewing environment hygiene *(Optional Lab 1.5)*. |\n| `dv-solution` | Packages, exports (managed & unmanaged), and promotes solutions between environments. | Moving your finished work from Dev to Test or Production *(Lab 1.5 & Section 10)*. |"
         }
       ],
       "images": [
@@ -368,20 +360,16 @@ window.LABS_MANIFEST = {
       "slug": "02-model-apps-genpage",
       "title": "Section 2 · Model-Driven Apps & Generative Pages",
       "readmeFile": "labs/02-model-apps-genpage/README.md",
-      "summary": "Build an enterprise-grade back-office **Operations Console** on top of your Dataverse tables using the **`model-apps` plugin** in **fast, bite-sized steps** — starting with a lean working app in ~3 minutes, then layering on a dynamic QuickView form card, a 4-stage Business Process Flow, a modern command-bar button, a dynamic HTML Web Resource widget, app branding, and finally custom **React 17 + Fluent UI v9 + D3.js Generative Pages** (`/genpage`).",
-      "intro": "Build an enterprise-grade back-office **Operations Console** on top of your\nDataverse tables using the **`model-apps` plugin** in **fast, bite-sized\nsteps** — starting with a lean working app in ~3 minutes, then layering on a\ndynamic QuickView form card, a 4-stage Business Process Flow, a modern\ncommand-bar button, a dynamic HTML Web Resource widget, app branding, and\nfinally custom **React 17 + Fluent UI v9 + D3.js Generative Pages** (`/genpage`).",
+      "summary": "Build a polished back-office **Operations Console** in bite-sized steps using the **`model-apps` plugin** — starting with forms and views, then layering on process bars, custom buttons, branding, AI summaries, and interactive **React + Fluent UI Generative Pages**.",
+      "intro": "Build a polished back-office **Operations Console** in bite-sized steps using the **`model-apps` plugin** — starting with forms and views, then layering on process bars, custom buttons, branding, AI summaries, and interactive **React + Fluent UI Generative Pages**.",
       "introBlocks": [
         {
-          "heading": "Required Plugin",
-          "body": "- `model-apps` *(from `microsoft/power-platform-skills` — requires Git, Node.js 22+, .NET 10 SDK, PAC CLI > 2.10.0, Azure CLI)*"
+          "heading": "Quick Facts",
+          "body": "- **Plugin:** `model-apps` *(from `microsoft/power-platform-skills`)*\n- **Time:** ~35 min *(plus optional Lab 2.6 bonus tracks)*\n- **What You'll Build:** Contoso Operations Console, 4-stage Service Lifecycle BPF, QuickView card, custom command buttons, live HTML widget, and custom Generative Pages\n- **Standalone:** Yes — if you skipped Section 1, `/app-builder` can create and seed the 4 tables for you in Lab 2.1"
         },
         {
-          "heading": "Standalone Option",
-          "body": "If you skipped Section 1, **`/app-builder` can create the 4 tables and seed\nsample data for you in Lab 2.1** — just tell the agent in Lab 2.1 that the\ntables don't exist yet and point it to `assets/sample-data/standalone-seed-schema.json`.\nIf you completed Section 1 (or imported the starter zip), `/app-builder`\nautomatically detects and **reuses** your existing tables inside `<YOUR_SOLUTION_NAME>`."
-        },
-        {
-          "heading": "Skills You'll Test in This Section",
-          "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `model-apps` (`/app-builder`) | Authors a lean declarative **App Spec JSON**, renders ASCII preview wireframes in chat for review before deploying, and then incrementally layers on a **dynamic QuickView card** (`forms[].quickViews[]`), a linear **Business Process Flow**, **modern command-bar buttons** (`commands[]`), a **dynamic HTML Web Resource** (`$webresource:`), and **app header themes** (`app.theme`) via `cds-maker-sdk`. |\n| `model-apps` (`/genpage`) | Orchestrates `genpage-planner`, `genpage-page-builder`, and `genpage-edit-planner` to generate, type-check (`RuntimeTypes.ts`), deploy, and iteratively edit single-file **React 17 + Fluent UI v9 + D3.js** Generative Pages directly inside your Model-Driven App. |"
+          "heading": "Skills in This Plugin (`model-apps`)",
+          "body": "| Skill | What It Does | Common Use Cases |\n| --- | --- | --- |\n| `/app-builder` | Designs, previews (as wireframes), builds, and updates complete Model-Driven Apps — forms, views, charts, process bars, buttons, branding, roles, and AI summaries. | Standing up a back-office operations app, adding guided stages or custom toolbar buttons, or turning on Copilot Row Summaries. |\n| `/genpage` | Creates and iteratively edits custom React + Fluent UI **Generative Pages** inside your Model-Driven App, with live Dataverse data and D3.js charts. | Executive KPI dashboards, interactive watchlists, record-linked form tabs, or slide-out triage side panes. |\n| `genpage-connector-builder` *(via `/genpage`)* | Connects a Generative Page to external Power Platform connectors (like MSN Weather or SharePoint) using Dataverse connection references. | Blending external data (weather, SharePoint docs, REST APIs) right next to your Dataverse records *(Optional Lab 2.6)*. |"
         }
       ],
       "images": [
@@ -667,20 +655,16 @@ window.LABS_MANIFEST = {
       "slug": "03-power-automate",
       "title": "Section 3 · Power Automate Cloud Flows & Diagnostics",
       "readmeFile": "labs/03-power-automate/README.md",
-      "summary": "Build, validate, publish, test, surgically edit, and diagnose Power Automate cloud flows connected to **Contoso Equipment & Service Hub** using the **`power-automate` plugin** (FlowAgent MCP server).",
-      "intro": "Build, validate, publish, test, surgically edit, and diagnose Power Automate\ncloud flows connected to **Contoso Equipment & Service Hub** using the\n**`power-automate` plugin** (FlowAgent MCP server).",
+      "summary": "Build, test, surgically edit, and troubleshoot real **Power Automate cloud flows** connected to **Contoso Equipment & Service Hub** using the **`power-automate` plugin** (FlowAgent MCP).",
+      "intro": "Build, test, surgically edit, and troubleshoot real **Power Automate cloud flows** connected to **Contoso Equipment & Service Hub** using the **`power-automate` plugin** (FlowAgent MCP).",
       "introBlocks": [
         {
-          "heading": "Required Plugin",
-          "body": "- `power-automate` *(from `microsoft/power-platform-skills` — requires Git, Node.js, Azure CLI + FlowAgent MCP linked to your saved environment via `power-platform-router`)*"
+          "heading": "Quick Facts",
+          "body": "- **Plugin:** `power-automate` *(FlowAgent MCP from `microsoft/power-platform-skills`)*\n- **Time:** ~35 min\n- **What You'll Build:** Escalation summary cloud flow with live run testing, automatic backups, and a guided Break → Diagnose → Repair drill\n- **Standalone:** Yes — works even without Section 1 using standard Dataverse `accounts` or a standalone summary flow"
         },
         {
-          "heading": "Standalone Option",
-          "body": "Works standalone even without Section 1 — if you skipped Section 1, tell the\nagent in Lab 3.2 to query standard Dataverse `accounts` or run a pure Compose +\nnotification flow so you can still test validation, surgical edits, backups, and\nfailed-run diagnosis end to end."
-        },
-        {
-          "heading": "Skills You'll Test in This Section",
-          "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `/route-environments`, `/browse-flows` | Verifies FlowAgent MCP identity (`whoami`), selects your target environment, lists flows with pagination cursors, checks active connections, and inspects real connector operation schemas (`get_connector`, `get_operation_details`). |\n| `/create-flow` | Enforces modern `OpenApiConnection` definitions (`$authentication` + `$connections`), validates with `validate_flow` and `preflight_flow`, creates in `Stopped` state, and enables via `publish_flow` only after approval. |\n| `/manage-flows` & `edit_flow` | Runs flows live with `run_flow (wait: true)`, previews targeted JSON diffs (`preview_update`), edits one branch surgically without rewriting the whole flow, and maintains rollback backups (`list_backups`, `restore_backup`). |\n| `/debug-flow`, `/diagnose-flow` | Runs `diagnose_run` + `get_run_actions` + `get_run_action_content`, maps the `runAfter` dependency graph, separates **Root Failures** from **Cascading Skips**, and applies surgical repairs. |"
+          "heading": "Skills in This Plugin (`power-automate`)",
+          "body": "| Skill | What It Does | Common Use Cases |\n| --- | --- | --- |\n| `/route-environments`, `/browse-flows` | Checks which environment you're in, lists existing flows, and inspects active connections and connector actions. | Discovering what's already running in an environment before building something new. |\n| `/create-flow` | Designs, pre-validates, creates, and publishes brand-new cloud flows with clean modern connector bindings. | Automating alerts, daily digests, approvals, or Dataverse escalations from plain English. |\n| `/manage-flows` | Triggers live test runs, applies small surgical edits without rewriting the whole flow, and saves automatic rollback backups. | Tweaking one action, threshold, or email template safely on an existing flow. |\n| `/debug-flow`, `/diagnose-flow` | Inspects failed run histories, pinpoints the exact failing action vs. skipped downstream steps, and proposes a targeted fix. | Troubleshooting broken production or sandbox flows in seconds instead of clicking through every box. |"
         }
       ],
       "images": [
@@ -845,20 +829,16 @@ window.LABS_MANIFEST = {
       "slug": "04-canvas-apps",
       "title": "Section 4 · Canvas Apps with Live Studio Coauthoring",
       "readmeFile": "labs/04-canvas-apps/README.md",
-      "summary": "Build and iteratively enhance a responsive **Contoso Field Check-In** Canvas App inside solution `<YOUR_SOLUTION_NAME>` using the **`canvas-apps` plugin** and the **Canvas Authoring MCP server** — watching `.pa.yaml` screens compile live straight into your open Power Apps Studio session.",
-      "intro": "Build and iteratively enhance a responsive **Contoso Field Check-In** Canvas App\ninside solution `<YOUR_SOLUTION_NAME>` using the **`canvas-apps` plugin** and\nthe **Canvas Authoring MCP server** — watching `.pa.yaml` screens compile live\nstraight into your open Power Apps Studio session.",
+      "summary": "Co-build a responsive **Contoso Field Check-In** Canvas App live inside your open **Power Apps Studio** tab using the **`canvas-apps` plugin** — watching screens, filters, and forms appear in real time as your AI agent edits the app with you.",
+      "intro": "Co-build a responsive **Contoso Field Check-In** Canvas App live inside your open **Power Apps Studio** tab using the **`canvas-apps` plugin** — watching screens, filters, and forms appear in real time as your AI agent edits the app with you.",
       "introBlocks": [
         {
-          "heading": "Required Plugin & Prerequisites",
-          "body": "- `canvas-apps` *(from `microsoft/power-platform-skills` — requires Git and **.NET 10 SDK**)*\n- An open **Power Apps Studio** browser tab for a saved Canvas App created inside `<YOUR_SOLUTION_NAME>` with **Settings → Updates → Coauthoring** enabled.\n- **Important:** keep that Power Apps Studio browser tab open for the entire section; closing it ends the MCP coauthoring session."
+          "heading": "Quick Facts",
+          "body": "- **Plugin:** `canvas-apps` *(Canvas Authoring MCP from `microsoft/power-platform-skills` — needs .NET 10 SDK)*\n- **Time:** ~35 min\n- **Key Tip:** Keep your Power Apps Studio browser tab open with **Coauthoring** enabled for the whole section\n- **Standalone:** Yes — works with sample data or any Dataverse/SharePoint table if you skipped Section 1"
         },
         {
-          "heading": "Standalone Option",
-          "body": "If you skipped Section 1, you can still run Labs 4.1, 4.3, and 4.4 using\nin-memory sample data (or connect any existing Dataverse/SharePoint table in\nLab 4.2)."
-        },
-        {
-          "heading": "Skills You'll Test in This Section",
-          "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `/configure-canvas-mcp` | Parses `ENV_ID`, `APP_ID`, and `ENVIRONMENT_CATEGORY` from your open Power Apps Studio URL and connects the `.NET 10` Canvas Authoring MCP server to your live coauthoring tab. |\n| `/add-data-source` | Guides you through adding Dataverse tables inside Power Apps Studio's Data panel (since coding agents cannot add Canvas connections programmatically) and verifies live schemas via `list_data_sources` + `get_data_source_schema`. |\n| `/canvas-app` (CREATE) | Syncs into a clean `.pa.yaml`-only directory (`sync_canvas`), runs 5 staged design specialists (`functionality` → `screens` → `layout` → `discovery` → `builder`), and compiles live into Studio (`compile_canvas`). |\n| `/canvas-app` (EDIT) | Pulls fresh YAML state, selects Direct/Partitioned/Planned edits while preserving control names and live bindings, and runs `check_accessibility` and `check_app` diagnostics. |"
+          "heading": "Skills in This Plugin (`canvas-apps`)",
+          "body": "| Skill | What It Does | Common Use Cases |\n| --- | --- | --- |\n| `/configure-canvas-mcp` | Links your AI agent directly to your open Power Apps Studio coauthoring session from the Studio URL. | Connecting your agent to any existing or blank Canvas App so changes appear live in Studio. |\n| `/add-data-source` | Walks you through binding tables in Studio's Data panel and verifies the exact live column schemas. | Preparing Dataverse or SharePoint tables so generated Power Fx formulas never guess column names. |\n| `/canvas-app` *(Create)* | Plans screens, layouts, and controls in stages, then generates responsive multi-screen Canvas experiences live into Studio. | Rapidly scaffolding tablet or mobile field apps (directories, check-in forms, inspection screens). |\n| `/canvas-app` *(Edit & Diagnostics)* | Syncs your latest Studio changes, makes targeted UI/formula updates, and runs App Checker & Accessibility checks. | Adding KPI banners, filter pills, or fixing performance and accessibility warnings on existing apps. |"
         }
       ],
       "images": [
@@ -1028,26 +1008,22 @@ window.LABS_MANIFEST = {
       "slug": "05-code-apps",
       "title": "Section 5 · Power Apps Code Apps: Full Skill Showcase",
       "readmeFile": "labs/05-code-apps/README.md",
-      "summary": "Build a modern React + Vite + TypeScript **Contoso Equipment & Dispatch Portal** using the **`code-apps-preview` plugin** (`pa` CLI) — systematically exercising **every skill** in the Code Apps plugin: scaffolding, Dataverse CRUD codegen, connection discovery, M365 connectors, Work IQ Copilot Search, Copilot Studio invocation, generic connectors, and production deployment.",
-      "intro": "Build a modern React + Vite + TypeScript **Contoso Equipment & Dispatch\nPortal** using the **`code-apps-preview` plugin** (`pa` CLI) — systematically\nexercising **every skill** in the Code Apps plugin: scaffolding, Dataverse CRUD\ncodegen, connection discovery, M365 connectors, Work IQ Copilot Search, Copilot\nStudio invocation, generic connectors, and production deployment.",
+      "summary": "Build a modern React + Vite web app (**Contoso Equipment & Dispatch Portal**) hosted directly inside Power Apps using the **`code-apps-preview` plugin** (`pa` CLI) — with live local hot reload, Dataverse CRUD, Outlook/Teams actions, and Work IQ search.",
+      "intro": "Build a modern React + Vite web app (**Contoso Equipment & Dispatch Portal**) hosted directly inside Power Apps using the **`code-apps-preview` plugin** (`pa` CLI) — with live local hot reload, Dataverse CRUD, Outlook/Teams actions, and Work IQ search.",
       "introBlocks": [
         {
-          "heading": "Required Plugin & Prerequisites",
-          "body": "- `code-apps-preview` *(from `microsoft/power-platform-skills` — requires Git and Node.js 22+; installs `@microsoft/power-apps-cli@^1.3.0` locally in the project)*\n- **Solution & Product Boundary Note:**\n  - **Code Apps (`pa`, `power.config.json`)** are distinct from **Copilot Managed Runtime Managed Apps (`ms`, `ms.config.json` — covered in Section 6)**.\n  - Unlike Managed Apps (`ms`), **Power Apps Code Apps *do* support Dataverse solution membership:** passing **`--solution-id <solution-guid>`** (the Dataverse `solutionid` GUID of `<YOUR_SOLUTION_NAME>`) to `pa app push` adds the Code App directly into `<YOUR_SOLUTION_NAME>` instead of dropping it into your Default/preferred solution!\n- **Live Local Preview Loop (Labs 5.2–5.4):**\n  - Lab 5.1 pushes the blank Vite template once to verify hosting and solution membership; during Labs **5.2, 5.3, and 5.4**, you don't push unfinished builds to the hosted app.\n  - Instead, the Vite template includes **`@microsoft/power-apps-vite`**, so running **`npm run dev`** prints a clickable **`Local Play:` URL** (`https://apps.powerapps.com/play/e/<environmentId>/a/local?_localAppUrl=...&_localConnectionUrl=...`). Opening that URL in the browser profile signed into `<YOUR_ENV_ALIAS>` renders your local app **inside the real Power Apps host** with hot reload and live Dataverse/M365/Work IQ connectors — and auto-restarts whenever `power.config.json` gains a new connector!"
+          "heading": "Quick Facts",
+          "body": "- **Plugin:** `code-apps-preview` *(Power Apps `pa` CLI from `microsoft/power-platform-skills`)*\n- **Time:** ~50 min *(plus optional Lab 5.6 UI Polish Studio)*\n- **Solution Membership:** **Yes** — `pa app push --solution-id <guid>` packages the app right inside `<YOUR_SOLUTION_NAME>`\n- **Local Preview Loop:** Run `npm run dev` to get a clickable `Local Play` URL that renders inside the real Power Apps host with live connectors!"
         },
         {
-          "heading": "Standalone Option",
-          "body": "If you skipped Section 1, `/add-dataverse` in Lab 5.2 can either create the\ntables from `assets/sample-data/standalone-seed-schema.json` or bind to standard\n`account` / `contact` tables so you can still exercise every Code App skill."
-        },
-        {
-          "heading": "Skills You'll Test in This Section",
-          "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `/create-code-app` | Scaffolds official React/Vite template via `npx degit`, installs project-local `@microsoft/power-apps-cli@^1.3.0` (`pa`), initializes `power.config.json`, runs baseline `pa app push --solution-id <solution-guid>` into `<YOUR_SOLUTION_NAME>`, and creates `memory-bank.md`. |\n| `/add-dataverse` | Runs `pa app add data-source --connector dataverse --table ...` to generate typed TypeScript `*Model.ts` and `*Service.ts` CRUD clients for your existing lab Dataverse tables. |\n| `/list-connections`, `/add-datasource`, `/add-office365`, `/add-teams`, `/add-connector` | Discovers environment connections, wires dedicated M365 connectors (`office365`, `teams`) via inline connection resolution (`PA_INLINE_CONNECTIONS=yes`), and shows the generic `/add-connector` path (`shared_office365users`). |\n| `/add-workiq`, `/add-mcscopilot` | Adds **Work IQ Copilot MCP** (`shared_a365copilotchatmcp`) with a stateless-tolerant JSON-RPC `McpSession` wrapper, and optionally wires **Microsoft Copilot Studio** (`microsoftcopilotstudio`) to invoke your Section 8 agent. |\n| `/deploy` | Validates `npm run build` (blocking deploy on TypeScript errors) and pushes production bundles into `<YOUR_SOLUTION_NAME>` via `pa app push --solution-id <solution-guid>`. |\n| **Optional UI & Design Skills** *(Lab 5.6)* | Pick-any React/Vite polish prompts: Light/Dark theme toggle, click-to-filter Fleet Insights charts, slide-over Asset Inspector + CSV export, and an optional `impeccable` / `design-taste-frontend` visual craft pass. |"
+          "heading": "Skills in This Plugin (`code-apps-preview`)",
+          "body": "| Skill | What It Does | Common Use Cases |\n| --- | --- | --- |\n| `/create-code-app` | Scaffolds a React/Vite Power Apps Code App, links it to your environment (`power.config.json`), and pushes an initial hosted version. | Starting a full custom React app that runs inside Power Apps governance and Entra SSO. |\n| `/add-dataverse` | Connects your app to Dataverse tables and generates ready-to-use TypeScript data services. | Building rich custom grids, dashboards, and CRUD forms on top of live Dataverse tables. |\n| `/list-connections`, `/add-office365`, `/add-teams`, `/add-connector` | Finds existing M365 connections and wires Outlook, Teams, Office 365 Users, SharePoint, Excel, or custom connectors. | Sending dispatch emails, posting Teams escalations, or showing the signed-in user's profile badge. |\n| `/add-workiq`, `/add-mcscopilot` | Connects **Work IQ Copilot Search** (M365 emails/docs) and **Copilot Studio agents** directly into your React UI. | Adding an \"Ask Work IQ\" drawer for manuals/history or invoking a custom Copilot Studio agent. |\n| `/deploy` | Verifies a clean production build and pushes your app directly into your Power Platform solution. | Shipping tested UI changes to users with a single Power Apps play link. |"
         }
       ],
       "images": [
         {
-          "alt": "Contoso Equipment Portal — Live Dataverse KPI Bar, Filterable Equipment Assets Grid & Office 365 Profile Badge (Labs 5.2–5.3)",
-          "src": "images/sec05-code-app-equipment-assets-dashboard.png"
+          "alt": "Contoso Equipment Portal — Light-Mode Power Apps Code App with Live Dataverse KPIs, Fleet Insights Charts & Work IQ",
+          "src": "images/sec05-code-app-welcome-light.png"
         },
         {
           "alt": "Service Requests CRUD — Log New Service Requests Against Dataverse & Notify via Outlook or Teams (Labs 5.2–5.3)",
@@ -1325,20 +1301,20 @@ window.LABS_MANIFEST = {
       "slug": "06-copilot-managed-runtime",
       "title": "Section 6 · Copilot Managed Runtime (Managed Apps)",
       "readmeFile": "labs/06-copilot-managed-runtime/README.md",
-      "summary": "Build a companion **Technician Shift Workbench** Microsoft Managed App using the **`copilot-managed-runtime` plugin** and **`@microsoft/cmr-cli` (`ms`)** — exploring how Managed Apps differ from Power Apps Code Apps while connecting to the exact same lab Dataverse tables.",
-      "intro": "Build a companion **Technician Shift Workbench** Microsoft Managed App using\nthe **`copilot-managed-runtime` plugin** and **`@microsoft/cmr-cli` (`ms`)** —\nexploring how Managed Apps differ from Power Apps Code Apps while connecting to\nthe exact same lab Dataverse tables.",
+      "summary": "Build a local-first **Technician Shift Workbench** Microsoft Managed App using the **`copilot-managed-runtime` plugin** (`ms` CLI) — complete with built-in app state, organization connector checks, live Dataverse data, and instant share links.",
+      "intro": "Build a local-first **Technician Shift Workbench** Microsoft Managed App using the **`copilot-managed-runtime` plugin** (`ms` CLI) — complete with built-in app state, organization connector checks, live Dataverse data, and instant share links.",
       "introBlocks": [
         {
+          "heading": "Quick Facts",
+          "body": "- **Plugin:** `copilot-managed-runtime` *(`@microsoft/cmr-cli` / `ms` — requires Node.js 24.11+)*\n- **Time:** ~40 min\n- **Hosting Boundary:** Hosted in your personal developer environment (outside Dataverse solutions), while still connecting live to your lab Dataverse tables\n- **Standalone:** Yes — works completely standalone with built-in app state even if you skipped Section 1"
+        },
+        {
           "heading": "Managed Apps (`ms`) vs. Power Apps Code Apps (`pa`)",
-          "body": "| Dimension | Power Apps Code Apps (Section 5) | Copilot Managed Runtime (Section 6) |\n| --- | --- | --- |\n| CLI & Config | `@microsoft/power-apps-cli` (`pa`), `power.config.json` | `@microsoft/cmr-cli` (`ms`), `ms.config.json` |\n| Auth & Hosting | Power Platform environment via `pa app init` / `pa app push` | Personal developer environment via `ms auth login` / `ms app deploy` |\n| Local Dev Loop | `npm run dev` / `pa app push` | `ms app dev` + App Player (and `localGateway` for built-in state) |\n| Built-in App State | Uses Dataverse / external connectors | Optional built-in NoSQL `/state` + file attachments |\n| Dataverse Solution | **Yes** — push into a solution via `pa app push --solution-id <guid>` | **No** — app hosted outside Dataverse solutions; connects to existing tables via `/add-dataverse` |"
+          "body": "| Dimension | Power Apps Code Apps (Section 5) | Copilot Managed Runtime (Section 6) |\n| --- | --- | --- |\n| CLI & Hosting | `pa` CLI inside a Power Platform environment | `ms` CLI in your personal developer environment |\n| Built-in App State | Uses Dataverse or external connectors | Includes optional built-in NoSQL `/state` + file storage |\n| Dataverse Solution | **Yes** (`pa app push --solution-id <guid>`) | **No** — standalone app hosting; binds existing Dataverse tables |\n| Sharing | Power Platform app sharing | One-command JIT tenant share links (`ms app share-link`) |"
         },
         {
-          "heading": "Required Plugin & Prerequisites",
-          "body": "- `copilot-managed-runtime` *(from `microsoft/Copilot-Managed-Runtime` — requires Git with Credential Manager, **Node.js 24.11.0+**, and `@microsoft/cmr-cli` (`ms`))*\n- **Standalone capable:** works completely standalone with `/state` and M365 connectors even if you skipped Section 1!"
-        },
-        {
-          "heading": "Skills You'll Test in This Section",
-          "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `/create-app`, `/dev` | Validates Node `24.11.0+`, Git Credential Manager, and `@microsoft/cmr-cli` (`ms`), scaffolds a React/Vite Managed App (`ms app create`), and launches live local dev (`ms app dev` + App Player). |\n| `/state` | Checks `ms feature status --name state --json` while signed in, defines typed NoSQL collections via `ms project state`, generates TypeScript clients, and enables `copilotManagedRuntime({ devMode: 'localGateway' })`. |\n| `/list-connectors`, `/add-dataverse`, `/add-office365-users` | Inspects org DLP allow/block status, binds existing Dataverse tables (`shared_commondataserviceforapps`, table mode — never creates tables), and adds Office 365 Users action bindings. |\n| `/deploy`, `/play`, `/share`, `/share-link`, `/list-apps` | Syncs Git (`add`/`commit`/`push`), ships to cloud via `ms app deploy`, opens live URL (`ms app play`), inspects inventory, and manages JIT tenant share links (`create`, `list`, `revoke`). |"
+          "heading": "Skills in This Plugin (`copilot-managed-runtime`)",
+          "body": "| Skill | What It Does | Common Use Cases |\n| --- | --- | --- |\n| `/create-app`, `/dev` | Scaffolds a Managed App and runs the local App Player with instant live reload. | Going from idea to running React app with Microsoft auth in minutes. |\n| `/state` | Sets up built-in NoSQL app storage and local gateway testing with zero external database setup. | Saving shift checklists, personal notes, drafts, or lightweight app data right inside the app. |\n| `/list-connectors`, `/add-dataverse`, `/add-office365-users` | Checks which connectors your org's DLP policy allows, then wires existing Dataverse tables and M365 user profiles. | Connecting your Managed App to existing corporate Dataverse records and M365 identities. |\n| `/deploy`, `/play`, `/share`, `/share-link` | Syncs Git, deploys to the cloud, opens the live app, and creates or revokes shareable links for teammates. | Publishing internal tools and sharing them across your team in seconds. |"
         }
       ],
       "images": [],
@@ -1486,20 +1462,16 @@ window.LABS_MANIFEST = {
       "slug": "07-power-pages",
       "title": "Section 7 · Power Pages External Portal",
       "readmeFile": "labs/07-power-pages/README.md",
-      "summary": "Build an external-facing **Contoso Vendor & Service Portal** React SPA hosted on Power Pages and packaged inside your single solution `<YOUR_SOLUTION_NAME>` — exercising the full **`power-pages` plugin** lifecycle: design & scaffolding, least-privilege Web API & Table Permissions, deterministic permission grading, Cloud Flow & Generative AI Summarization integration, security review, deployment, activation, and automated Playwright verification.",
-      "intro": "Build an external-facing **Contoso Vendor & Service Portal** React SPA hosted on\nPower Pages and packaged inside your single solution `<YOUR_SOLUTION_NAME>` —\nexercising the full **`power-pages` plugin** lifecycle: design & scaffolding,\nleast-privilege Web API & Table Permissions, deterministic permission grading,\nCloud Flow & Generative AI Summarization integration, security review,\ndeployment, activation, and automated Playwright verification.",
+      "summary": "Build an external-facing **Contoso Vendor & Service Portal** inside `<YOUR_SOLUTION_NAME>` using the **`power-pages` plugin** — combining modern React web pages with strict role-based Dataverse security, Cloud Flows, AI summaries, and automated site testing.",
+      "intro": "Build an external-facing **Contoso Vendor & Service Portal** inside `<YOUR_SOLUTION_NAME>` using the **`power-pages` plugin** — combining modern React web pages with strict role-based Dataverse security, Cloud Flows, AI summaries, and automated site testing.",
       "introBlocks": [
         {
-          "heading": "Required Plugin & Prerequisites",
-          "body": "- `power-pages` *(from `microsoft/power-platform-skills` — requires Git, Node.js, .NET 10 SDK, PAC CLI > 2.10.0, Azure CLI)*\n- Power Pages website provisioning privileges in `<YOUR_ENV_ALIAS>`."
+          "heading": "Quick Facts",
+          "body": "- **Plugin:** `power-pages` *(from `microsoft/power-platform-skills`)*\n- **Time:** ~50 min\n- **What You'll Build:** Secure vendor/partner web portal with Web Roles, least-privilege Dataverse API, Cloud Flow trigger, and AI Data Summarization\n- **Standalone:** Yes — `/setup-datamodel` can create and seed the tables if you skipped Section 1"
         },
         {
-          "heading": "Standalone Option",
-          "body": "If you skipped Section 1, `/setup-datamodel` + `/add-sample-data` in the\n`power-pages` plugin can create and seed the Dataverse tables directly from\n`assets/sample-data/standalone-seed-schema.json`."
-        },
-        {
-          "heading": "Skills You'll Test in This Section",
-          "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `/create-site`, `/setup-solution` | Scaffolds a React SPA Power Pages site with live local preview (`scaffold-status.json`), visual Playwright critique, per-page git checkpoints, and links site metadata to your existing unmanaged solution. |\n| `/create-webroles`, `/integrate-webapi`, `/audit-permissions` | Configures least-privilege web roles, exact case-sensitive `Webapi/<table>/fields` (zero `*` wildcards), CSRF-safe client code, and generates a deterministic 1–5 scored HTML permission audit report (3 categories / 9 dimensions). |\n| `/add-cloud-flow`, `/add-ai-webapi` | Registers Power Automate flows (`adx_cloudflowconsumer`) with role-scoped CSRF triggers and integrates the preview Power Pages **Data Summarization API** (`Summarization/*` site settings). |\n| `/scan-code`, `/security-review`, `/deploy-site`, `/activate-site`, `/test-site` | Runs static security scanning, uploads & provisions the live portal via PAC CLI, and crawls pages + `/_api/` network responses with Playwright. |"
+          "heading": "Skills in This Plugin (`power-pages`)",
+          "body": "| Skill | What It Does | Common Use Cases |\n| --- | --- | --- |\n| `/create-site`, `/setup-solution` | Scaffolds a modern React Power Pages portal with live preview and packages it in your solution. | Launching customer, vendor, or partner portals without fighting legacy templates. |\n| `/create-webroles`, `/integrate-webapi`, `/audit-permissions` | Sets up role-based access, wires safe Dataverse Web API calls (exact fields only), and grades your security posture 1–5. | Making sure external users only see and edit the exact records they are allowed to touch. |\n| `/add-cloud-flow`, `/add-ai-webapi` | Connects secure Power Automate flows and built-in Power Pages **AI Data Summarization** right into portal pages. | Letting vendors trigger approval workflows or view instant AI summaries of open tickets. |\n| `/scan-code`, `/security-review`, `/deploy-site`, `/activate-site`, `/test-site` | Scans for security flaws, uploads and activates the live website, and runs automated browser tests. | Catching permission or XSS issues before publishing an external site to real users. |"
         }
       ],
       "images": [],
@@ -1648,20 +1620,16 @@ window.LABS_MANIFEST = {
       "slug": "08-copilot-studio",
       "title": "Section 8 · Copilot Studio: MCP-First Agent & Workflow Authoring",
       "readmeFile": "labs/08-copilot-studio/README.md",
-      "summary": "Build and test an AI **Contoso Equipment Desk Agent** and a companion **Agent Escalation Workflow** in your lab environment `<YOUR_ENV_ALIAS>` using the official **Copilot Studio MCP server** (`@microsoft/copilot-studio-mcp@latest`) installed by `danieag/power-platform-cmr-setup`.",
-      "intro": "Build and test an AI **Contoso Equipment Desk Agent** and a companion **Agent\nEscalation Workflow** in your lab environment `<YOUR_ENV_ALIAS>` using the\nofficial **Copilot Studio MCP server** (`@microsoft/copilot-studio-mcp@latest`)\ninstalled by `danieag/power-platform-cmr-setup`.",
+      "summary": "Create, test, and publish a cloud **Contoso Equipment Desk Agent** and an automated **Agent Workflow** directly through the official **Copilot Studio MCP server** — no local YAML cloning required.",
+      "intro": "Create, test, and publish a cloud **Contoso Equipment Desk Agent** and an automated **Agent Workflow** directly through the official **Copilot Studio MCP server** — no local YAML cloning required.",
       "introBlocks": [
         {
-          "heading": "MCP-First vs. Classic Local YAML",
-          "body": "- **This section uses the MCP-first cloud workflow** (`agent-authoring`,\n  `workflow-design`, `workflow-authoring`, `testing-and-credits`) — no local\n  `pac copilot clone` or `agent.mcs.yml` files are required!\n- If you are maintaining a classic YAML-cloned agent instead, use the separate\n  Copilot Studio YAML plugin (`Advisor` / `Author` / `Manage` / `Test`\n  sub-agents)."
+          "heading": "Quick Facts",
+          "body": "- **Surface:** `copilot-studio` MCP (`@microsoft/copilot-studio-mcp@latest`)\n- **Time:** ~30 min\n- **Workflow Style:** **MCP-first cloud authoring** — builds & saves drafts straight in your environment (no `pac copilot clone` needed)\n- **Standalone:** Yes — and publishing in Lab 8.3 also lets you connect your agent to the Section 5 Code App!"
         },
         {
-          "heading": "Required Setup",
-          "body": "- `@microsoft/copilot-studio-mcp@latest` registered via `danieag/power-platform-cmr-setup` (`MCP` stage) and linked to `<YOUR_ENV_ALIAS>` via `power-platform-router`.\n- **Standalone capable:** works completely standalone, and once published in Lab 8.3 it also unlocks `/add-mcscopilot` inside your Section 5 Power Apps Code App!"
-        },
-        {
-          "heading": "Skills You'll Test in This Section",
-          "body": "| Installed Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `agent-authoring` | Authors revision-protected saved Copilot Studio agent drafts directly in the cloud via Copilot Studio MCP (`discover_resources`, verified bindings, explicit publish gate) — no local `agent.mcs.yml` clone needed. |\n| `workflow-design`, `workflow-authoring` | Plans clean, reliable Copilot Studio workflows (steps, data coverage, AI usage, destination outputs) and saves validated workflow drafts with verified bindings. |\n| `testing-and-credits` | Previews draft agents, runs workflow tests, and reports real Copilot Credits capacity & consumption via `get_consumption` without assuming zero usage. |"
+          "heading": "Skills in This Server (`copilot-studio` MCP)",
+          "body": "| Skill | What It Does | Common Use Cases |\n| --- | --- | --- |\n| `agent-authoring` | Creates, configures, and publishes Copilot Studio AI agents directly in the cloud with verified knowledge & tools. | Standing up an internal helpdesk, IT/field support assistant, or equipment Q&A agent from plain English. |\n| `workflow-design` | Plans clean, reliable agent workflows before building — clarifying triggers, data sources, AI steps, and outputs. | Designing multi-step triage digests or escalation routines without over-complicating them. |\n| `workflow-authoring` | Validates and saves agent workflows directly into your Copilot Studio environment. | Turning a workflow plan into an executable, versioned agent flow. |\n| `testing-and-credits` | Tests draft agents & workflows before publishing and checks real **Copilot Credits** usage and remaining capacity. | Verifying agent answers and estimating real credit cost before rolling out to users. |"
         }
       ],
       "images": [],
@@ -1775,12 +1743,16 @@ window.LABS_MANIFEST = {
       "slug": "09-pro-dev-deep-dives",
       "title": "Section 9 · Pro-Dev & Preview Deep Dives",
       "readmeFile": "labs/09-pro-dev-deep-dives/README.md",
-      "summary": "Pick any standalone or connected specialist lab below to test Microsoft's pro-developer and preview Power Platform plugins — all contextualized around **Contoso Equipment & Service Hub** (and runnable in any order!).",
-      "intro": "Pick any standalone or connected specialist lab below to test Microsoft's\npro-developer and preview Power Platform plugins — all contextualized around\n**Contoso Equipment & Service Hub** (and runnable in any order!).",
+      "summary": "Pick any specialist deep-dive module below to explore Microsoft's pro-developer and preview Power Platform plugins — runnable in **any order**, all tied to **Contoso Equipment & Service Hub**.",
+      "intro": "Pick any specialist deep-dive module below to explore Microsoft's pro-developer and preview Power Platform plugins — runnable in **any order**, all tied to **Contoso Equipment & Service Hub**.",
       "introBlocks": [
         {
-          "heading": "Skills You'll Test in This Section",
-          "body": "| Plugin & Skill | What It Does Behind the Scenes |\n| --- | --- |\n| `pcf` (`/pcf`) | Runs `pcf-doctor.js`, scaffolds pinned React virtual PCF controls, enforces manifest/host/lint/unit-test/build quality gates, pushes via `pac pcf push` into your solution, and verifies form binding + where-used inventory. |\n| `mcp-apps` (`/generate-codeful-mcp-tool`, `/generate-mcp-app-ui`) | Verifies real Dataverse schema via PAC CLI, writes a self-contained ESM server tool (`runTool({ toolInput, dataApi })`) + JSON sidecar, and generates a CDN-free single-file HTML MCP App widget. |\n| `mobile-app` (`/create-mobile-app`, `/add-dataverse`, `/add-native`, `/setup-offline-profile`, `/preview-offline-scope`) | Builds Expo/React Native screens-first apps, generates release-matched native wrappers under `src/native/` (without mutating `app.config.js`), and designs/previews Dataverse Mobile Offline Profiles. |\n| `process-intelligence` (`/investigate-process`, `/analyze-*`, `/compare-cohorts`) | Runs rigorous read-only Process Mining evidence loops over performance, variants, drivers, and cohorts while separating observational support from causal proof. |"
+          "heading": "Quick Facts",
+          "body": "- **Plugins:** `pcf`, `mcp-apps`, `mobile-app` *(Private Preview)*, `process-intelligence`\n- **Time:** ~15–25 min per module *(pick only what interests you!)*\n- **Mode:** Independent pick-any modules — no need to run all four"
+        },
+        {
+          "heading": "Skills in These Specialist Plugins",
+          "body": "| Skill | What It Does | Common Use Cases |\n| --- | --- | --- |\n| `pcf` (`/pcf`) | Scaffolds, unit-tests, lints, and deploys custom React **Power Apps Component Framework** visual controls into your solution. | Turning a plain number column (like Condition Score) into a custom visual gauge on forms & grids. |\n| `mcp-apps` (`/generate-codeful-mcp-tool`, `/generate-mcp-app-ui`) | Builds a Dataverse-connected MCP tool plus a self-contained interactive HTML widget rendered inside AI chat. | Giving Copilot users live, clickable Dataverse cards directly inside their chat thread. |\n| `mobile-app` (`/create-mobile-app`, `/add-native`, `/setup-offline-profile`) | Builds Expo/React Native field apps with camera/QR scanning and Dataverse Mobile Offline sync profiles. | Field technicians inspecting equipment in basements or remote sites without cell signal. |\n| `process-intelligence` (`/investigate-process`, `/analyze-*`, `/compare-cohorts`) | Investigates Process Mining event logs to find bottlenecks, rework loops, and root-cause drivers. | Discovering why certain sites or equipment categories take twice as long to repair. |"
         }
       ],
       "images": [],
@@ -1927,16 +1899,16 @@ window.LABS_MANIFEST = {
       "slug": "10-alm-and-cleanup",
       "title": "Section 10 · ALM Solution Export, Unpack & Safe Cleanup",
       "readmeFile": "labs/10-alm-and-cleanup/README.md",
-      "summary": "Bring the entire **Contoso Equipment & Service Hub** journey full circle: audit every single component accumulated inside your one unmanaged solution (`<YOUR_SOLUTION_NAME>`), export both **unmanaged** and **managed** `.zip` packages, unpack the solution into clean source-controllable files via `dv-solution` / `pac solution unpack`, and review a safe, optional teardown checklist when you are ready to clean up your sandbox.",
-      "intro": "Bring the entire **Contoso Equipment & Service Hub** journey full circle:\naudit every single component accumulated inside your one unmanaged solution\n(`<YOUR_SOLUTION_NAME>`), export both **unmanaged** and **managed** `.zip`\npackages, unpack the solution into clean source-controllable files via\n`dv-solution` / `pac solution unpack`, and review a safe, optional teardown\nchecklist when you are ready to clean up your sandbox.",
+      "summary": "Wrap up your **Contoso Equipment & Service Hub** journey cleanly: audit everything inside `<YOUR_SOLUTION_NAME>`, export managed and unmanaged deployment packages, unpack them for Git source control, and optionally clean up your sandbox safely.",
+      "intro": "Wrap up your **Contoso Equipment & Service Hub** journey cleanly: audit everything inside `<YOUR_SOLUTION_NAME>`, export managed and unmanaged deployment packages, unpack them for Git source control, and optionally clean up your sandbox safely.",
       "introBlocks": [
         {
-          "heading": "Required Plugin / Tools",
-          "body": "- `dataverse` (`dv-solution`) and/or `pac` CLI (`pac solution export` / `pac solution unpack`)"
+          "heading": "Quick Facts",
+          "body": "- **Plugin / Tools:** `dataverse` (`dv-solution`), `pac` CLI, `scripts/Remove-LabSolution.ps1`\n- **Time:** ~15 min\n- **Safety Gate:** Every teardown starts with a read-only dry run and protects standard tables (`contact`) and shared resources"
         },
         {
-          "heading": "Skills You'll Test in This Section",
-          "body": "| Installed Skill / Tool | What It Does Behind the Scenes |\n| --- | --- |\n| `dataverse` (`dv-solution`) + `pac` | Audits all solution components in `<YOUR_SOLUTION_NAME>`, exports both unmanaged and managed `.zip` packages to `workspaces/alm-export/`, and unpacks source-control-ready XML via `pac solution unpack`. |\n| `scripts/Remove-LabSolution.ps1` + `copilot-managed-runtime` (`/delete-app`) | Runs a read-only dry-run audit first, then cleanly removes `<YOUR_SOLUTION_NAME>` and all eligible unmanaged components in reverse-dependency order (protecting `contact`, managed components, and shared connection references) only after explicit confirmation. |"
+          "heading": "Skills in This Section",
+          "body": "| Skill | What It Does | Common Use Cases |\n| --- | --- | --- |\n| `dv-solution` | Audits solution components, exports managed and unmanaged `.zip` packages, and checks deployment readiness. | Preparing a clean release package from Dev before promoting to Test or Production. |\n| `pac solution unpack` | Unpacks a solution `.zip` into human-readable files ready for Git diffs and pull requests. | Storing Power Platform solutions in GitHub/Azure DevOps for code review and CI/CD. |\n| `Remove-LabSolution.ps1` + `/delete-app` | Removes lab components in safe reverse-dependency order (and optionally removes your Section 6 Managed App). | Resetting a sandbox or trial environment cleanly after a workshop or demo. |"
         }
       ],
       "images": [],
