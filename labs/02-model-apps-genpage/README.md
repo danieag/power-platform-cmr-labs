@@ -13,6 +13,9 @@ finally custom **React 17 + Fluent UI v9 + D3.js Generative Pages** (`/genpage`)
 ![Service Request Form — Active 4-Stage Business Process Flow & Dynamic Equipment Health QuickView Card (Lab 2.2)](../../docs/images/sec02-form-bpf-and-quickview.png)
 ![Equipment Asset Form — Modern Command-Bar Button (Flag Needs Service) & Related Sub-Grid (Labs 2.1 & 2.3)](../../docs/images/sec02-form-command-bar-flag-service.png)
 ![Live Fleet Pulse — Dynamic HTML Web Resource Widget Querying Live Dataverse KPIs (Lab 2.3)](../../docs/images/sec02-html-widget-live-fleet-pulse.png)
+![Optional Lab 2.6 (Option 1) — Live MSN Weather Site Field Weather Card Inside Fleet Health & SLA Command Center](../../docs/images/sec02-lab26-weather-connector.png)
+![Optional Lab 2.6 (Options 2 & 4) — Embedded Record-Linked Asset Pulse Form Tab, Form Assist & Copilot Row Summary Card](../../docs/images/sec02-lab26-asset-pulse-tab-and-copilot-summary.png)
+![Optional Lab 2.6 (Option 3) — 420px Request Triage Side Pane Launched via Client API Command Button on Service Request](../../docs/images/sec02-lab26-triage-side-pane.png)
 
 ## Required Plugin
 
