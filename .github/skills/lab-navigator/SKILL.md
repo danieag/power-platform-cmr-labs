@@ -143,6 +143,7 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 | `2.3` | Core | `labs/02-model-apps-genpage/03-command-button-html-widget-and-branding.md` |
 | `2.4` | Core | `labs/02-model-apps-genpage/04-create-generative-page.md` |
 | `2.5` | Core | `labs/02-model-apps-genpage/05-edit-generative-page-data.md` |
+| `2.6` | Extended | `labs/02-model-apps-genpage/06-optional-genpage-connectors-navigation-and-ai.md` |
 | `3.1` | Core | `labs/03-power-automate/01-discover-environment-and-connectors.md` |
 | `3.2` | Core | `labs/03-power-automate/02-build-and-publish-escalation-flow.md` |
 | `3.3` | Core | `labs/03-power-automate/03-test-surgical-edit-and-backups.md` |
