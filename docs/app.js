@@ -1114,8 +1114,46 @@
       </nav>
     ` : "";
 
-    const renderCmrVisualForHeading = (heading) => {
-      if (/Inner Loop|Git/i.test(heading)) {
+    const renderGuideVisualForHeading = (secSlug, heading) => {
+      if (secSlug.startsWith("01-") && /Tooling|Fits Together/i.test(heading)) {
+        const layers = [
+          { tag: "MCP", title: "Dataverse MCP Server", desc: "Fast conversational discovery, `describe`, SQL `read_query`, and single-record ops" },
+          { tag: "CLI", title: "Dataverse CLI (`dataverse`) & PAC CLI (`pac`)", desc: "Authenticated API requests, solution export/import/unpack, and environment auth" },
+          { tag: "SDK", title: "Python SDK (`PowerPlatform-Dataverse-Client`)", desc: "Scripted schema/metadata CRUD, batch upserts, and reproducible automation" },
+          { tag: "API", title: "Dataverse OData Web API (`v9.2`) + FetchXML", desc: "Underlying REST layer for complex aggregates, Alternate Key PATCH, and FormXML" },
+        ];
+        return `
+          <div class="stack-diagram" aria-label="Dataverse Tooling Layers">
+            ${layers.map((l) => `
+              <div class="stack-layer">
+                <span class="stack-tag">${l.tag}</span>
+                <div class="stack-body">
+                  <strong>${formatInline(l.title)}</strong>
+                  <span>${formatInline(l.desc)}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>`;
+      }
+      if (secSlug.startsWith("05-") && /Local Preview|Inner Loop/i.test(heading)) {
+        const stages = [
+          { n: "1", t: "Baseline Push", cmd: "pa app push --solution-id", sub: "One-time scaffold into your solution" },
+          { n: "2", t: "Generate Types", cmd: "pa app add data-source", sub: "Strongly typed Dataverse & M365 clients" },
+          { n: "3", t: "Local Play", cmd: "npm run dev", sub: "Hot reload inside real Power Apps host" },
+          { n: "4", t: "Ship to Solution", cmd: "npm run build && pa app push", sub: "Updates hosted app inside your solution" },
+        ];
+        return `
+          <div class="flow-strip" aria-label="Power Apps Code Apps Inner Loop">
+            ${stages.map((s) => `
+              <div class="flow-step">
+                <div class="flow-step-head"><span class="flow-step-num">${s.n}</span><strong>${s.t}</strong></div>
+                <code class="flow-step-cmd">${s.cmd}</code>
+                <span class="flow-step-sub">${s.sub}</span>
+              </div>
+            `).join("")}
+          </div>`;
+      }
+      if (secSlug.startsWith("06-") && /Inner Loop|Git/i.test(heading)) {
         const stages = [
           { n: "1", t: "Local Dev", cmd: "ms app dev", sub: "Vite hot reload inside App Player" },
           { n: "2", t: "Git Push", cmd: "git push", sub: "Saves code + Secret Scan (live untouched)" },
@@ -1134,7 +1172,7 @@
             `).join("")}
           </div>`;
       }
-      if (/How It Fits Together|Architecture/i.test(heading)) {
+      if (secSlug.startsWith("06-") && /How It Fits Together|Architecture/i.test(heading)) {
         const layers = [
           { tag: "Layer 1", title: "Coding Agent + CMR Plugin", desc: "25 guided skills in Copilot / Claude Code" },
           { tag: "Layer 2", title: "Global `ms` CLI (`@microsoft/cmr-cli`)", desc: "Auth, scaffold, connectors, Git, preview, deploy & share" },
@@ -1167,7 +1205,7 @@
             <span>${formatInline(cleanHeading)}</span>
           </span>
         </h3>
-        ${renderCmrVisualForHeading(b.heading)}
+        ${renderGuideVisualForHeading(sec.slug, b.heading)}
         ${renderMarkdownBlock(interpolate(b.body))}
       </section>
     `;

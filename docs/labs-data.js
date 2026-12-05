@@ -159,7 +159,34 @@ window.LABS_MANIFEST = {
           "src": "images/sec01-dataverse-solution-tables.png"
         }
       ],
-      "knowledge": null,
+      "knowledge": {
+        "title": "Dataverse — Knowledge, Tooling & ALM Guide",
+        "file": "labs/01-dataverse/KNOWLEDGE.md",
+        "intro": "Dataverse is the **single relational source of truth** shared by every section of these labs. Spend 2 minutes scanning how the tools, solutions, and schema rules fit together — click **See details** whenever you want the deeper reference.",
+        "blocks": [
+          {
+            "heading": "1. How Dataverse Tooling Fits Together (MCP vs. CLI vs. Python vs. Web API)",
+            "body": "Microsoft's **`dataverse` plugin** (`dv-overview`, `dv-metadata`, `dv-data`, `dv-query`, `dv-security`, `dv-admin`, `dv-solution`) automatically picks the right surface for each job — you don't have to memorize commands, but knowing **why** the agent switches tools makes troubleshooting effortless.\n\n> [!TIP] Why You'll See Multiple Tools Working Together\n> - **Dataverse MCP** shines for fast conversational Q&A (`describe`, `read_query`, `search`) and quick record reads/writes.\n> - **Dataverse CLI (`dataverse`) / Python SDK / Direct Web API (`v9.2`)** own heavy schema metadata (tables, lookups, N:N, Alternate Keys, FormXML, Views), FetchXML aggregates, and repeatable bulk upserts.\n> - **PAC CLI (`pac`)** owns solution packaging (`pac solution export`, `import`, `unpack`, `pack`) and environment/auth management.\n\n<details>\n<summary>See more: Tool-by-Tool Capability & When Each One Runs</summary>\n\n| Surface | Best For | Limitations to Know |\n| --- | --- | --- |\n| **Dataverse MCP Server** | Natural-language Q&A (`read_query`), inspecting table schemas (`describe`), quick single/batch CRUD (`create_record`, `update_record`) | SQL `read_query` has no subqueries, `DISTINCT`, `HAVING`, `CASE`, or `DATEDIFF` — use FetchXML for complex analytics |\n| **Dataverse CLI (`dataverse`)** | Authenticated Web API calls (`dataverse api request`), table/column inspection, solution operations, running `Seed-SampleData.ps1` or `Remove-LabSolution.ps1` without Azure CLI | Best for single/scripted API calls; slower than cached Azure CLI tokens for 100+ sequential requests |\n| **Python SDK (`PowerPlatform-Dataverse-Client`)** | Complex schema builds (`dv-metadata`), multi-table CSV upserts (`dv-data`), structured metadata scripts | Requires Python + `az login` or Entra credentials |\n| **Direct OData Web API (`v9.2`)** | Alternate Key `PATCH` upserts, `ManyToMany` `$ref` associations, `EntityDefinitions` metadata edits, `PublishAllXml`, FormXML/ViewXML updates | Case-sensitive Lookup Navigation Property Names (`@odata.bind`); always query metadata first instead of guessing! |\n| **PAC CLI (`pac`)** | `pac auth`, `pac env list`, `pac solution export/import/unpack/pack`, PCF push | Not a data-query tool — pairs with Dataverse MCP/CLI/Web API |\n\n</details>"
+          },
+          {
+            "heading": "2. Solutions, Publishers & ALM (Unmanaged vs. Managed)",
+            "body": "Every custom table, column, choice, relationship, app, flow, and portal you build in this lab lives inside **one Unmanaged solution (`<YOUR_SOLUTION_NAME>`)** tied to **one custom Publisher** (prefix `<YOUR_PREFIX>_`).\n\n> [!IMPORTANT] Unmanaged in Dev → Managed in Test & Production\n> Always develop inside an **Unmanaged solution** in Dev so you can iterate freely, then export as **Managed** (`dv-solution` / `pac solution export --managed`) when promoting to Test or Production so downstream environments stay protected and cleanly uninstallable.\n\n> [!WARNING] Deleting an Unmanaged Solution Does NOT Delete Its Tables!\n> Deleting an *unmanaged* solution container only removes the folder/wrapper — every custom table, app, and flow stays behind in the Default solution. That's why **Lab 10.2** includes `scripts/Remove-LabSolution.ps1` to remove unmanaged objects safely in reverse-dependency order (while strictly protecting standard tables like `contact` and shared components!).\n\n<details>\n<summary>See more: Publishers, Prefixes & Clean Solution Portability</summary>\n\n- **Why a Custom Publisher Matters:** Never use the built-in `Default` solution or `new_` prefix for real work. Your Publisher stamps every custom table (`<YOUR_PREFIX>_equipmentasset`), column (`<YOUR_PREFIX>_conditionscore`), and Choice integer block cleanly so components never collide with other teams.\n- **Avoid Hidden `<MissingDependency>` Leaks:** When adding a standard table shell like `contact` into a solution (for our N:N `Authorized Operators` relationship), include only the metadata/subcomponents you actually need — unmanaged exports can otherwise pick up environment-specific dependencies from other installed apps.\n- **Source Control (`pac solution unpack`):** Unpacking a `.zip` solution splits monolithic `customizations.xml` into clean per-table and per-component files you can review in Git PRs (covered in **Lab 10.1**).\n\n</details>"
+          },
+          {
+            "heading": "3. Relational Schema & Dependency Tiers",
+            "body": "Our shared **Contoso Equipment & Service Hub** data model is created strictly **Parent → Child** so every Lookup column has a valid target table before it is created:\n\n1. **Tier 1 (Parent Tables):** `Asset Category` (`<YOUR_PREFIX>_assetcategory`) & `Site Location` (`<YOUR_PREFIX>_sitelocation`)\n2. **Tier 2 (Core Table):** `Equipment Asset` (`<YOUR_PREFIX>_equipmentasset`) → looks up `Asset Category` & `Site Location`, plus **N:N `Authorized Operators`** with standard `Contact`\n3. **Tier 3 (Transactional Table):** `Service Request` (`<YOUR_PREFIX>_servicerequest`) → looks up `Equipment Asset` & `Site Location`\n\n> [!TIP] Logical Names vs. Schema Names vs. EntitySet Names\n> In Dataverse APIs and codegen, **Logical Names** are always lowercase (`<YOUR_PREFIX>_equipmentasset`), **EntitySet Names** are pluralized (`<YOUR_PREFIX>_equipmentassets`), and **Lookup Navigation Properties** are case-sensitive! Always inspect live metadata before writing `@odata.bind` payloads."
+          },
+          {
+            "heading": "4. Alternate Keys & Idempotent Data Loading",
+            "body": "Instead of relying on random GUIDs (which create duplicates if you re-run an import!), Lab 1.2 defines **4 Alternate Keys** (`Category Code`, `Site Code`, `Asset Tag`, `Request Code`). Once an Alternate Key finishes background indexing (`Active`), any `PATCH` to `...assets(<YOUR_PREFIX>_assettag='EQ-1001')` cleanly **creates if missing or updates if existing**.\n\n> [!TIP] Three Ways to Load the 30 Demo Records\n> 1. **Agentic (`dv-data` — Lab 1.3):** Best for testing the Dataverse plugin end to end.\n> 2. **One-Command Script (`scripts/Seed-SampleData.ps1`):** Fastest idempotent upsert (also seeds 2 dedicated `@contoso.example` technician Contacts & N:N links!).\n> 3. **Manual Maker Portal Import:** Upload `assets/sample-data/ContosoEquipmentHub-SampleData.xlsx` or the 4 CSVs in `make.powerapps.com`.\n\n<details>\n<summary>See more: Wait for Alternate Keys to Become `Active`</summary>\n\nCreating an Alternate Key kicks off an asynchronous Dataverse SQL index job (`Pending` → `InProgress` → `Active`). Attempting an Alternate Key upsert while the key is still `Pending` fails — wait ~30–60 seconds and verify `EntityKeyIndexStatus = Active` before running Lab 1.3 or `Seed-SampleData.ps1`.\n\n</details>"
+          },
+          {
+            "heading": "5. Queries, Security Roles & Governance (`dv-query`, `dv-security`, `dv-admin`)",
+            "body": "- **Dataverse SQL (`read_query` via MCP):** Fast for straightforward `SELECT`, `WHERE`, `JOIN`, `GROUP BY`, `COUNT`/`SUM`/`AVG`.\n- **FetchXML (`dv-query`):** Use whenever you need linked-entity outer joins, date rollups, N:N queries, or advanced aggregations not supported by Dataverse SQL.\n- **Table-Scoped Security (`dv-security`):** Every user (and every Power App, Code App, or CMR App) inherits permissions from Dataverse **Security Roles** scoped by Business Unit (User, Business Unit, Parent:Child, or Organization). See **Optional Lab 1.5** to build least-privilege `Field Technician` vs. `Equipment Manager` roles and turn on table-level auditing (`dv-admin`)."
+          }
+        ],
+        "images": []
+      },
       "track": "Core",
       "chapters": [
         {
@@ -404,7 +431,34 @@ window.LABS_MANIFEST = {
           "src": "images/sec02-lab26-triage-side-pane.png"
         }
       ],
-      "knowledge": null,
+      "knowledge": {
+        "title": "Model-Driven Apps & Generative Pages — Knowledge & Architecture Guide",
+        "file": "labs/02-model-apps-genpage/KNOWLEDGE.md",
+        "intro": "Section 2 combines classic metadata-driven **Model-Driven Apps** (`/app-builder`) with custom **React + Fluent UI Generative Pages** (`/genpage`). Spend 2 minutes scanning how the two engines work together — expand **See details** whenever you want the technical deep dive.",
+        "blocks": [
+          {
+            "heading": "1. Two Engines in One Plugin (`/app-builder` vs. `/genpage`)",
+            "body": "| Engine | Owns | Under the Hood |\n| --- | --- | --- |\n| **`/app-builder`** (Labs 2.1–2.3 & 2.6 Opt 4) | App shell, sitemap navigation, Main/QuickView forms, views, charts, Business Process Flows, command buttons, HTML web resources, app theme, security roles, AI summaries | Declarative `app-spec.json` compiled & published via `build-model-app.js` |\n| **`/genpage`** (Labs 2.4–2.5 & 2.6 Opts 1–3) | Custom interactive **React 17 + Fluent UI v9 + D3.js** pages with live Dataverse CRUD and external connectors | Scaffolds TypeScript (`RuntimeTypes.ts`), builds `.tsx`, and deploys into your solution (`uxagentproject`) |\n\n> [!TIP] Best of Both Worlds\n> Let `/app-builder` generate your reliable CRUD forms, views, process bar, and navigation in minutes — then drop `/genpage` pages wherever users need executive KPIs, visual watchlists, external connectors (MSN Weather), or slide-out triage drawers!"
+          },
+          {
+            "heading": "2. Fast, Safe Iterative Editing (`download-model-app.js` & `--changed-only`)",
+            "body": "Every non-page `/app-builder --apply` runs a full app-shell + sitemap + `PublishXml` cycle (~3.5 minutes). Two habits keep Section 2 fast and safe:\n\n> [!IMPORTANT] Always Pull a Fresh Spec Before Editing an Existing App\n> Whenever you run `/app-builder` again *after* adding Generative Pages or command buttons (like in Lab 2.6 Options 3 & 4), always start with **`download-model-app.js`** into a fresh folder — reusing an older `app-spec.json` will try to remove your live Generative Pages!\n\n> [!TIP] Batch Non-Page Edits; Fast-Path `.tsx` Page Edits\n> Grouping QuickView + BPF into one deploy (Lab 2.2) and Command Button + HTML Widget + Theme into one deploy (Lab 2.3) cuts deploy time in half. Editing a Generative Page's `.tsx` code takes the much faster `--changed-only` path."
+          },
+          {
+            "heading": "3. Extending Forms: QuickView Cards, BPFs, Command Buttons & HTML Widgets",
+            "body": "- **QuickView Form Card (Lab 2.2):** Displays live read-only columns from a parent lookup record (e.g., Equipment Asset Condition Score & Warranty) right inside the Service Request form — zero custom code!\n- **Business Process Flow (Lab 2.2):** Adds the guided 4-stage chevron bar across the top of Service Request (`Log → Triage → Repair → Verify`) backed by its own process table (`<prefix>_contososervicelifecycle`).\n- **Modern Command Bar Button + JS Web Resource (Lab 2.3):** Adds one-click actions (e.g., *Flag Needs Service*) directly to the form toolbar.\n- **Dynamic HTML Web Resource (Lab 2.3):** Mounts a lightweight standalone HTML/JS page (`$webresource:<prefix>_fleet_pulse.html`) straight into the sitemap querying live Dataverse KPIs.\n\n<details>\n<summary>See more: Embedding a Generative Page Inside a Form Tab (Lab 2.6 Option 2)</summary>\n\nBecause `/app-builder`'s `forms[].genPages` automation is currently gated, Lab 2.6 Option 2 shows the exact native pattern that works today:\n1. Deploy a compact form-only Generative Page solution-only (`--solution <YOUR_SOLUTION_NAME>`, omitting `--add-to-sitemap`) reading `pageInput.recordId` & `pageInput.entityName`.\n2. Embed it on a single-component form tab via `MscrmControls.UxAgentControl` (`classid {F9A8A302-114E-466A-B582-6771B2AE0D92}`, static `RefId = <pageId>`) through `dv-metadata` — or click **+ Component → Generative page** in Maker Portal!\n\n</details>"
+          },
+          {
+            "heading": "4. Generative Pages: Data, External Connectors & Client API Side Panes",
+            "body": "Generative Pages aren't isolated static dashboards — they participate directly in Model-Driven App navigation and external connectors:\n\n- **Verified Schema (`RuntimeTypes.ts`):** `/genpage` inspects live Dataverse metadata before generating TSX so column logical names and Choice numbers never mismatch.\n- **External Connectors (`genpage-connector-builder`):** Binds Power Platform connectors (like **MSN Weather** in Lab 2.6 Option 1) via a Dataverse connection reference recorded in `connectors.json`.\n- **Client API Side Panes (`Xrm.Navigation.navigateTo`):** Open any Generative Page in a right-hand 420px drawer from a form command button (`pageType: \"generative\"`, `target: 2, position: 2`), return data via `setPageOutput({ updated: true })`, and automatically refresh the parent form on close!\n\n<details>\n<summary>See more: Custom APIs & Built-In Functions Note</summary>\n\n`/genpage` also supports Dataverse Custom APIs via `actions.json`, though built-in `dataverse-operations` (`WhoAmI`, `RetrieveVersion`) ship Off by default — Labs 2.4–2.5 omit them intentionally so creation stays fast and clean.\n\n</details>"
+          },
+          {
+            "heading": "5. Built-In App AI Features (`ai-preflight.js`)",
+            "body": "Before enabling **Form Fill Assist**, **Natural-Language Grid Search**, **NL Charts**, or tailored **Copilot Row Summaries** (Insight Cards on your forms), `/app-builder` runs read-only **`ai-preflight.js`** to check which AI toggles are turned on in Power Platform Admin Center — skipping disabled toggles gracefully instead of breaking deployment."
+          }
+        ],
+        "images": []
+      },
       "track": "Core",
       "chapters": [
         {
@@ -1051,7 +1105,34 @@ window.LABS_MANIFEST = {
           "src": "images/sec05-lab56-asset-inspector-drawer.png"
         }
       ],
-      "knowledge": null,
+      "knowledge": {
+        "title": "Power Apps Code Apps — Knowledge & Architecture Guide",
+        "file": "labs/05-code-apps/KNOWLEDGE.md",
+        "intro": "Power Apps Code Apps let you write standard **React + Vite + TypeScript** apps while hosting them natively inside Power Apps with Entra SSO, connector governance, and **full Dataverse solution packaging**. Spend 2 minutes scanning how the loop works before Lab 5.1.",
+        "blocks": [
+          {
+            "heading": "1. Power Apps Code Apps (`pa`) vs. CMR Apps (`ms`)",
+            "body": "| Dimension | Power Apps Code Apps (`pa` · Section 5) | CMR Apps (`ms` · Section 6) |\n| --- | --- | --- |\n| **CLI & Config** | Project-local `pa` (`@microsoft/power-apps-cli@^1.3.0`) · `power.config.json` | Global `ms` (`@microsoft/cmr-cli`) · `ms.config.json` |\n| **Hosting** | Power Apps (`apps.powerapps.com`) | Copilot Managed Runtime (`play.managedapps.cloud.microsoft`) |\n| **Dataverse Solution** | **Yes!** `pa app push --solution-id <solution-guid>` adds the app straight into `<YOUR_SOLUTION_NAME>` | **No** — Git-native app outside solutions (connects to Dataverse cross-environment) |\n| **Generated Code** | `src/generated/models/` & `src/generated/services/` | `generated/` |\n\n> [!IMPORTANT] Always Pass `--solution-id <solution-guid>`\n> `pa app push --solution-id` expects your solution's Dataverse **GUID (`solutionid`)**, not its string name. Omitting it drops your Code App into your Default/preferred solution instead of `<YOUR_SOLUTION_NAME>`!"
+          },
+          {
+            "heading": "2. Instant Local Preview Loop (`@microsoft/power-apps-vite`)",
+            "body": "You don't need to re-push to Power Apps on every UI edit! The Vite template ships **`@microsoft/power-apps-vite`** (`powerApps()` in `vite.config.ts`). Running **`npm run dev`** prints a clickable **`Local Play:` URL** that renders your local Vite server **inside the real Power Apps host** with hot reload and live Dataverse/M365 data.\n\n> [!WARNING] Open the `Local Play:` URL — Not Bare `http://localhost:5173/`\n> Bare `localhost:5173` runs outside the Power Apps SDK host, so Dataverse and connector auth won't work. Always open the full **`https://apps.powerapps.com/play/e/<envId>/a/local?_localAppUrl=...`** link in your signed-in tenant browser profile!\n\n<details>\n<summary>See more: Why the Hosted App Shows the Blank Vite Starter Until Lab 5.5</summary>\n\n- **Lab 5.1** pushes the blank template once to verify hosting and attach the Code App to `<YOUR_SOLUTION_NAME>`.\n- **Labs 5.2–5.4** iterate rapidly locally via **`npm run dev` → `Local Play:`** (auto-restarting whenever `power.config.json` gains a new connector) without overwriting the hosted app with half-finished code.\n- **Lab 5.5 (`/deploy`)** runs a strict `npm run build` check and pushes the complete app to the hosted URL inside `<YOUR_SOLUTION_NAME>`.\n\n</details>"
+          },
+          {
+            "heading": "3. Typed Dataverse & M365 Connectors (`src/generated/`)",
+            "body": "Running `pa app add data-source` introspects live schemas and generates strongly typed `*Model.ts` and `*Service.ts` clients under `src/generated/` — never call Dataverse or M365 APIs with raw `fetch()`.\n\n> [!TIP] Dedicated Skills vs. Generic Fallback\n> `code-apps-preview` provides dedicated skills for **Dataverse** (`/add-dataverse`), **Outlook** (`/add-office365`), **Teams** (`/add-teams`), **SharePoint**, **Excel**, **OneDrive**, and **Azure DevOps** — and falls back seamlessly to **`/add-connector`** (or `/add-datasource`) for any other connector like `shared_office365users`!\n\n<details>\n<summary>See more: Critical Dataverse & Connection Details</summary>\n\n- **Project-local CLI `1.3.0+` (`PA_INLINE_CONNECTIONS=yes`):** Automatically discovers existing environment connections (`/list-connections`) and asks permission before creating new SSO connections.\n- **Inspect generated models first:** Dataverse Choice fields use generated numeric enums, and Lookup writes use `@odata.bind` properties — inspecting `src/generated/models/` avoids guesswork.\n- **Strict TypeScript (`TS6133`):** `/deploy` blocks pushing if any unused import or TypeScript error exists in `npm run build`.\n\n</details>"
+          },
+          {
+            "heading": "4. AI & Agent Integration (`/add-workiq` & `/add-mcscopilot`)",
+            "body": "- **Work IQ Copilot Search (`/add-workiq`):** Connects `shared_a365copilotchatmcp` using the skill's stateless-tolerant JSON-RPC **`McpSession`** wrapper (omits `Mcp-Session-Id` on `initialize`, sequences request IDs, and auto-retries on `-32001 Session not found`).\n- **Copilot Studio (`/add-mcscopilot`):** Connects `microsoftcopilotstudio` so your Code App can invoke a published Copilot Studio agent directly (such as your **Section 8 Equipment Desk Agent**)."
+          },
+          {
+            "heading": "5. Unlimited Frontend Craft (Optional Lab 5.6)",
+            "body": "Because everything outside `src/generated/` is standard React, TypeScript, and CSS, you can layer on **Light/Dark themes**, **click-to-filter SVG charts**, **slide-over drawers**, **browser CSV export**, or design skills like **`impeccable`** — previewing every tweak live via `Local Play:` without ever risking your Dataverse or M365 data bindings!"
+          }
+        ],
+        "images": []
+      },
       "track": "Core",
       "chapters": [
         {
@@ -1746,7 +1827,34 @@ window.LABS_MANIFEST = {
         }
       ],
       "images": [],
-      "knowledge": null,
+      "knowledge": {
+        "title": "Power Pages — Knowledge & Security Guide",
+        "file": "labs/07-power-pages/KNOWLEDGE.md",
+        "intro": "Power Pages builds **external-facing websites** (for vendors, partners, or customers) directly on top of Dataverse. Because external users aren't internal employees, **explicit role security and field-level Web API controls** are the heart of every chapter in Section 7.",
+        "blocks": [
+          {
+            "heading": "1. Modern React SPA Portals in Your Solution",
+            "body": "Instead of legacy Liquid templates, the **`power-pages` plugin** (`/create-site` + `/setup-solution`) scaffolds a modern **React + Vite Single Page Application** packaged cleanly inside `<YOUR_SOLUTION_NAME>` alongside your tables, Model-Driven App, Flows, Canvas App, and Code App.\n\n> [!TIP] One Source of Truth — Internal + External\n> A vendor submitting a service request on your Power Pages portal writes straight into `<YOUR_PREFIX>_servicerequest` — appearing instantaneously in your internal Operations Console (Section 2), Code App (Section 5), and CMR App (Section 6)!"
+          },
+          {
+            "heading": "2. External Security Model: Web Roles & Table Permissions (1–5 Grading)",
+            "body": "Power Pages **blocks all Dataverse access by default** until you explicitly grant it through two linked layers:\n- **Web Roles (`/create-webroles`):** Named personas (e.g., *Anonymous Users*, *Authenticated Users*, or custom *Verified Vendors*).\n- **Table Permissions (`table-permissions-architect`):** Scoped CRUD grants (**Global**, **Contact**, **Account**, or **Parent**) assigned to specific Web Roles.\n\n> [!IMPORTANT] Deterministic 1–5 Security Grading (`/audit-permissions`)\n> Never guess whether your external portal leaks data! Lab 7.2 runs `/audit-permissions`, which deterministically grades your Table Permissions and Web API configuration on a **1–5 scale** and flags over-broad scopes (like Anonymous write/delete or Global read on private tables) before launch.\n\n<details>\n<summary>See more: Choosing the Right Table Permission Scope</summary>\n\n| Scope | What External Users Can See | Typical Lab Example |\n| --- | --- | --- |\n| **Global** | Every record in the table | Public read-only catalog (`Asset Category`, `Site Location`) |\n| **Contact** | Only records linked to the signed-in user's `Contact` | Vendor viewing only their own submitted `Service Requests` |\n| **Account** | Only records linked to the user's parent company `Account` | B2B partner portal sharing requests across one vendor org |\n| **Parent** | Inherits access from a parent Table Permission relationship | Child records linked to an already-authorized parent record |\n\n</details>"
+          },
+          {
+            "heading": "3. Least-Privilege Dataverse Web API & CSRF Protection",
+            "body": "Exposing a table to your React frontend requires **two explicit site settings** (configured safely by `webapi-settings-architect`):\n- `Webapi/<table>/enabled = true`\n- `Webapi/<table>/fields = <exact,case-sensitive,logical,names>`\n\n> [!WARNING] Never Use Wildcard `*` in `Webapi/<table>/fields`\n> Exposing `*` leaks internal/audit/cost columns to external browsers. Always list only the exact lowercase Dataverse LogicalNames your UI needs — and always include the `/_layout/tokenhtml` CSRF anti-forgery token header on `POST`/`PATCH`/`DELETE` calls (handled automatically by the `webapi-integration` API client)."
+          },
+          {
+            "heading": "4. Cloud Flows & Generative AI Data Summarization",
+            "body": "- **Power Pages Cloud Flows (`/add-cloud-flow`):** Securely invoke server-side Power Automate flows (such as your Section 3 escalation flow) from portal actions without exposing flow URLs or secrets to the browser.\n- **Generative AI Data Summarization (`/add-ai-webapi`):** Wire Power Pages' built-in `/_api/summarization/data/v1.0/<entitySet>(<id>)` endpoint backed by maker-defined prompt site settings (`Summarization/Data/Enable`, `Summarization/prompt/<identifier>`) so vendors or technicians get instant AI summaries right on record pages."
+          },
+          {
+            "heading": "5. Pre-Launch Security & Runtime Verification Pipeline",
+            "body": "Before activating any external portal, Section 7 runs the full production hardening sequence:\n1. **`/scan-code` & `/security-review`** — static checks for XSS, leaked secrets, and missing CSRF/permission guards.\n2. **`/deploy-site` & `/activate-site`** — uploads site YAML/assets into `<YOUR_SOLUTION_NAME>` and brings the portal live.\n3. **`/test-site`** — automated Playwright runtime verification against the live site!"
+          }
+        ],
+        "images": []
+      },
       "track": "Extended",
       "chapters": [
         {
@@ -1905,7 +2013,30 @@ window.LABS_MANIFEST = {
         }
       ],
       "images": [],
-      "knowledge": null,
+      "knowledge": {
+        "title": "Copilot Studio — Knowledge & Authoring Guide",
+        "file": "labs/08-copilot-studio/KNOWLEDGE.md",
+        "intro": "Copilot Studio supports **three distinct AI-assisted authoring families** today. Spend 2 minutes understanding when to use each one — plus how drafts, workflows, and Copilot Credits work — before running Section 8.",
+        "blocks": [
+          {
+            "heading": "1. Three Copilot Studio Authoring Families Compared",
+            "body": "| Authoring Path | Where Used in These Labs | How It Works | Best For |\n| --- | --- | --- | --- |\n| **MCP-First Cloud Authoring** (`@microsoft/copilot-studio-mcp`) | **Section 8** *(Labs 8.1–8.3)* | Authors agents & workflows directly in the cloud via MCP — **zero local YAML cloning required** | Fastest cloud iteration, natural-language agent & workflow creation, instant draft preview & credit checks |\n| **`msagent` CLI (Ignite Preview)** (`Microsoft.Agents.Hosting.Cli`) | **Section 6** *(Optional Lab 6.9)* | Local Git-backed YAML/JSON files, PR diffs, CSV/generated evaluations, named `dev` → `test` → `prod` deployments | Engineering teams wanting full Git SDLC, regression test sets, and multi-environment promotion |\n| **Classic Local YAML Plugin** (`agent.mcs.yml` + Manage/Advisor/Author/Test) | Legacy / existing cloned agents | Clones an existing cloud agent locally (`agent.mcs.yml`), edits YAML, pushes back, and tests via DirectLine/Kit | Maintaining existing classic-YAML repositories or migrating legacy topic trees |\n\n> [!TIP] Why Section 8 Starts MCP-First\n> MCP-first authoring lets you go from plain English to a grounded cloud **Equipment Desk Agent** + **Agent Workflow** in minutes with zero local file drift — and you can combine it anytime with **`msagent` (Lab 6.9)** when you want Git-based multi-environment ALM!"
+          },
+          {
+            "heading": "2. Conversational Agents vs. Agent Workflows",
+            "body": "- **Agents (`agent-authoring` — Lab 8.1):** Open-ended conversational assistants combining system instructions, grounded knowledge sources (Dataverse, SharePoint, web), and callable tools/connectors.\n- **Agent Workflows (`workflow-design` → `workflow-authoring` — Lab 8.2):** Deterministic, repeatable multi-step routines (like a scheduled triage digest or structured escalation pipeline) where you design triggers, inputs, AI steps, and outputs upfront before authoring.\n\n> [!IMPORTANT] Always Plan Workflows Before Authoring\n> Running `workflow-design` before `workflow-authoring` validates triggers, data sources, and connector references upfront so your saved workflow compiles cleanly on the first pass."
+          },
+          {
+            "heading": "3. Draft Preview, Evaluations & Explicit Publishing Gate",
+            "body": "Editing an agent via MCP saves changes to a **cloud draft** — live users are unaffected until you explicitly publish!\n- Use **`testing-and-credits` (Lab 8.3)** to run preview conversations and verify grounded responses against your draft *before* publishing.\n- Once verified and published, your **Equipment Desk Agent** can also be invoked directly from your **Section 5 Code App** (`/add-mcscopilot`) and **Section 6 CMR App** (Lab 6.7)!"
+          },
+          {
+            "heading": "4. Copilot Credits & Harness Nuances",
+            "body": "- **Live Consumption Visibility (`get_consumption`):** Before rolling an agent out to a team, inspect real Copilot Credits usage and remaining environment capacity directly through the MCP server.\n- **Standard vs. Agentic Harness Note:** When calling a published Copilot Studio agent from external apps via the `microsoftcopilotstudio` connector (`ExecuteCopilotAsyncV2`), **standard-harness** agents work out of the box *(new Agentic Runtime / GitHub Copilot harness invocation is currently internal-only per `microsoft/Copilot-Managed-Runtime#16`)*.\n\n<details>\n<summary>See more: Expanding Section 8 Later</summary>\n\nSection 8 is structured so additional optional deep-dive chapters (advanced knowledge grounding, MCP tool bindings, autonomous triggers, multi-agent orchestration, channel publishing to Teams/M365 Copilot, and evaluation suites) can plug straight in right after Lab 8.3!\n\n</details>"
+          }
+        ],
+        "images": []
+      },
       "track": "Extended",
       "chapters": [
         {
