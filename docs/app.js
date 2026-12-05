@@ -1311,6 +1311,62 @@
     renderNav();
   }
 
+  function renderCmrGitLifecycleVisual() {
+    const stages = [
+      { n: "1", t: "Sign In", cmd: "ms auth login", sub: "One-time Entra ID login" },
+      { n: "2", t: "Create / Init", cmd: "ms app create | init", sub: "New app or onboard existing" },
+      { n: "3", t: "Local Dev", cmd: "ms app dev", sub: "Vite HMR + Local Play URL" },
+      { n: "4", t: "Push Branch", cmd: "git push", sub: "Secret Scan · live untouched" },
+      { n: "5", t: "Cloud Preview", cmd: "ms app play --mode preview", sub: "On-demand branch build" },
+      { n: "6", t: "Deploy Live", cmd: "ms app deploy", sub: "Stable governed Live URL" },
+    ];
+    return `
+      <div class="cmr-lifecycle-visual" aria-label="CMR End-to-End Lifecycle and Git Rollback Diagram">
+        <div class="flow-strip">
+          ${stages.map((s) => `
+            <div class="flow-step">
+              <div class="flow-step-head"><span class="flow-step-num">${s.n}</span><strong>${s.t}</strong></div>
+              <code class="flow-step-cmd">${s.cmd}</code>
+              <span class="flow-step-sub">${s.sub}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="git-branch-box">
+          <div class="git-branch-title">How Git Branching, Cloud Preview &amp; Instant Short-SHA Rollback Work Together</div>
+          <svg class="git-branch-svg" viewBox="0 0 760 158" role="img" aria-label="Git main branch with V1_SHA and V2_SHA commits, feature branch feat/shift-banner-v2 for cloud preview, and instant rollback arrow back to V1_SHA">
+            <!-- main track -->
+            <text x="14" y="46" class="gb-lane-label">main</text>
+            <line x1="92" y1="42" x2="640" y2="42" class="gb-line-main" />
+            <!-- feature branch track -->
+            <text x="14" y="106" class="gb-lane-label gb-lane-feat">feat/v2</text>
+            <path d="M 210 42 C 236 42, 236 102, 266 102 L 424 102 C 454 102, 454 42, 480 42" class="gb-line-feat" fill="none" />
+            <!-- V1 commit -->
+            <circle cx="150" cy="42" r="9" class="gb-node-v1" />
+            <text x="150" y="23" text-anchor="middle" class="gb-commit-lbl">V1_SHA</text>
+            <text x="150" y="65" text-anchor="middle" class="gb-sub-lbl">Live v1</text>
+            <!-- branch commit -->
+            <circle cx="345" cy="102" r="9" class="gb-node-feat" />
+            <text x="345" y="128" text-anchor="middle" class="gb-commit-lbl gb-feat-txt">Push → Cloud Preview URL</text>
+            <text x="345" y="143" text-anchor="middle" class="gb-sub-lbl">ms app play --mode preview --branch feat/shift-banner-v2</text>
+            <!-- V2 merged commit -->
+            <circle cx="520" cy="42" r="9" class="gb-node-v2" />
+            <text x="520" y="23" text-anchor="middle" class="gb-commit-lbl">V2_SHA</text>
+            <text x="520" y="65" text-anchor="middle" class="gb-sub-lbl">Live v2 (merged)</text>
+            <!-- Rollback arc -->
+            <path d="M 520 53 C 460 88, 220 88, 158 51" class="gb-line-rollback" fill="none" stroke-dasharray="5 4" />
+            <polygon points="150,48 162,48 158,57" class="gb-arrow-rollback" />
+            <rect x="242" y="61" width="194" height="20" rx="10" class="gb-pill-bg" />
+            <text x="339" y="75" text-anchor="middle" class="gb-rollback-txt">Rollback: --commit V1_SHA</text>
+            <!-- Live pointer callout -->
+            <rect x="646" y="24" width="104" height="36" rx="8" class="gb-live-box" />
+            <text x="698" y="40" text-anchor="middle" class="gb-live-title">LIVE URL</text>
+            <text x="698" y="53" text-anchor="middle" class="gb-live-sub">Explicit deploy only</text>
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
   function renderChapter() {
     if (state.activeId === "welcome") {
       renderWelcomeView();
@@ -1388,6 +1444,16 @@
       <p class="skills-line"><strong>Skills:</strong> ${formatInline(ch.skills)}</p>
 
       ${ch.goal ? `<section class="card prose"><h3>Goal</h3>${renderMarkdownBlock(interpolate(ch.goal))}</section>` : ""}
+      ${ch.lifecycle ? `
+        <section class="card prose">
+          <h3>
+            <span>Lifecycle Diagram &amp; Command Reference</span>
+            <span class="badge accent">Create/Init → Dev → Branch &amp; Preview → Deploy ↔ Rollback</span>
+          </h3>
+          ${ch.id === "6.3" ? renderCmrGitLifecycleVisual() : ""}
+          ${renderMarkdownBlock(interpolate(ch.lifecycle))}
+        </section>
+      ` : ""}
       ${ch.prereq ? `<section class="card prose"><h3>Prerequisites</h3>${renderMarkdownBlock(interpolate(ch.prereq))}</section>` : ""}
       ${ch.howItWorks ? `<section class="card prose"><h3>How It Works (Step-by-Step &amp; Skills Breakdown)</h3>${renderMarkdownBlock(interpolate(ch.howItWorks))}</section>` : ""}
       ${Array.isArray(ch.previewImages) && ch.previewImages.length ? renderGallerySection(ch.previewImages, "Visual Preview — Live Progression") : ""}

@@ -218,6 +218,8 @@ foreach ($secDir in $sectionDirs) {
         }
 
         $goal = Get-SectionContent -Markdown $raw -Heading 'Goal'
+        $lifecycleRaw = Get-SectionContent -Markdown $raw -Heading 'Lifecycle Diagram & Command Reference'
+        $lifecycle = ([regex]::Replace($lifecycleRaw, '(?ms)```mermaid\r?\n.*?\r?\n```', '')).Trim()
         $howItWorks = Get-SectionContent -Markdown $raw -Heading 'How It Works (Step-by-Step & Skills Breakdown)'
         $prereq = Get-SectionContent -Markdown $raw -Heading 'Prerequisites'
         $studioPrepRaw = Get-SectionContent -Markdown $raw -Heading 'One-Time Studio Prep (Before Running the Prompt)'
@@ -264,6 +266,7 @@ foreach ($secDir in $sectionDirs) {
             mode           = if ($modeMatch.Success) { $modeMatch.Groups[1].Value.Trim() } else { "" }
             skills         = if ($skillsMatch.Success) { $skillsMatch.Groups[1].Value.Trim() } else { "" }
             goal           = $goal
+            lifecycle      = $lifecycle
             howItWorks     = $howItWorks
             prereq           = $prereq
             studioPrep       = $studioPrep
