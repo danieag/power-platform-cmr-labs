@@ -152,7 +152,7 @@ flowchart TB
 
 | Section | Chapters | Time | Plugin / Skills Tested | Start |
 | --- | --- | --- | --- | --- |
-| **6 · Copilot Managed Runtime (Managed Apps)** | 9 *(Guide + 5 core + 4 opt.)* | ~55 min+ | `copilot-managed-runtime` (all 25 skills: `/create-app`, `/init-app`, `/add-dataverse`, `/add-backend` Fabric BaaS, `/state`, `/play`, `/deploy`, `/share`, `/share-link`, `/troubleshoot`, `/delete-app`, `ms app clone`, GitHub Actions) + Ignite Preview `msagent` CLI | [Open Section 6](labs/06-copilot-managed-runtime/README.md) |
+| **6 · Copilot Managed Runtime (CMR Apps)** | 9 *(Guide + 5 core + 4 opt.)* | ~55 min+ | `copilot-managed-runtime` (all 25 skills: `/create-app`, `/init-app`, `/add-dataverse`, `/add-backend` Fabric database, `/state`, `/play`, `/deploy`, `/share`, `/share-link`, `/troubleshoot`, `/delete-app`, `ms app clone`, GitHub Actions) + Ignite Preview `msagent` CLI | [Open Section 6](labs/06-copilot-managed-runtime/README.md) |
 | **7 · Power Pages** | 4 | ~50 min | `power-pages` (`/create-site`, `/setup-solution`, `/create-webroles`, `/integrate-webapi`, `/add-cloud-flow`, `/add-ai-webapi`, `/audit-permissions`, `/security-review`, `/deploy-site`, `/activate-site`, `/test-site`) | [Open Section 7](labs/07-power-pages/README.md) |
 | **8 · Copilot Studio** | 3 | ~30 min | `copilot-studio` MCP (`agent-authoring`, `workflow-design`, `workflow-authoring`, `testing-and-credits`) | [Open Section 8](labs/08-copilot-studio/README.md) |
 | **9 · Pro-Dev & Preview Deep Dives** | 4 | Pick any | `pcf`, `mcp-apps`, `mobile-app` (Private Preview), `process-intelligence` | [Open Section 9](labs/09-pro-dev-deep-dives/README.md) |

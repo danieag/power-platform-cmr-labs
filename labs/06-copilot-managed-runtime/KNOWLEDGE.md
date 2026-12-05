@@ -27,7 +27,7 @@ Before running Lab 6.1, spend five minutes reading this field guide. It explains
 | **CMR CLI (`ms`) + SDK + Coding Agent Plugin** | Pro devs (GitHub Copilot, Claude Code, VS Code) | Personal env by default, **or any Managed Env via `--environment-id`** | **No license required** to create, build, or deploy |
 | **Lovable / Manus / Partners** | Teams using 3rd-party AI builders | Auto-provisioned or admin-designated Managed Env | Partner plan + CMR runtime billing |
 
-> **Golden Routing Rule:** Never confuse **CMR Managed Apps** (`ms`, `ms.config.json`, `generated/`, `@microsoft/cmr-apps`) with **Power Apps Code Apps** (`pa`, `power.config.json`, `src/generated/`, `@microsoft/power-apps` — covered in Section 5). They are separate products with distinct lifecycles and admin surfaces.
+> **Golden Routing Rule:** Never mix up **CMR Apps** (`ms`, `ms.config.json`, `generated/`) with **Power Apps Code Apps** (`pa`, `power.config.json`, `src/generated/` — Section 5). They have separate CLIs, hosting, and admin surfaces.
 
 ## 2. How the Architecture Works (Layers & Ownership)
 

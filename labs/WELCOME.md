@@ -34,7 +34,7 @@ Every section connects to **one realistic business app** inside **one environmen
 | **3 · Power Automate** | `power-automate` | Automated cloud flows, live run testing, surgical edits, and root-cause failure diagnosis. |
 | **4 · Canvas Apps** | `canvas-apps` | Live Power Apps Studio coauthoring to generate and refine custom low-code screens. |
 | **5 · Power Apps Code Apps** | `code-apps-preview` | Full React/Vite web apps hosted in Power Apps with Dataverse, M365, and Work IQ. |
-| **6 · Managed Apps (CMR)** | `copilot-managed-runtime` + `msagent` | Git-native React apps with cross-env Dataverse, cloud Preview, `play`/`edit` sharing, `ms app clone`, Fabric BaaS (Preview), CI/CD, and `msagent` CLI. |
+| **6 · CMR Apps** | `copilot-managed-runtime` + `msagent` | Git-native React apps with cross-env Dataverse, cloud Preview, `play`/`edit` sharing, `ms app clone`, Fabric database (Preview), and `msagent` CLI. |
 | **7 · Power Pages** | `power-pages` | External-facing customer/vendor portals with role security, Web API, and AI summaries. |
 | **8 · Copilot Studio** | `copilot-studio` MCP | Cloud AI agents and agent workflows with built-in evaluation and credit tracking. |
 | **9 · Pro-Dev Deep Dives** | `pcf`, `mcp-apps`, `mobile-app`, `process-intelligence` | Custom UI controls, MCP widgets, native mobile apps, and process mining analysis. |

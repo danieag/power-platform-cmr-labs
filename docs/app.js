@@ -706,7 +706,7 @@
       { num: "03", name: "Power Automate", sub: "Escalations, testing & diagnostics" },
       { num: "04", name: "Canvas App", sub: "Live Studio coauthoring" },
       { num: "05", name: "Power Apps Code App", sub: "React/Vite + M365 + Work IQ" },
-      { num: "06", name: "Managed App (CMR)", sub: "Git-native SPA, cross-env DV & Fabric BaaS" },
+      { num: "06", name: "CMR Apps", sub: "Git-native apps, cross-env Dataverse & Fabric" },
       { num: "07", name: "Power Pages Portal", sub: "External vendor SPA + AI summary" },
       { num: "08", name: "Copilot Studio", sub: "Cloud AI agent & workflows" },
       { num: "09", name: "Pro-Dev Deep Dives", sub: "PCF, MCP Apps, Mobile & Mining" },
@@ -747,14 +747,14 @@
     if (/^Quick Facts$/i.test(heading)) {
       const factsHtml = renderQuickFactsBlock(body);
       if (factsHtml) {
-        return `<section class="card card-facts"><h3>${formatInline(heading)}</h3>${factsHtml}</section>`;
+        return `<section class="card card-facts"><h3><span>${formatInline(heading)}</span></h3>${factsHtml}</section>`;
       }
     }
 
     if (/^(How It Works|Two Ways to Start)/i.test(heading)) {
       const stepsHtml = renderVisualStepsBlock(body);
       if (stepsHtml) {
-        return `<section class="card"><h3>${formatInline(heading)}</h3>${stepsHtml}</section>`;
+        return `<section class="card"><h3><span>${formatInline(heading)}</span></h3>${stepsHtml}</section>`;
       }
     }
 
@@ -776,7 +776,7 @@
     if (isWelcome && /^One Shared Scenario/i.test(heading)) {
       return `
         <section class="card prose">
-          <h3>${formatInline(heading)}</h3>
+          <h3><span>${formatInline(heading)}</span></h3>
           ${renderScenarioVisualDiagram()}
           ${renderMarkdownBlock(body)}
         </section>
@@ -785,7 +785,7 @@
 
     return `
       <section class="card prose">
-        <h3>${formatInline(heading)}</h3>
+        <h3><span>${formatInline(heading)}</span></h3>
         ${renderMarkdownBlock(body)}
       </section>
     `;
@@ -1038,7 +1038,7 @@
 
     const blocksHtml = blocks.map((b, i) => `
       <section class="card prose guide-block" id="guide-sec-${i}">
-        <h3>${formatInline(b.heading)}</h3>
+        <h3><span>${formatInline(b.heading)}</span></h3>
         ${renderMarkdownBlock(interpolate(b.body))}
       </section>
     `).join("");
