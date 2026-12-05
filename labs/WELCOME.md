@@ -5,7 +5,7 @@ Test Microsoft's official AI coding plugins for **Power Platform**, **Dataverse*
 ## How It Works (4 Quick Steps)
 
 1. **Install prerequisites once:** Run [`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup) to install only the CLIs and plugins for the tracks you want.
-2. **Personalize the top bar:** Set your **Environment Alias**, **Solution Name** (`ContosoEquipmentHub`), and **Prefix** (`dny`) once — every **Copy Prompt** across all 44 labs updates automatically.
+2. **Personalize the top bar:** Set your **Environment Alias**, **Solution Name** (`ContosoEquipmentHub`), and **Prefix** (`dny`) once — every **Copy Prompt** across all 49 labs updates automatically.
 3. **Pick your pace in Lab 0.2:** Choose **Path A** to build the 4 Dataverse tables from scratch, or **Path B** (~1 min starter zip import) to jump straight into Apps, Flows, Portals, or Agents.
 4. **Paste, review & approve:** Every prompt previews plans and dry-runs before writing to your environment — and Lab 0.1 automatically blocks `Production` environments.
 
@@ -34,7 +34,7 @@ Every section connects to **one realistic business app** inside **one environmen
 | **3 · Power Automate** | `power-automate` | Automated cloud flows, live run testing, surgical edits, and root-cause failure diagnosis. |
 | **4 · Canvas Apps** | `canvas-apps` | Live Power Apps Studio coauthoring to generate and refine custom low-code screens. |
 | **5 · Power Apps Code Apps** | `code-apps-preview` | Full React/Vite web apps hosted in Power Apps with Dataverse, M365, and Work IQ. |
-| **6 · Managed Apps (CMR)** | `copilot-managed-runtime` | Local-first React apps with built-in state, DLP checks, cloud deploy, and quick share links. |
+| **6 · Managed Apps (CMR)** | `copilot-managed-runtime` + `msagent` | Git-native React apps with cross-env Dataverse, cloud Preview, `play`/`edit` sharing, `ms app clone`, Fabric BaaS (Preview), CI/CD, and `msagent` CLI. |
 | **7 · Power Pages** | `power-pages` | External-facing customer/vendor portals with role security, Web API, and AI summaries. |
 | **8 · Copilot Studio** | `copilot-studio` MCP | Cloud AI agents and agent workflows with built-in evaluation and credit tracking. |
 | **9 · Pro-Dev Deep Dives** | `pcf`, `mcp-apps`, `mobile-app`, `process-intelligence` | Custom UI controls, MCP widgets, native mobile apps, and process mining analysis. |

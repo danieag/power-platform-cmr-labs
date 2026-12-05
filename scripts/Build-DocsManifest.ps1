@@ -141,8 +141,22 @@ foreach ($secDir in $sectionDirs) {
     }
 
     $chapterFiles = Get-ChildItem -LiteralPath $secDir.FullName -Filter '*.md' -File |
-        Where-Object { $_.Name -ne 'README.md' } |
+        Where-Object { $_.Name -ne 'README.md' -and $_.Name -ne 'KNOWLEDGE.md' } |
         Sort-Object Name
+
+    $knowledgePath = Join-Path $secDir.FullName 'KNOWLEDGE.md'
+    $knowledgeObj = $null
+    if (Test-Path -LiteralPath $knowledgePath) {
+        $knowledgeRaw = (Get-Content -LiteralPath $knowledgePath -Raw -Encoding UTF8) -replace "`r`n", "`n"
+        $kParsed = Parse-IntroMarkdown -Markdown $knowledgeRaw -SkipHeadings @()
+        $knowledgeObj = [ordered]@{
+            title  = $kParsed.title
+            file   = ("labs/{0}/KNOWLEDGE.md" -f $secDir.Name)
+            intro  = $kParsed.intro
+            blocks = $kParsed.blocks
+            images = $kParsed.images
+        }
+    }
 
     $chapters = New-Object System.Collections.Generic.List[object]
 
@@ -275,6 +289,7 @@ foreach ($secDir in $sectionDirs) {
         intro       = $parsedReadme.intro
         introBlocks = $parsedReadme.blocks
         images      = $parsedReadme.images
+        knowledge   = $knowledgeObj
         track       = $trackLabel
         chapters    = $chapters
     })

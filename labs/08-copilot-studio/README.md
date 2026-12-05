@@ -6,7 +6,7 @@ Create, test, and publish a cloud **Contoso Equipment Desk Agent** and an automa
 
 - **Surface:** `copilot-studio` MCP (`@microsoft/copilot-studio-mcp@latest`)
 - **Time:** ~30 min
-- **Workflow Style:** **MCP-first cloud authoring** — builds & saves drafts straight in your environment (no `pac copilot clone` needed)
+- **Workflow Style:** **MCP-first cloud authoring** — builds & saves drafts straight in your environment (no `pac copilot clone` needed). *(Want Git-backed code-first SDLC & `dev`/`test`/`prod` deployments for Copilot Studio agents instead? Try **[Lab 6.9 — Optional: `msagent` CLI (Ignite Preview)](../06-copilot-managed-runtime/09-optional-msagent-cli-copilot-studio.md)**!)*
 - **Standalone:** Yes — and publishing in Lab 8.3 also lets you connect your agent to the Section 5 Code App!
 
 ## Skills in This Server (`copilot-studio` MCP)

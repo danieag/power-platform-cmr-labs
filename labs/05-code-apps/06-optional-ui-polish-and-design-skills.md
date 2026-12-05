@@ -124,5 +124,5 @@ Inside workspaces/contoso-equipment-codeapp (environment <YOUR_ENV_ALIAS>, solut
 ## Next Step
 
 - **Section 5 · Power Apps Code Apps complete!**
-  - Continue into the Extended Tracks: **[Section 6 · Copilot Managed Runtime (Managed Apps)](../06-copilot-managed-runtime/README.md)** → **[Lab 6.1](../06-copilot-managed-runtime/01-scaffold-and-local-dev.md)**, OR
+  - Continue into the Extended Tracks: **[Section 6 · Copilot Managed Runtime (Managed Apps)](../06-copilot-managed-runtime/README.md)** → **[Knowledge Guide](../06-copilot-managed-runtime/KNOWLEDGE.md)** & **[Lab 6.1](../06-copilot-managed-runtime/01-prereqs-auth-env-and-scaffold.md)**, OR
   - Jump to **[Section 7 · Power Pages](../07-power-pages/README.md)**, **[Section 8 · Copilot Studio](../08-copilot-studio/README.md)**, **[Section 9 · Pro-Dev Deep Dives](../09-pro-dev-deep-dives/README.md)**, or wrap up with **[Section 10 · ALM Export & Cleanup](../10-alm-and-cleanup/README.md)**.

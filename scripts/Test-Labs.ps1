@@ -72,7 +72,7 @@ if (-not (Test-Path -LiteralPath $welcomeFile)) {
 }
 
 $chapterFiles = Get-ChildItem -LiteralPath (Join-Path $RepoRoot 'labs') -Recurse -Filter '*.md' -File |
-    Where-Object { $_.Name -ne 'README.md' -and $_.Name -ne 'WELCOME.md' } |
+    Where-Object { $_.Name -ne 'README.md' -and $_.Name -ne 'WELCOME.md' -and $_.Name -ne 'KNOWLEDGE.md' } |
     Sort-Object FullName
 
 foreach ($cf in $chapterFiles) {

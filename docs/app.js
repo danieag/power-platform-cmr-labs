@@ -104,7 +104,7 @@
       state = { ...defaultState };
       try {
         const cleanUrl = new URL(window.location.href);
-        ["reset", "done", "lab", "section", "view", "env", "sol", "prefix"].forEach((k) => cleanUrl.searchParams.delete(k));
+        ["reset", "done", "lab", "section", "guide", "view", "env", "sol", "prefix"].forEach((k) => cleanUrl.searchParams.delete(k));
         window.history.replaceState({}, "", cleanUrl.toString());
       } catch {
         // Ignore history API restrictions
@@ -112,9 +112,12 @@
     } else {
       const pView = params.get("view");
       const pSection = params.get("section");
+      const pGuide = params.get("guide");
       const pLab = params.get("lab");
       if (pView === "welcome" && manifest.welcome) {
         state.activeId = "welcome";
+      } else if (pGuide && manifest.sections.some((s) => s.slug === pGuide.trim() && s.knowledge)) {
+        state.activeId = `guide:${pGuide.trim()}`;
       } else if (pSection && manifest.sections.some((s) => s.slug === pSection.trim())) {
         state.activeId = `sec:${pSection.trim()}`;
       } else if (pLab && allChapters.some((c) => c.id === pLab.trim())) {
@@ -318,9 +321,28 @@
     };
 
     for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].trim();
+      const rawLine = lines[i];
+      const line = rawLine.trim();
+      // Fenced code blocks (```lang ... ```)
+      if (/^```/.test(line)) {
+        flush();
+        const codeLines = [];
+        i++;
+        while (i < lines.length && !/^```\s*$/.test(lines[i].trim())) {
+          codeLines.push(lines[i]);
+          i++;
+        }
+        blocks.push({ type: "code", text: codeLines.join("\n") });
+        continue;
+      }
       if (!line) {
         flush();
+        continue;
+      }
+      // Subheadings (### or ####)
+      if (/^#{3,4}\s+/.test(line)) {
+        flush();
+        blocks.push({ type: "subhead", text: line.replace(/^#{3,4}\s+/, "") });
         continue;
       }
       // Markdown pipe table detection
@@ -339,11 +361,11 @@
       }
       if (/^>\s*/.test(line)) {
         const cleaned = line.replace(/^>\s*/, "");
-        if (current && current.type === "p") {
+        if (current && current.type === "quote") {
           current.text += " " + cleaned;
         } else {
           flush();
-          current = { type: "p", text: cleaned };
+          current = { type: "quote", text: cleaned };
         }
       } else if (/^[-*]\s+/.test(line)) {
         flush();
@@ -351,9 +373,10 @@
       } else if (/^\d+\.\s+/.test(line)) {
         flush();
         current = { type: "ol-item", text: line.replace(/^\d+\.\s+/, "") };
-      } else if (current) {
+      } else if (current && current.type !== "quote") {
         current.text += " " + line;
       } else {
+        flush();
         current = { type: "p", text: line };
       }
     }
@@ -369,7 +392,16 @@
     };
 
     for (const b of blocks) {
-      if (b.type === "table") {
+      if (b.type === "code") {
+        closeList();
+        html += `<pre class="md-code"><code>${escapeHtml(b.text)}</code></pre>`;
+      } else if (b.type === "subhead") {
+        closeList();
+        html += `<h4 class="md-subhead">${formatInline(b.text)}</h4>`;
+      } else if (b.type === "quote") {
+        closeList();
+        html += `<blockquote class="md-callout">${formatInline(b.text)}</blockquote>`;
+      } else if (b.type === "table") {
         closeList();
         const headHtml = b.headers.map((h) => `<th>${formatInline(h)}</th>`).join("");
         const bodyHtml = b.rows
@@ -523,6 +555,17 @@
       overviewBtn.addEventListener("click", () => navigateTo(secKey));
       secEl.appendChild(overviewBtn);
 
+      // Optional Section Knowledge & Architecture Guide row
+      if (sec.knowledge) {
+        const guideKey = `guide:${sec.slug}`;
+        const guideBtn = document.createElement("button");
+        guideBtn.type = "button";
+        guideBtn.className = `nav-item nav-guide${state.activeId === guideKey ? " active" : ""}`;
+        guideBtn.innerHTML = `<span class="nav-id">Guide</span><span class="nav-label">Knowledge &amp; Architecture</span>`;
+        guideBtn.addEventListener("click", () => navigateTo(guideKey));
+        secEl.appendChild(guideBtn);
+      }
+
       matching.forEach((ch) => {
         const isDone = state.completed.includes(ch.id);
         const row = document.createElement("div");
@@ -663,7 +706,7 @@
       { num: "03", name: "Power Automate", sub: "Escalations, testing & diagnostics" },
       { num: "04", name: "Canvas App", sub: "Live Studio coauthoring" },
       { num: "05", name: "Power Apps Code App", sub: "React/Vite + M365 + Work IQ" },
-      { num: "06", name: "Managed App (CMR)", sub: "Local-first app + built-in state" },
+      { num: "06", name: "Managed App (CMR)", sub: "Git-native SPA, cross-env DV & Fabric BaaS" },
       { num: "07", name: "Power Pages Portal", sub: "External vendor SPA + AI summary" },
       { num: "08", name: "Copilot Studio", sub: "Cloud AI agent & workflows" },
       { num: "09", name: "Pro-Dev Deep Dives", sub: "PCF, MCP Apps, Mobile & Mining" },
@@ -903,7 +946,8 @@
       <section class="card welcome-hero prose">
         ${renderMarkdownBlock(interpolate(sec.intro || sec.summary))}
         <div class="hero-actions">
-          ${firstCh ? `<button id="startFirstChBtn" class="btn btn-primary" type="button">Start Lab ${escapeHtml(firstCh.id)} — ${escapeHtml(firstCh.title)} →</button>` : ""}
+          ${sec.knowledge ? `<button id="openKnowledgeBtn" class="btn btn-primary" type="button">Read Knowledge &amp; Architecture Guide →</button>` : ""}
+          ${firstCh ? `<button id="startFirstChBtn" class="btn${sec.knowledge ? "" : " btn-primary"}" type="button">Start Lab ${escapeHtml(firstCh.id)} — ${escapeHtml(firstCh.title)} →</button>` : ""}
           <button id="backWelcomeBtn" class="btn" type="button">← Welcome Overview</button>
         </div>
       </section>
@@ -933,6 +977,8 @@
 
     const topDrawerBtn = document.getElementById("topDrawerBtn");
     if (topDrawerBtn) topDrawerBtn.addEventListener("click", () => setDrawerOpen(true));
+    const openKnowledgeBtn = document.getElementById("openKnowledgeBtn");
+    if (openKnowledgeBtn && sec.knowledge) openKnowledgeBtn.addEventListener("click", () => navigateTo(`guide:${sec.slug}`));
     const topStartSecBtn = document.getElementById("topStartSecBtn");
     if (topStartSecBtn && firstCh) topStartSecBtn.addEventListener("click", () => navigateTo(firstCh.id));
     const startFirstChBtn = document.getElementById("startFirstChBtn");
@@ -968,6 +1014,102 @@
     bindGalleryEvents();
   }
 
+  function renderKnowledgeGuide(slug) {
+    const secIdx = manifest.sections.findIndex((s) => s.slug === slug);
+    const sec = manifest.sections[secIdx];
+    if (!sec || !sec.knowledge) {
+      renderSectionOverview(slug);
+      return;
+    }
+
+    const k = sec.knowledge;
+    const firstCh = sec.chapters && sec.chapters[0] ? sec.chapters[0] : null;
+    const githubUrl = `https://github.com/${manifest.repoSlug}/blob/main/${k.file}`;
+    const blocks = Array.isArray(k.blocks) ? k.blocks : [];
+
+    const tocHtml = blocks.length > 2 ? `
+      <nav class="guide-toc" aria-label="Knowledge Guide Topics">
+        <span class="guide-toc-label">Jump to topic:</span>
+        <div class="guide-toc-pills">
+          ${blocks.map((b, i) => `<button type="button" class="guide-toc-pill" data-guide-target="guide-sec-${i}">${escapeHtml(b.heading)}</button>`).join("")}
+        </div>
+      </nav>
+    ` : "";
+
+    const blocksHtml = blocks.map((b, i) => `
+      <section class="card prose guide-block" id="guide-sec-${i}">
+        <h3>${formatInline(b.heading)}</h3>
+        ${renderMarkdownBlock(interpolate(b.body))}
+      </section>
+    `).join("");
+
+    chapterView.innerHTML = `
+      <div class="chapter-switcher-bar">
+        <button id="topDrawerBtn" class="btn" type="button">☰ All Chapters</button>
+        <span class="chapter-switcher-pos">Knowledge Guide · ${escapeHtml(sec.title)}</span>
+        ${firstCh ? `<button id="topStartSecBtn" class="btn btn-primary" type="button">Start Lab ${escapeHtml(firstCh.id)} →</button>` : ""}
+      </div>
+
+      <div class="badges">
+        <button id="backSecBadge" class="badge accent badge-link" type="button">← ${escapeHtml(sec.title)} (Overview)</button>
+        <span class="badge done">Knowledge &amp; Architecture Guide</span>
+        <span class="badge">${blocks.length} Core Topics</span>
+      </div>
+      <div class="section-title-row">
+        <span class="section-hero-icon">${getSectionIcon(sec.slug)}</span>
+        <h2 class="chapter-title">${escapeHtml(k.title || `${sec.title} — Knowledge Guide`)}</h2>
+      </div>
+
+      <section class="card welcome-hero prose">
+        ${renderMarkdownBlock(interpolate(k.intro || ""))}
+        ${tocHtml}
+        <div class="hero-actions">
+          ${firstCh ? `<button id="startFirstChBtn" class="btn btn-primary" type="button">Start Lab ${escapeHtml(firstCh.id)} — ${escapeHtml(firstCh.title)} →</button>` : ""}
+          <button id="backSecBtn" class="btn" type="button">← Section Overview</button>
+        </div>
+      </section>
+
+      ${renderGallerySection(k.images, "Visual Architecture Reference")}
+
+      ${blocksHtml}
+
+      <footer class="chapter-footer">
+        <div>
+          <button id="footerSecBtn" class="btn" type="button">← Section Overview</button>
+        </div>
+        <a href="${escapeHtml(githubUrl)}" target="_blank" rel="noopener">View Knowledge Guide on GitHub ↗</a>
+        <div>
+          ${firstCh ? `<button id="footerStartSecBtn" class="btn btn-primary" type="button">Start Lab ${escapeHtml(firstCh.id)} →</button>` : ""}
+        </div>
+      </footer>
+    `;
+
+    const topDrawerBtn = document.getElementById("topDrawerBtn");
+    if (topDrawerBtn) topDrawerBtn.addEventListener("click", () => setDrawerOpen(true));
+    const backSecBadge = document.getElementById("backSecBadge");
+    if (backSecBadge) backSecBadge.addEventListener("click", () => navigateTo(`sec:${sec.slug}`));
+    const backSecBtn = document.getElementById("backSecBtn");
+    if (backSecBtn) backSecBtn.addEventListener("click", () => navigateTo(`sec:${sec.slug}`));
+    const footerSecBtn = document.getElementById("footerSecBtn");
+    if (footerSecBtn) footerSecBtn.addEventListener("click", () => navigateTo(`sec:${sec.slug}`));
+    const topStartSecBtn = document.getElementById("topStartSecBtn");
+    if (topStartSecBtn && firstCh) topStartSecBtn.addEventListener("click", () => navigateTo(firstCh.id));
+    const startFirstChBtn = document.getElementById("startFirstChBtn");
+    if (startFirstChBtn && firstCh) startFirstChBtn.addEventListener("click", () => navigateTo(firstCh.id));
+    const footerStartSecBtn = document.getElementById("footerStartSecBtn");
+    if (footerStartSecBtn && firstCh) footerStartSecBtn.addEventListener("click", () => navigateTo(firstCh.id));
+
+    chapterView.querySelectorAll(".guide-toc-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const targetId = pill.getAttribute("data-guide-target");
+        const el = targetId ? document.getElementById(targetId) : null;
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    bindGalleryEvents();
+  }
+
   function toggleComplete(id, forceVal) {
     const idx = state.completed.indexOf(id);
     const shouldAdd = typeof forceVal === "boolean" ? forceVal : idx === -1;
@@ -996,6 +1138,10 @@
     }
     if (typeof state.activeId === "string" && state.activeId.startsWith("sec:")) {
       renderSectionOverview(state.activeId.slice(4));
+      return;
+    }
+    if (typeof state.activeId === "string" && state.activeId.startsWith("guide:")) {
+      renderKnowledgeGuide(state.activeId.slice(6));
       return;
     }
 
@@ -1273,7 +1419,7 @@
     });
     try {
       const url = new URL(window.location.href);
-      ["reset", "done", "lab", "section", "view", "env", "sol", "prefix"].forEach((k) => url.searchParams.delete(k));
+      ["reset", "done", "lab", "section", "guide", "view", "env", "sol", "prefix"].forEach((k) => url.searchParams.delete(k));
       window.history.replaceState({}, "", url.toString());
     } catch {
       // Ignore history API restrictions
