@@ -323,6 +323,26 @@
     for (let i = 0; i < lines.length; i++) {
       const rawLine = lines[i];
       const line = rawLine.trim();
+      // Collapsible <details><summary>...</summary>...</details>
+      if (/^<details(?:\s+open)?>/i.test(line)) {
+        flush();
+        const isOpen = /\bopen\b/i.test(line);
+        let summary = "See more";
+        const innerLines = [];
+        i++;
+        while (i < lines.length && !/^<\/details>/i.test(lines[i].trim())) {
+          const curTrim = lines[i].trim();
+          const sumMatch = curTrim.match(/^<summary>(.*?)<\/summary>$/i);
+          if (sumMatch && summary === "See more") {
+            summary = sumMatch[1].trim();
+          } else {
+            innerLines.push(lines[i]);
+          }
+          i++;
+        }
+        blocks.push({ type: "details", summary, open: isOpen, body: innerLines.join("\n").trim() });
+        continue;
+      }
       // Fenced code blocks (```lang ... ```)
       if (/^```/.test(line)) {
         flush();
@@ -362,10 +382,10 @@
       if (/^>\s*/.test(line)) {
         const cleaned = line.replace(/^>\s*/, "");
         if (current && current.type === "quote") {
-          current.text += " " + cleaned;
+          current.lines.push(cleaned);
         } else {
           flush();
-          current = { type: "quote", text: cleaned };
+          current = { type: "quote", lines: [cleaned] };
         }
       } else if (/^[-*]\s+/.test(line)) {
         flush();
@@ -382,6 +402,29 @@
     }
     flush();
 
+    const CALLOUT_META = {
+      TIP: {
+        cls: "callout-tip",
+        label: "Key Takeaway",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
+      },
+      IMPORTANT: {
+        cls: "callout-important",
+        label: "Important",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>',
+      },
+      WARNING: {
+        cls: "callout-warning",
+        label: "Watch Out",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+      },
+      NOTE: {
+        cls: "callout-note",
+        label: "Good to Know",
+        icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>',
+      },
+    };
+
     let html = "";
     let listTag = null;
     const closeList = () => {
@@ -392,7 +435,19 @@
     };
 
     for (const b of blocks) {
-      if (b.type === "code") {
+      if (b.type === "details") {
+        closeList();
+        const innerHtml = renderMarkdownBlock(b.body);
+        html += `
+          <details class="md-details"${b.open ? " open" : ""}>
+            <summary class="md-details-summary">
+              <span class="md-details-chevron" aria-hidden="true">▸</span>
+              <span class="md-details-title">${formatInline(b.summary)}</span>
+              <span class="md-details-hint">See details</span>
+            </summary>
+            <div class="md-details-body">${innerHtml}</div>
+          </details>`;
+      } else if (b.type === "code") {
         closeList();
         html += `<pre class="md-code"><code>${escapeHtml(b.text)}</code></pre>`;
       } else if (b.type === "subhead") {
@@ -400,7 +455,24 @@
         html += `<h4 class="md-subhead">${formatInline(b.text)}</h4>`;
       } else if (b.type === "quote") {
         closeList();
-        html += `<blockquote class="md-callout">${formatInline(b.text)}</blockquote>`;
+        const qLines = b.lines || [];
+        const alertMatch = qLines.length ? qLines[0].match(/^\[!(TIP|IMPORTANT|WARNING|NOTE)\](?:\s+(.+))?$/i) : null;
+        if (alertMatch) {
+          const kind = alertMatch[1].toUpperCase();
+          const meta = CALLOUT_META[kind] || CALLOUT_META.NOTE;
+          const customLabel = alertMatch[2] ? alertMatch[2].trim() : meta.label;
+          const bodyMd = qLines.slice(1).join("\n").trim();
+          html += `
+            <div class="md-callout ${meta.cls}">
+              <div class="md-callout-head">
+                <span class="md-callout-icon" aria-hidden="true">${meta.icon}</span>
+                <span>${formatInline(customLabel)}</span>
+              </div>
+              <div class="md-callout-body">${renderMarkdownBlock(bodyMd)}</div>
+            </div>`;
+        } else {
+          html += `<blockquote class="md-callout callout-note"><div class="md-callout-body">${renderMarkdownBlock(qLines.join("\n"))}</div></blockquote>`;
+        }
       } else if (b.type === "table") {
         closeList();
         const headHtml = b.headers.map((h) => `<th>${formatInline(h)}</th>`).join("");
@@ -1029,19 +1101,77 @@
 
     const tocHtml = blocks.length > 2 ? `
       <nav class="guide-toc" aria-label="Knowledge Guide Topics">
-        <span class="guide-toc-label">Jump to topic:</span>
+        <div class="guide-toc-top">
+          <span class="guide-toc-label">Jump to topic</span>
+          <button type="button" id="toggleAllDetailsBtn" class="guide-expand-btn">Expand all details</button>
+        </div>
         <div class="guide-toc-pills">
-          ${blocks.map((b, i) => `<button type="button" class="guide-toc-pill" data-guide-target="guide-sec-${i}">${escapeHtml(b.heading)}</button>`).join("")}
+          ${blocks.map((b, i) => {
+            const cleanTitle = String(b.heading || "").replace(/^\d+\.\s*/, "");
+            return `<button type="button" class="guide-toc-pill" data-guide-target="guide-sec-${i}"><span class="guide-pill-num">${String(i + 1).padStart(2, "0")}</span>${escapeHtml(cleanTitle)}</button>`;
+          }).join("")}
         </div>
       </nav>
     ` : "";
 
-    const blocksHtml = blocks.map((b, i) => `
+    const renderCmrVisualForHeading = (heading) => {
+      if (/Inner Loop|Git/i.test(heading)) {
+        const stages = [
+          { n: "1", t: "Local Dev", cmd: "ms app dev", sub: "Vite hot reload inside App Player" },
+          { n: "2", t: "Git Push", cmd: "git push", sub: "Saves code + Secret Scan (live untouched)" },
+          { n: "3", t: "Cloud Preview", cmd: "ms app play --mode preview", sub: "On-demand build for any branch/commit" },
+          { n: "4", t: "Deploy Live", cmd: "ms app deploy", sub: "Explicit promotion to stable live URL" },
+          { n: "5", t: "Rollback", cmd: "--commit <sha>", sub: "Instant revert to any past commit" },
+        ];
+        return `
+          <div class="flow-strip" aria-label="5-stage Git-native Inner Loop">
+            ${stages.map((s) => `
+              <div class="flow-step">
+                <div class="flow-step-head"><span class="flow-step-num">${s.n}</span><strong>${s.t}</strong></div>
+                <code class="flow-step-cmd">${s.cmd}</code>
+                <span class="flow-step-sub">${s.sub}</span>
+              </div>
+            `).join("")}
+          </div>`;
+      }
+      if (/How It Fits Together|Architecture/i.test(heading)) {
+        const layers = [
+          { tag: "Layer 1", title: "Coding Agent + CMR Plugin", desc: "25 guided skills in Copilot / Claude Code" },
+          { tag: "Layer 2", title: "Global `ms` CLI (`@microsoft/cmr-cli`)", desc: "Auth, scaffold, connectors, Git, preview, deploy & share" },
+          { tag: "Layer 3", title: "Your React / Vite Repo", desc: "`ms.config.json` + typed `generated/` services + `@microsoft/cmr-apps`" },
+          { tag: "Layer 4", title: "Copilot Managed Runtime Host", desc: "Microsoft hosting, Entra ID SSO, CSP, DLP/ACP & Purview audit" },
+        ];
+        return `
+          <div class="stack-diagram" aria-label="Copilot Managed Runtime 4-Layer Architecture">
+            ${layers.map((l) => `
+              <div class="stack-layer">
+                <span class="stack-tag">${l.tag}</span>
+                <div class="stack-body">
+                  <strong>${formatInline(l.title)}</strong>
+                  <span>${formatInline(l.desc)}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>`;
+      }
+      return "";
+    };
+
+    const blocksHtml = blocks.map((b, i) => {
+      const cleanHeading = String(b.heading || "").replace(/^\d+\.\s*/, "");
+      return `
       <section class="card prose guide-block" id="guide-sec-${i}">
-        <h3><span>${formatInline(b.heading)}</span></h3>
+        <h3 class="guide-block-head">
+          <span class="guide-head-left">
+            <span class="guide-num">${String(i + 1).padStart(2, "0")}</span>
+            <span>${formatInline(cleanHeading)}</span>
+          </span>
+        </h3>
+        ${renderCmrVisualForHeading(b.heading)}
         ${renderMarkdownBlock(interpolate(b.body))}
       </section>
-    `).join("");
+    `;
+    }).join("");
 
     chapterView.innerHTML = `
       <div class="chapter-switcher-bar">
@@ -1106,6 +1236,18 @@
         if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
+
+    const toggleAllBtn = document.getElementById("toggleAllDetailsBtn");
+    if (toggleAllBtn) {
+      let expanded = false;
+      toggleAllBtn.addEventListener("click", () => {
+        expanded = !expanded;
+        chapterView.querySelectorAll(".md-details").forEach((d) => {
+          d.open = expanded;
+        });
+        toggleAllBtn.textContent = expanded ? "Collapse all details" : "Expand all details";
+      });
+    }
 
     bindGalleryEvents();
   }

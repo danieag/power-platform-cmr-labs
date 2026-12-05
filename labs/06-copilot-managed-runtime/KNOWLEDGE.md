@@ -1,213 +1,237 @@
-# Copilot Managed Runtime (CMR) — Knowledge & Architecture Guide
+# CMR Apps — Knowledge & Architecture Guide
 
-Before running Lab 6.1, spend five minutes reading this field guide. It explains **how Copilot Managed Runtime works under the hood** — environments, Git, Cloud Preview vs. Live Deploy, cross-environment Dataverse connectivity, sharing (`play` vs. `edit` vs. Share Links), Fabric Backend-as-a-Service, MAC vs. PPAC governance, Copilot Credits, and the Ignite Preview **`msagent`** CLI — so every command you run in Labs 6.1–6.9 makes immediate architectural sense.
+Spend 3 minutes scanning the key takeaways below before starting Lab 6.1 — or click **See details** on any card whenever you want the full CLI flags, tables, and admin rules.
 
-## 1. Why Copilot Managed Runtime? (Use Cases & Build Paths)
+## 1. Why CMR Apps? (Use Cases & Build Paths)
 
-**Copilot Managed Runtime (CMR)** is Microsoft's **generally available (GA)**, Microsoft-operated hosting and governance platform for internal Microsoft 365 line-of-business web apps (React / TypeScript SPAs). Microsoft handles hosting, scaling, Entra ID authentication, Conditional Access, Content Security Policy (CSP), connector DLP/ACP, Purview auditing, and centralized M365 Admin Center inventory — so teams focus on code and business value.
+**Copilot Managed Runtime (CMR)** is Microsoft's **generally available (GA)** hosting and governance platform for internal Microsoft 365 web apps. Microsoft operates hosting, Entra ID sign-in, Content Security Policy (CSP), connector DLP/ACP, Purview auditing, and M365 Admin Center inventory — so you focus purely on your app.
 
-### Eight Real-World Enterprise Use Cases
+> [!TIP] One Runtime, Many Creation Paths
+> Whether a business user prompts an app in **Copilot Cowork**, a maker refines one in **Copilot Studio**, or a pro developer builds with the **`ms` CLI**, every path creates the **exact same Git-backed CMR App** running at `managedapps.cloud.microsoft`.
 
-1. **Zero-Ops Internal Micro-Apps:** Shift handoff boards, field check-in workbenches, event floor trackers, or intake tools shipped with Entra SSO and zero Azure infrastructure to patch.
-2. **Business Maker → Pro-Dev Handoff:** A teammate drafts an app in **Copilot Cowork**, **Copilot Code**, or **Copilot Studio**, grants you `--access edit`, and you run `ms app clone --app <guid>` to refine it in VS Code / GitHub Copilot while colleagues keep using the live app.
-3. **Cross-Environment Dataverse Frontends:** Host your CMR app in a Dataverse-free Personal Developer Environment (or lightweight team environment) while connecting its Dataverse connector (`--dataverse-environment-id`) directly to live tables in `<YOUR_SOLUTION_NAME>` inside `<YOUR_ENV_ALIAS>`.
-4. **App-Owned Business Records via Fabric BaaS (Preview):** Add a managed relational database (`ms app add backend --provider fabric`, Rayfin 2.x) when an app needs its own persistent tables — with **automatic data permission sharing** whenever you share the app.
-5. **Governed Read-Only / Scoped Access via Shared Connections:** Expose a SQL database or shared service account through CMR's **connection proxy** with least-privilege `allowedActions` (for example `["get"]` only) enforced by the platform — end users never need their own DB credentials.
-6. **AI-Augmented M365 Workbenches:** Combine Entra org charts (`Office 365 Users`), Outlook/Teams actions, **Work IQ Copilot Search** (`shared_a365copilotchatmcp`), and standard-harness **Copilot Studio agents** (`microsoftcopilotstudio`).
-7. **Bringing Existing Web or Partner Apps Under IT Governance (`/init-app`):** Register an existing Vite/React SPA, official sample, or partner-built app (**Lovable**, **Manus**) onto CMR (`ms app init`) without rewriting your source code.
-8. **Code-First Copilot Studio Agents (`msagent` Preview):** Version-control Copilot Studio agent definitions and workflows in Git, run CSV & AI-generated evaluations, and promote across `dev` → `test` → `prod` deployments.
+> [!IMPORTANT] CMR Apps vs. Power Apps Code Apps
+> Never mix **CMR Apps** (`ms` CLI, `ms.config.json`, `generated/`) with **Power Apps Code Apps** (`pa` CLI, `power.config.json`, `src/generated/` — Section 5). They are separate products with distinct CLIs, hosting, and governance surfaces.
 
-### Four First-Party Build Paths + Partners (Same Runtime Artifact)
+<details>
+<summary>See more: 8 Real-World Enterprise Use Cases</summary>
+
+1. **Zero-Ops Internal Micro-Apps:** Shift handoff boards, field workbenches, or event trackers shipped with Entra SSO and zero Azure infrastructure.
+2. **Maker → Pro-Dev Handoff:** A teammate drafts an app in **Copilot Cowork** or **Copilot Studio**, grants you `--access edit`, and you run `ms app clone --app <guid>` to polish it in VS Code / GitHub Copilot.
+3. **Cross-Environment Dataverse Frontends:** Host your CMR App in a Dataverse-free Personal Developer Environment while binding live tables from `<YOUR_SOLUTION_NAME>` in `<YOUR_ENV_ALIAS>` (`--dataverse-environment-id`).
+4. **App-Owned Records via Fabric Database (Preview):** Add a managed relational database (`ms app add backend --provider fabric`) where sharing the app **automatically shares database access**.
+5. **Scoped Shared Connections:** Expose a shared SQL database via CMR's connection proxy with least-privilege `allowedActions` (e.g., `["get"]` only) — end users never need their own DB accounts.
+6. **AI-Augmented M365 Workbenches:** Combine Entra org profiles (`Office 365 Users`), Outlook/Teams actions, **Work IQ Copilot Search**, and **Copilot Studio agents**.
+7. **Onboard Existing Web or Partner Apps (`/init-app`):** Bring an existing React/Vite SPA, sample app, or **Lovable / Manus** app onto CMR without rewriting your code.
+8. **Code-First Copilot Studio Agents (`msagent` Preview):** Manage Copilot Studio agent definitions and workflows in Git with automated CSV evals and `dev`/`test`/`prod` deployments.
+
+</details>
+
+<details>
+<summary>See more: All 4 First-Party Build Paths + Partners</summary>
 
 | Build Path | Status | Audience | Where Created | Build Licensing |
 | --- | --- | --- | --- | --- |
 | **Copilot Cowork** | **GA** *(with Cowork access)* | Business users describing an app in chat | Personal Managed Env | M365 Copilot + user spending policy (**Copilot Cowork**) |
 | **Copilot Studio → Apps** | **Preview** | Makers wanting visual plan / preview / publish | Personal Managed Env | Copilot Credits via environment billing |
 | **Copilot Code** | **Frontier Preview** | Business users & devs with AI coding agent | Personal Managed Env | M365 Copilot + user spending policy (**Copilot Code**) |
-| **CMR CLI (`ms`) + SDK + Coding Agent Plugin** | **GA** | Pro devs (GitHub Copilot, Claude Code, VS Code) | Personal env by default, **or any Managed Env via `--environment-id`** | **No license required** to create, build, or deploy |
+| **CMR CLI (`ms`) + SDK + Plugin** | **GA** | Pro devs (GitHub Copilot, Claude Code, VS Code) | Personal env by default, **or any Managed Env via `--environment-id`** | **No license required** to create, build, or deploy |
 | **Lovable / Manus / Partners** | **GA / Partner** | Teams using 3rd-party AI builders | Auto-provisioned or admin-designated Managed Env | Partner plan + CMR runtime billing |
 
-> **Golden Routing Rule:** Never mix up **CMR Apps** (`ms`, `ms.config.json`, `generated/`) with **Power Apps Code Apps** (`pa`, `power.config.json`, `src/generated/` — Section 5). They have separate CLIs, hosting, and admin surfaces.
+</details>
 
-## 2. How the Architecture Works (Layers & Ownership)
+## 2. How It Fits Together (Architecture & Files)
 
-```text
-Your Coding Agent (GitHub Copilot / Claude Code)
- └── Plugin: copilot-managed-runtime (v2.1.18+ · 25 skills · NO bundled CLI/MCP)
-       │ invokes global CLI
-       ▼
- Global CLI: @microsoft/cmr-cli (`ms` v1.1.0+ · Node 24.11+ · Git 2.27+ + GCM)
-       │ scaffolds & manages
-       ▼
- Your App Repository (Vite 8 + React 19 + TypeScript 6)
-  ├── ms.config.json                  ← CLI/SDK-owned metadata (only edit allowedActions / iconPath)
-  ├── generated/                      ← Strongly typed connector models & services (never hand-edit)
-  ├── @microsoft/cmr-apps             ← Runtime SDK (./app, ./auth, ./data, ./rayfin, ./telemetry)
-  └── @microsoft/cmr-apps-vite-plugin ← copilotManagedRuntime() bridges local Vite ↔ App Player
-       │ every runtime request flows through
-       ▼
- Copilot Managed Runtime Host (play.managedapps.cloud.microsoft)
-  • Entra ID SSO + Conditional Access + Content Security Policy (15 directives)
-  • Runtime Gateway → Connectors (DLP/ACP), MCP Servers, Fabric BaaS, App State
-```
+Your coding agent calls the global **`ms` CLI** (`@microsoft/cmr-cli` v1.1+), which manages a standard **React 19 + Vite 8 + TypeScript** repo. At runtime, every browser call flows safely through the CMR Host.
 
-- **Install `@microsoft/cmr-cli` globally** (`npm install -g @microsoft/cmr-cli@latest`). Never run `npx ms` (that resolves to an unrelated npm time-parsing package!). Keep the devDependency pin that `ms app create`/`init` writes to `package.json` for cloud builds.
-- **Never hand-edit `generated/` or `ms.config.json`** (except `allowedActions` on shared connections and optional `iconPath` for a custom portal icon). Use `ms app add/refresh/remove data-source` and `ms app set-setting`.
+> [!IMPORTANT] Two Files the CLI Owns
+> Avoid hand-editing **`generated/`** or **`ms.config.json`** — use `ms app add/refresh/remove data-source` and `ms app set-setting` instead. The only manual edits you'll ever make to `ms.config.json` are `allowedActions` (for shared connections) and optional `iconPath` (custom portal icon).
 
-## 3. Which Environment Should You Deploy To? (And How Promotion Works)
+> [!WARNING] Never Run `npx ms`
+> Install `@microsoft/cmr-cli` **globally** (`npm install -g @microsoft/cmr-cli@latest`). Running `npx ms` downloads an unrelated npm time-parsing library! Keep the devDependency pin that `ms app create`/`init` writes to `package.json` for cloud builds.
 
-### Personal Developer Environment (Default) vs. Shared Team Managed Environment
+## 3. Choosing Your Environment (And Moving Between Environments)
 
-| Aspect | **Personal Developer Environment** *(default — omit `--environment-id`)* | **Shared Team Managed Environment** *(`--environment-id <guid>`)* |
+When you run `ms app create` with no environment flag, CMR automatically places the app in your **Personal Developer Environment** (a Managed Environment with **no Dataverse initially**). With the CLI, you can also target a **shared team Managed Environment** using `--environment-id <guid>`.
+
+> [!TIP] Default Rule of Thumb for This Lab
+> Let **Lab 6.1** use your default **Personal Developer Environment** (zero extra setup) — then in **Lab 6.2**, bind your existing **`<YOUR_SOLUTION_NAME>`** Dataverse tables from **`<YOUR_ENV_ALIAS>`** across environments!
+
+> [!WARNING] No In-Place "Move App" Command Today
+> `ms app deploy` always deploys to the single `environmentId` in `ms.config.json`. To promote across Dev → Test → Prod, teams either use **branches & Preview URLs in one shared Managed Env**, re-host via **`ms app init --environment-id <target>`**, or automate multi-env builds via **`--repo none` + GitHub Actions**.
+
+<details>
+<summary>See more: Personal Dev Env vs. Shared Managed Env & Promotion Patterns</summary>
+
+| Aspect | **Personal Developer Env** *(default)* | **Shared Team Managed Env** *(`--environment-id <guid>`)* |
 | --- | --- | --- |
-| **Provisioning** | Auto-created on first `ms app create` / `init` (Managed Environment, **no Dataverse initially**) | Existing Managed Environment created by IT |
-| **Governance Group** | Automatically placed in the **Default Environment Group** (19 curated connectors, 12 MCPs, strict CSP) | Governed by **that environment's own Environment Group / ACP / classic DLP** in PPAC |
-| **Who Can Create via CLI** | Makers with CLI creation enabled (or Environment Admins) | Requires PPAC toggle **Allow app creation with CMR CLI** (Off by default; **Environment Admins bypass automatically!**) |
-| **Inactivity Cleanup** | **Never deleted for inactivity** while Dataverse-free *(standard 60-day cleanup starts only if Dataverse is added later)* | Standard Managed Environment lifecycle |
-| **Owner Departure Risk** | Tied to original maker until admin runs `ms admin add/remove owner` | Shared team ownership from Day 1 |
+| **Governance Group** | Auto-placed in **Default Environment Group** (19 curated connectors, 12 MCPs, strict CSP) | Governed by **that environment's own PPAC group / ACP / classic DLP** |
+| **CLI Creation Gate** | Enabled for routed makers / Environment Admins | Requires PPAC **Allow app creation with CMR CLI** *(Environment Admins bypass automatically!)* |
+| **Inactivity Cleanup** | **Never deleted** while Dataverse-free *(60-day cleanup starts only if Dataverse is added)* | Standard Managed Environment lifecycle |
+| **Owner Leaves Org** | Admin runs `ms admin add/remove owner` handover | Team-owned from Day 1 |
 
-> **Important CLI Gotchas:**
-> 1. Targeting the tenant Default environment requires the literal `Default-<tenantId>` prefix (a bare tenant GUID fails).
-> 2. **Git Credential Manager (GCM) caches Entra OAuth tokens per environment hostname** (`<env>.environment.api.powerplatform.com`). First push to a new environment host inside a non-interactive shell may need one interactive `$env:GCM_INTERACTIVE='Always'; git fetch origin`.
+### Three Real Enterprise Promotion Patterns
 
-### Moving & Promoting Apps Across Dev → Test → Prod
-
-There is **no in-place "move app to another environment" command** today, and `ms app deploy` always deploys to the single `environmentId` stored in `ms.config.json`. Real enterprise teams use one of **three promotion patterns**:
-
-| Pattern | How It Works | Best For |
+| Pattern | How It Works | Trade-Off |
 | --- | --- | --- |
-| **1. Shared Team Env + Git Branches & Preview URLs** | Host directly in a shared Managed Environment; build features on branches, validate via cloud Preview URLs, merge to `main`, and deploy. | Most internal team apps (stable `appId` & live URL, zero CI plumbing). |
-| **2. Re-Host via `ms app init --environment-id <target>`** | Copy source (excluding `ms.config.json` & `.git`), run `ms app init --environment-id <target> --repo native`, re-bind connectors (`allowedActions`), push, and deploy. | Promoting a personal prototype into a shared team/test environment *(creates a new `appId`, new live URL, and new native repo)*. |
-| **3. Multi-Env CI/CD (`--repo none` + GitHub Actions)** | Create one app per stage (`dev`, `test`, `prod`) with `--repo none`, build once in GitHub Actions (`install-ms-cli`, `ms-app-pack`, `ms-app-deploy`), and deploy via Entra Service Principal. | Strict Dev / Test / Prod enterprise SDLC *(requires PPAC toggle **External artifacts in managed apps**; loses cloud Preview URLs)*. |
+| **1. Shared Team Env + Branches** | Host in a shared Managed Env; validate feature branches via cloud Preview URLs before deploying `main`. | Stable `appId` & live URL; single runtime environment. |
+| **2. Re-Host (`ms app init`)** | Copy source (excluding `ms.config.json` & `.git`), run `ms app init --environment-id <target> --repo native`, re-bind connectors, deploy. | New `appId`, new live URL, new native repo; shares/data don't copy. |
+| **3. CI/CD (`--repo none` + GitHub Actions)** | One app per stage (`dev`/`test`/`prod`), build once, deploy via Entra Service Principal (`install-ms-cli`, `ms-app-pack`, `ms-app-deploy`). | Requires PPAC **External artifacts** enabled; no cloud Preview URLs. |
 
-## 4. The Git-Native Inner Loop: Local Dev, Preview, Deploy, Rollback & Secret Scanning
+*Two CLI tips:* Targeting the tenant Default environment requires the literal `Default-<tenantId>` prefix. Also, **Git Credential Manager caches OAuth tokens per environment hostname** — first push to a brand-new environment host in a non-interactive shell may need one interactive `$env:GCM_INTERACTIVE='Always'; git fetch origin`.
 
-```text
-  [1] Local Dev                [2] Git Source Control          [3] Cloud Preview (On-Demand)
-  ms app dev                   git switch -c feat/...          ms app play --mode preview
-  • Vite 8 hot reload          git add / commit / push         • Builds pushed branch or commit
-  • Runs in App Player host    • Native secret scanning!       • .../branch/<name> or /commit/<sha>
-  • Live connectors work       • NEVER triggers build/deploy   • Live production stays untouched!
-                                                                          │
-  [5] Rollback / Monitor  ◄───────────────────────────────   [4] Explicit Deploy to Live
-  ms app deploy --commit <7-char-sha>                          ms app deploy (deploys local HEAD)
-  • Instant revert to any past commit                          • Blocks dirty tree / unpushed commits
-  • MAC Monitor + OTLP Export + Purview Audit (519)            • Stable URL: .../apps/<appId>
-```
+</details>
 
-### Three Immutable Repository Modes (`repoType` — fixed for app lifetime)
+## 4. The Git-Native Inner Loop: Preview, Deploy & Rollback
 
-| Mode | CLI Flag | Source of Truth | Preview URLs | Key Rules & Limitations |
+CMR works with **real Git** instead of hiding source control. Every commit you push is previewable in the cloud, while live production changes **only** when you explicitly deploy.
+
+> [!IMPORTANT] Pushing Never Touches Production
+> `git push` updates source control (and triggers native **Secret Scanning**) — it **never** builds or updates the live app. Open any branch or commit safely via `ms app play --mode preview`, promote with `ms app deploy`, and roll back anytime with `ms app deploy --commit <7-char-sha>`.
+
+<details>
+<summary>See more: The 3 Immutable Repository Modes (`native` vs. `github` vs. `none`)</summary>
+
+Choose your repository mode at `ms app create` / `ms app init` — **it cannot be changed later** without creating a new app:
+
+| Mode | Flag | Source of Truth | Preview URLs | Key Notes |
 | --- | --- | --- | --- | --- |
-| **Platform-Managed Git (`native`)** | *(default)* or `--repo native` | Platform-hosted Git repo | **Yes** | Zero setup; enforces pre-push **Secret Scanning**; supports `ms app clone`, `ms admin owner`, and **Fabric BaaS sharing**. No PR UI. |
-| **Bring Your Own GitHub (`github`)** | `--repo https://github.com/org/repo` | Empty repo in **GitHub Enterprise Cloud (GHEC)** org with Microsoft Managed Apps GitHub App installed | **Yes** | Full GitHub PRs & branch rulesets; auth via `ms git auth refresh`. Personal GitHub not supported; use `git clone` (not `ms app clone`); **Fabric BaaS sharing currently blocked (GitHub #45)**. |
-| **Bring Your Own Build (`none`)** | `--repo none` | Any Git host + external CI/CD | **No** | Deploy via `ms app pack` + `ms app deploy --artifact <zip>` or GitHub Actions. Requires **External artifacts** enabled in PPAC. |
+| **Platform-Managed Git (`native`)** | *(default)* | Platform-provisioned Git repo | **Yes** | Zero setup; enforces pre-push **Secret Scanning**; supports `ms app clone`, `ms admin owner`, and **Fabric database sharing**. No PR UI. |
+| **Bring Your Own GitHub (`github`)** | `--repo <url>` | Empty **GitHub Enterprise Cloud (GHEC)** org repo with Microsoft Managed Apps GitHub App installed | **Yes** | Full PRs & branch rulesets (`ms git auth refresh`). No personal GitHub; use `git clone` (not `ms app clone`); **Fabric sharing currently blocked (Issue #45)**. |
+| **Bring Your Own Build (`none`)** | `--repo none` | Any Git host + CI/CD pipeline | **No** | Deploy via `ms app pack` + `ms app deploy --artifact <zip>`. Requires PPAC **External artifacts** toggle. |
 
-### Native Git Secret Scanning & False-Positive Exceptions
+</details>
 
-Every `git push` to a `native` repo scans changed files and rejects credentials (`SecretsScan: <type> (<patternId>) in <file>:<line>`).
-- **Real secret:** Rotate it immediately **and** rewrite Git history (`git commit --amend` / `git rebase`) — deleting it in a later commit leaves it in history.
-- **False positive (test fixture):** Commit `.grs/secrets-allowlist.json` (`{ "version": 1, "allowlist": [{ "patternId": "...", "path": "exact/path.ts", "reason": "..." }] }`). Invalid JSON blocks **all** pushes to that branch until fixed.
+<details>
+<summary>See more: Native Git Secret Scanning & False-Positive Exceptions</summary>
 
-## 5. Cross-Environment Dataverse, Connectors, Shared Connections & CSP
+Every `git push` to a `native` repo scans changed files and blocks leaked credentials (`SecretsScan: <type> (<patternId>) in <file>:<line>`).
 
-### Hosting Location ≠ Data Location (Cross-Environment Dataverse)
+- **Real secret:** Rotate it immediately **and** rewrite Git history (`git commit --amend` / `git rebase`) — deleting it in a later commit does not remove it from history.
+- **False positive (e.g., unit test fixture):** Commit `.grs/secrets-allowlist.json` (`version: 1`, `allowlist: [{ patternId, path, reason }]`). Invalid JSON blocks **all** pushes to that branch until fixed.
 
-Even when your CMR app lives in a **Dataverse-free Personal Developer Environment**, its Dataverse connector (`shared_commondataserviceforapps`) can point straight at **`<YOUR_SOLUTION_NAME>`'s tables in `<YOUR_ENV_ALIAS>`**:
+</details>
+
+## 5. Cross-Environment Dataverse, Connectors & CSP
+
+**Hosting location ≠ data location.** Even when your CMR App runs in a Dataverse-free Personal Developer Environment, its Dataverse connector (`shared_commondataserviceforapps`) can target **`<YOUR_SOLUTION_NAME>`'s tables in `<YOUR_ENV_ALIAS>`** directly!
+
+> [!TIP] Always Use `shared_commondataserviceforapps`
+> Pass `--dataverse-environment-id <env-guid>` and run one command per table (no `--dataset`). Never substitute legacy `shared_commondataservice` or ambiguous `dataverse`.
 
 ```bash
-# Fixed existing table in another Dataverse environment (run once per table; no --dataset):
 ms app add data-source --connector shared_commondataserviceforapps --as table --dataverse-environment-id <env-guid> --table <YOUR_PREFIX>_equipmentasset
-
-# Action mode (also useful for dynamic org selection via *WithOrganization or working around Issue #20):
-ms app add data-source --connector shared_commondataserviceforapps --as action --dataverse-environment-id <env-guid> --table <YOUR_PREFIX>_equipmentasset
 ```
 
-- Always use **`shared_commondataserviceforapps`** (never legacy `shared_commondataservice` or ambiguous `dataverse`).
-- Run `ms app refresh data-source` whenever table columns change, or `ms app remove data-source --name <name>` to unbind cleanly.
+> [!WARNING] Default CSP Blocks Raw `fetch()`
+> CMR enforces a strict 15-directive **Content Security Policy** (`connect-src 'self'`). All data calls flow through generated connector services — never call external APIs with raw `fetch()` unless an admin adds that origin to CSP. Office 365 user photos work cleanly as base64 `data:` URIs (`img-src 'self' data:`).
 
-### Connector Governance, Shared Connections & CSP
+<details>
+<summary>See more: Default 19 Connectors, Blocked Actions & Shared Connection `allowedActions`</summary>
 
-- **Design-time policy visibility:** `ms connector list` (and `--only-allowed`) + `ms connector list-actions --connector <id>` surface org DLP/ACP blocks *before* you write UI code; blocked operations are stripped from `generated/`.
+- **Design-time policy check:** Run `ms connector list` and `ms connector list-actions --connector <id>` to inspect org DLP/ACP before coding; blocked actions are automatically omitted from `generated/`.
 - **Default Environment Group baseline:** Curates **19 Microsoft Entra-only connectors** (SharePoint, OneDrive, Word, OneNote, Teams, Outlook, O365 Groups/Users, Planner, To Do, Bookings, Forms, Excel, Dataverse, Power BI, Azure Data Explorer, Viva Engage, Azure DevOps) + **12 first-party MCP servers** (Work IQ suite, Power Apps MCP, Fabric MCP, Microsoft Learn MCP).
-- **Blocked escape-hatch actions by default:** Open-ended *"Send an HTTP request"* actions, Excel *"Run script"*, Dataverse *"Perform an unbound/bound action"*, and **Power BI DAX query actions (`ExecuteDatasetQuery`, `ExecuteDatasetQueriesJson`)** in the default CMR ACP *(allowed in environments with broader ACP/DLP)*.
-- **Shared Connections & `allowedActions`:** When a connector uses a shareable auth type (e.g., SQL Server Auth), the CLI records `sharedConnectionId` in `ms.config.json`. CMR routes calls through a **connection proxy** that blocks everything not explicitly declared in `allowedActions` (`["get","post","patch","delete"]` for tables; exact case-sensitive Action IDs for action connectors). Deploy fails if `allowedActions` is missing.
-- **Content Security Policy (CSP — 15 default directives, enforced):**
-  - `connect-src 'self'` blocks raw browser `fetch()` to external domains (all connector traffic flows through the CMR host gateway).
-  - `img-src 'self' data:` supports Office 365 user photos returned as base64 `data:` URIs.
-  - `frame-ancestors 'self' https://*.powerapps.com` prevents unauthorized iframe embedding until an admin adds host origins (e.g., SharePoint).
+- **Blocked escape-hatch actions by default:** *"Send an HTTP request"* actions, Excel *"Run script"*, Dataverse unbound/bound actions, and **Power BI DAX (`ExecuteDatasetQuery`, `ExecuteDatasetQueriesJson`)** in the default CMR ACP *(allowed in environments with broader ACP/DLP)*.
+- **Shared Connections (`sharedConnectionId`):** Routed through CMR's **connection proxy**, which blocks everything not explicitly declared in `allowedActions` (`["get","post","patch","delete"]` for tables; exact case-sensitive Action IDs for action connectors). Deploy fails if `allowedActions` is missing.
+- **Keep codegen synced:** Run `ms app refresh data-source` when columns change, or `ms app remove data-source --name <name>` to unbind.
 
-## 6. App-Owned Persistence: Dataverse vs. Fabric BaaS (Preview) vs. App State
+</details>
 
-| Persistence Option | Skill / Command | Status | Data Permission Behavior | Best For |
-| --- | --- | --- | --- | --- |
-| **Cross-Env Dataverse** | `/add-dataverse` (`shared_commondataserviceforapps`) | **GA** | Per-user Entra ID + Dataverse Security Roles | Existing enterprise tables & solutions (`<YOUR_SOLUTION_NAME>`) |
-| **Fabric BaaS (Rayfin 2.x)** | `/add-backend` → `ms app add backend --provider fabric` | **Preview** | **Sharing the app auto-shares the Fabric DB with the same users!** | App-owned relational database (`rayfin/data/*.ts`, `@microsoft/cmr-apps/rayfin`) without Azure/Dataverse setup |
-| **Built-in App State** | `/state` → `ms project state ...` | **Experimental** | Host-authenticated NoSQL (`/.ms/state/...`) + 10 MiB attachments | Lightweight app state (requires `devMode: 'localGateway'` & enabled `state` feature flag) |
-| **M365 / SQL Connectors** | `/add-sharepoint`, `/add-excel`, `/add-data-source` | **GA** | Per-user OAuth OR **Shared Connection + `allowedActions`** | Existing SharePoint lists, Excel workbooks, or SQL tables |
+## 6. App-Owned Persistence: Dataverse vs. Fabric Database (Preview) vs. App State
 
-> **Two Critical Fabric BaaS Rules (Preview):**
-> 1. Even though `ms feature status --name fabric` defaults to enabled in CLI v1.1+, the target environment must have **Allow Backend as a Service (Fabric) for Copilot Managed Runtime** enabled by an admin AND a Power BI Pro / PPU / Fabric Free license + Copilot Credits.
-> 2. **Use `native` Git with Fabric BaaS:** Sharing currently fails on apps combining an external GitHub repo (`--repo <url>`) with Fabric BaaS (*GitHub Issue #45*).
+Pick the right data layer based on who owns the records:
 
-## 7. Sharing, Collaboration & Connecting to Existing Apps
-
-### Access Levels & Revocable Links
-
-| Method | Command | Grants | Crucial Detail |
-| --- | --- | --- | --- |
-| **Named Play** | `ms app share alice@contoso.com` | Run the live app (`play` default) | Accepts emails, Entra groups, or Service Principal **object IDs** |
-| **Named Edit** | `ms app share bob@contoso.com --access edit` | Contribute, preview, deploy + **native Git clone/push** | Independent of `play` (`unshare --access edit` keeps `play`). For GitHub repos, grant GitHub repo write access separately! |
-| **Named Test** | `ms app share qa@contoso.com --access test` | Test operator access | Supported in `ms` CLI v1.0.1 / v1.1.0 |
-| **Org Share Link** | `ms app share link create \| list \| revoke --link-id <id>` | JIT `Microsoft App Reader` (`play`) for tenant members | **Revoking strips role assignments from every prior redeemer** before deleting the link |
-| **Owner Handover** | `ms admin add owner` / `remove owner --app <guid>` | Native Git repository ownership (Global/PP Admin) | Cannot remove last owner; MAC `All apps` Owner column currently stays on original creator |
-
-> **App Sharing ≠ Data Sharing:** Except for Fabric BaaS, sharing an app grants access to the **app UI**, not the underlying data sources (Dataverse/SharePoint/Outlook still check each user's Entra permissions on consent). Also note: **Guest (B2B) users cannot currently open CMR apps** even when the guest toggle is On.
-
-### Two Ways to Connect to an Existing App
-
-1. **Collaborate on an existing CMR app (teammate, Cowork, or Copilot Studio app):** Owner runs `ms app share <email> --access edit` → you run `ms app list --permission edit` → `ms app clone --app <app-id> [dir]` → `npm install` → `ms app dev` → branch, commit, push, preview, deploy! *(For GitHub-backed apps, use `git clone <url>` instead of `ms app clone`.)*
-2. **Onboard an existing non-CMR web app (`/init-app`):** From the existing Vite/React app's root, run `ms app init --display-name "<name>"` (preserving any existing `origin` under another remote name if rebinding to `--repo native`), wire `@microsoft/cmr-apps-vite-plugin`, build, and launch `ms app dev`.
-
-## 8. Governance (MAC vs. PPAC Reality), Auditing & Licensing
-
-### Why Your Non-Routed Environment Group Isn't Shown in MAC (Important Admin Catch!)
-
-- **Microsoft 365 Admin Center (`Apps > Settings > Environment groups`) mirrors PPAC's `Tenant settings > Environment routing` panel** — so MAC only displays Environment Groups that have an **Environment Routing rule** pointing to them (such as the auto-created **Default** group routed to `Everyone`).
-- **Default group rules do NOT apply globally to environments outside that group!** If you deploy a CMR app via CLI (`--environment-id`) into a shared Managed Environment inside a separate PPAC Environment Group (e.g., `Group 1`) that has no routing rule, **that environment is governed by its own group's rules + PPAC classic DLP**, *not* the Default Environment Group!
-
-| Setting / Governance Surface | **MAC** (`Apps > Settings > Environment groups`) | **PPAC** (`Manage > Environment groups` / `Copilot > Settings > Managed apps`) |
+| Data Need | Best Choice | Permission Behavior |
 | --- | --- | --- |
-| **Connectors & MCP Servers (ACP)** | Routed groups | **All** Environment Groups (*ACP* + *ACP only*) + classic DLP (`Manage > Data policies`) |
+| Existing corporate/solution tables | **Cross-Env Dataverse** (`/add-dataverse`) | Per-user Entra ID + Dataverse Security Role |
+| New app-owned relational tables | **Fabric Database (Preview)** (`/add-backend`) | **Sharing the app auto-shares the Fabric DB!** |
+| Lightweight NoSQL + attachments | **Built-in App State (Experimental)** (`/state`) | Built-in host store (`localGateway` locally) |
+| Existing lists / workbooks / SQL | **Connectors** (`/add-sharepoint`, `/add-excel`, SQL) | Per-user OAuth OR Shared Connection + `allowedActions` |
+
+> [!WARNING] Two Fabric Database (Preview) Requirements
+> 1. Even when CLI `fabric` is enabled, your environment's admin must turn on **Allow Backend as a Service (Fabric)** + users need Power BI Pro / PPU / Fabric Free + Copilot Credits.
+> 2. **Use `native` Git with Fabric:** Sharing currently fails on GitHub-backed (`--repo <url>`) Fabric apps (*GitHub Issue #45*).
+
+## 7. Sharing (`play` vs. `edit`), Cloning Existing Apps & Links
+
+Every CMR App starts **private to its owner** until shared. You can grant named **`play`** access, named **`edit`** access (which also unlocks Git clone/push), or generate a revocable org-wide **Share Link**.
+
+> [!IMPORTANT] App Sharing ≠ Data Sharing
+> Except for **Fabric Database**, sharing an app grants access to the **UI only** — connectors like Dataverse, SharePoint, and Outlook still enforce each user's own Entra permissions (and show a first-launch consent dialog). Also note: **Guest (B2B) users cannot currently open CMR Apps** even if the guest toggle is On.
+
+> [!TIP] Two Ways to Connect to an Existing App
+> - **Already a CMR App** (teammate, Copilot Cowork, or Copilot Studio app): Get `--access edit` → `ms app list --permission edit` → **`ms app clone --app <guid>`** → `npm install` → `ms app dev`.
+> - **Non-CMR React/Vite web app** (no `ms.config.json`): Run **`/init-app`** (`ms app init`) from the app root — registers it without overwriting your code!
+
+<details>
+<summary>See more: Sharing Commands, Revoking Links & Ownership Transfer</summary>
+
+| Action | Command | Key Detail |
+| --- | --- | --- |
+| **Named Play** | `ms app share alice@contoso.com` | Run only (default). Accepts emails, groups, or Service Principal **object IDs**. |
+| **Named Edit** | `ms app share bob@contoso.com --access edit` | Contribute + native Git access. Independent of `play` (`unshare --access edit` keeps `play`). For GitHub repos, grant GitHub access separately! |
+| **Named Test** | `ms app share qa@contoso.com --access test` | Test operator access (active in `ms` CLI v1.0.1 / v1.1.0). |
+| **Org Share Link** | `ms app share link create \| list \| revoke --link-id <id>` | JIT `Microsoft App Reader` (`play`). **Revoking strips role assignments from every prior redeemer** before deleting the link. |
+| **Owner Handover** | `ms admin add owner` / `remove owner --app <guid>` | Platform-managed Git only (Global/PP Admin). Cannot remove last owner; MAC `All apps` Owner column currently keeps showing original creator. |
+
+*macOS tip:* If `ms app clone` hits a libcurl TLS 1.3 error on macOS, prefix it with `GIT_SSL_VERSION= ms app clone --app <guid>`.
+
+</details>
+
+## 8. Governance (MAC vs. PPAC Reality), Auditing & Copilot Credits
+
+CMR governance spans **Microsoft 365 Admin Center (MAC)** and **Power Platform Admin Center (PPAC)** — and understanding one key scoping rule avoids almost all admin confusion:
+
+> [!WARNING] Why Non-Routed Environment Groups Don't Appear in MAC
+> **MAC (`Apps > Settings > Environment groups`) only lists Environment Groups attached to an Environment Routing rule** (such as the **Default** group routed to `Everyone`). Default group rules do **not** apply globally! If you deploy via CLI (`--environment-id`) into a shared environment inside a non-routed PPAC Environment Group (e.g., `Group 1`), **that group's PPAC rules + classic DLP govern it — not the Default group**.
+
+> [!IMPORTANT] Runtime Licensing & Copilot Credits
+> - **Building with `ms` CLI:** Free (no license required).
+> - **Running ANY CMR App (even `ms app dev`):** Requires **Power Apps Premium** (used first — zero credits consumed) **OR** a **Copilot Credits spending policy selecting `Copilot Managed Runtime`** (**0.1 credits/API call**, including static assets at launch).
+> - **Does NOT cover runtime:** M365 E3/E5 or D365 Power Apps seeded rights, M365 Copilot alone, or app sharing.
+
+<details>
+<summary>See more: MAC vs. PPAC Admin Matrix, Mixed ACP/DLP Rules & Purview Audit</summary>
+
+### Where Each Governance Control Lives
+
+| Control | **MAC** (`Apps > Settings > Environment groups`) | **PPAC** (`Manage > Environment groups` / `Copilot > Settings > Managed apps`) |
+| --- | --- | --- |
+| **Connectors & MCPs (ACP)** | Routed groups | **All** Environment Groups (*ACP* + *ACP only*) + classic DLP (`Manage > Data policies`) |
 | **Content Security Policy (CSP)** | Routed groups | **All** Environment Groups (*Content security policy* rule) |
-| **CMR Sharing & Fabric BaaS** | Primary UI (routed groups) | Check tenant's PPAC group rules blade; PPAC's documented sharing rules cover Canvas/Agents/Flows |
-| **CLI App Creation & External Artifacts** | Not shown in MAC | **PPAC** (`Copilot > Settings > Managed apps` or Group Rules) |
-| **Inventory, Monitoring, Alerts & Copilot Credits** | **Primary** (`Apps > All apps`, `Apps > Monitor`, `Copilot > Cost management`) | `Manage > Inventory` (Item type = `Copilot Managed Runtime`) maps App → Environment |
+| **CMR Sharing & Fabric BaaS** | Primary UI (routed groups) | Check tenant's PPAC group rules blade |
+| **CLI Creation & External Artifacts** | Not shown in MAC | **PPAC** (`Copilot > Settings > Managed apps` or Group Rules) |
+| **Inventory, Monitoring & Credits** | **Primary** (`Apps > All apps`, `Apps > Monitor`, `Copilot > Cost management`) | `Manage > Inventory` (Item type = `Copilot Managed Runtime`) maps App → Environment |
 
-### Mixed ACP + Classic DLP Evaluation (On Existing Environment Groups)
+### Mixed ACP + Classic DLP Evaluation (Existing Environment Groups)
 
-| Group has ACP? | **ACP only** toggle | Effective Connector Policy |
+| Group has ACP? | **ACP only** | Effective Connector Policy |
 | --- | --- | --- |
-| No | Off | Classic DLP policies govern *(or unrestricted if none — MAC UI may misleadingly show "no connectors allowed" when no ACP exists)* |
+| No | Off | Classic DLP governs *(or unrestricted if none — MAC UI may misleadingly show "no connectors allowed" when no ACP exists)* |
 | No | On | Classic DLP ignored; unrestricted |
 | Yes | Off | **Both ACP and classic DLP enforced — most restrictive wins** |
 | Yes | On | Only ACP enforced; classic DLP ignored |
 
-### Auditing, Telemetry & Copilot Credits
+### Auditing & Telemetry
 
-- **Microsoft Purview Audit:** Workload **`Copilot`**, Record Type **`CopilotManagedRuntime` (`519`)**, **11 documented operations** (`Created...`, `Deployed...`, `Launched...`, `Edited...Permission`, `Created/Deleted...ShareLink`, `AdminSetQuarantineState...`). Raw `git push` events are not audited in Purview (use GHEC `--repo` if Git push audit trails are required).
-- **Monitoring:** MAC `Apps > Monitor` (5 metrics, 28-day retention, alert rules) + **Monitor Metrics Export API (Preview)** returning OTLP JSON + optional Application Insights via `setConfig({ logger: { logMetric } })` (requires CSP `connect-src` exception).
-- **Licensing & Copilot Credits:**
-  - **Build with `ms` CLI:** **No license required.**
-  - **Run ANY CMR app (including local `ms app dev`):** Requires **Power Apps Premium** (takes precedence — zero credits consumed up to daily PP request limits) **OR** a **Copilot Credits spending policy selecting `Copilot Managed Runtime`** (**0.1 Copilot Credits per API call**, where each static asset at launch + each connector/Dataverse call counts as 1 call; Work IQ billed separately).
-  - **Does NOT cover runtime:** M365 E3/E5 or Dynamics 365 Power Apps seeded rights, M365 Copilot license alone, or app sharing.
+- **Microsoft Purview Audit:** Workload **`Copilot`**, Record Type **`CopilotManagedRuntime` (`519`)**, **11 documented operations** (`Created`, `Deployed`, `Launched`, `EditedPermission`, `Created/DeletedShareLink`, `AdminSetQuarantineState`, etc.). Raw `git push` events are not audited in Purview (use GHEC `--repo` if needed).
+- **Monitoring:** MAC `Apps > Monitor` (5 metrics, 28-day retention, alert rules) + **Monitor Metrics Export API (Preview)** (OTLP JSON) + optional Application Insights (`setConfig({ logger: { logMetric } })` + CSP `connect-src`).
+
+</details>
 
 ## 9. Agents on CMR: Calling Agents, `msagent` CLI (Preview) & Code Agents
 
-1. **Calling Agents from inside a CMR Web App (Optional Lab 6.7):**
-   - **Copilot Studio (`/add-mcscopilot`):** Uses `ExecuteCopilot` / `ExecuteCopilotAsyncV2` for **standard-harness** agents *(note: Agentic Runtime / new Copilot harness `ExecuteCopilotAsyncV2OnAgenticRuntime` is internal-only and not generated by the CLI — GitHub #16)*.
-   - **Work IQ Copilot MCP (`/add-workiq`):** Stateful JSON-RPC via the plugin's `McpSession` wrapper *(billed separately from standard runtime calls)*.
-2. **Code-First Copilot Studio Agents with `msagent` CLI (Ignite Preview — Optional Lab 6.9):**
-   - Separate **.NET 10 global tool** (`Microsoft.Agents.Hosting.Cli` → `msagent`, `github.com/microsoft/AgentHosting.Cli`) + optional **`msagent-assistant`** plugin (9 skills + Copilot Studio Chat Canvas).
-   - Complements Section 8's MCP-first cloud authoring by adding **local Git-backed YAML/JSON definitions**, **named `dev`/`test`/`prod` deployments** (`msagent deployment create`), **CSV & AI-generated draft evaluations** (`msagent agent eval run --watch`), and **terminal / local Playground live testing** (`msagent test ask` / `playground`).
-3. **Code Agents on CMR (Early-Access Preview):** Custom agents written directly in code with your choice of model/orchestrator/harness, hosted on CMR with Entra ID, channels, and monitoring (`aka.ms/cmrcodeagents-signup`).
+CMR connects to Microsoft's agent ecosystem in **three ways** — calling agents from your web app (Lab 6.7), building Git-backed Copilot Studio agents locally with **`msagent`** (Lab 6.9), and hosting custom **Code Agents** (Early Access):
+
+> [!TIP] `msagent` (Lab 6.9) vs. Copilot Studio MCP (Section 8)
+> - **Section 8 (MCP-first):** Fastest cloud-native authoring with zero local files.
+> - **Lab 6.9 (`msagent` CLI, Preview):** Code-first Git YAML/JSON diffs, PR reviews, CSV & AI-generated evaluations, and named `dev` → `test` → `prod` deployments!
+
+<details>
+<summary>See more: Calling Agents (`/add-mcscopilot`, `/add-workiq`), `msagent` CLI & Code Agents</summary>
+
+- **Calling Copilot Studio (`/add-mcscopilot`):** Uses `ExecuteCopilotAsyncV2` for **standard-harness** agents *(note: new Agentic Runtime / GitHub Copilot harness `ExecuteCopilotAsyncV2OnAgenticRuntime` is internal-only — GitHub Issue #16)*.
+- **Calling Work IQ (`/add-workiq`):** Stateful JSON-RPC via the plugin's `McpSession` wrapper *(billed separately from standard `0.1`-credit CMR calls)*.
+- **`msagent` CLI (`Microsoft.Agents.Hosting.Cli`, .NET 10 tool):** Pairs with the optional `msagent-assistant` plugin (`microsoft/AgentHosting.Cli` — 9 skills + GitHub Copilot App's inline **Copilot Studio Chat Canvas**). Remember: cloud deployments, `msagent agent eval run`, and `msagent test ask` / `playground` invoke real cloud services and consume Copilot Credits.
+- **Code Agents on CMR (Early-Access Preview):** Author custom agents directly in code with your chosen model/orchestrator/harness, hosted on CMR with Entra ID, channels, and monitoring (`aka.ms/cmrcodeagents-signup`).
+
+</details>
