@@ -19,13 +19,13 @@ Before running Lab 6.1, spend five minutes reading this field guide. It explains
 
 ### Four First-Party Build Paths + Partners (Same Runtime Artifact)
 
-| Build Path | Audience | Where Created | Build Licensing |
-| --- | --- | --- | --- |
-| **Copilot Cowork** (Frontier) | Business users describing an app in chat | Personal Managed Env | M365 Copilot + user spending policy (**Copilot Cowork**) |
-| **Copilot Code** (Frontier) | Business users & devs with AI coding agent | Personal Managed Env | M365 Copilot + user spending policy (**Copilot Code**) |
-| **Copilot Studio → Apps** | Makers wanting visual plan / preview / publish | Personal Managed Env | Copilot Credits via environment billing |
-| **CMR CLI (`ms`) + SDK + Coding Agent Plugin** | Pro devs (GitHub Copilot, Claude Code, VS Code) | Personal env by default, **or any Managed Env via `--environment-id`** | **No license required** to create, build, or deploy |
-| **Lovable / Manus / Partners** | Teams using 3rd-party AI builders | Auto-provisioned or admin-designated Managed Env | Partner plan + CMR runtime billing |
+| Build Path | Status | Audience | Where Created | Build Licensing |
+| --- | --- | --- | --- | --- |
+| **Copilot Cowork** | **GA** *(with Cowork access)* | Business users describing an app in chat | Personal Managed Env | M365 Copilot + user spending policy (**Copilot Cowork**) |
+| **Copilot Studio → Apps** | **Preview** | Makers wanting visual plan / preview / publish | Personal Managed Env | Copilot Credits via environment billing |
+| **Copilot Code** | **Frontier Preview** | Business users & devs with AI coding agent | Personal Managed Env | M365 Copilot + user spending policy (**Copilot Code**) |
+| **CMR CLI (`ms`) + SDK + Coding Agent Plugin** | **GA** | Pro devs (GitHub Copilot, Claude Code, VS Code) | Personal env by default, **or any Managed Env via `--environment-id`** | **No license required** to create, build, or deploy |
+| **Lovable / Manus / Partners** | **GA / Partner** | Teams using 3rd-party AI builders | Auto-provisioned or admin-designated Managed Env | Partner plan + CMR runtime billing |
 
 > **Golden Routing Rule:** Never mix up **CMR Apps** (`ms`, `ms.config.json`, `generated/`) with **Power Apps Code Apps** (`pa`, `power.config.json`, `src/generated/` — Section 5). They have separate CLIs, hosting, and admin surfaces.
 
