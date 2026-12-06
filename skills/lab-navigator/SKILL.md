@@ -172,8 +172,12 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 | `7.3` | Extended | `labs/07-power-pages/03-cloud-flow-and-ai-summarization.md` |
 | `7.4` | Extended | `labs/07-power-pages/04-security-review-deploy-and-test.md` |
 | `8.1` | Extended | `labs/08-copilot-studio/01-author-equipment-desk-agent.md` |
-| `8.2` | Extended | `labs/08-copilot-studio/02-design-and-author-workflow.md` |
-| `8.3` | Extended | `labs/08-copilot-studio/03-preview-evaluate-and-credits.md` |
+| `8.2` | Extended | `labs/08-copilot-studio/02-enrich-knowledge-patch-and-settings.md` |
+| `8.3` | Extended | `labs/08-copilot-studio/03-workflows-inline-ai-and-troubleshooting.md` |
+| `8.4` | Extended | `labs/08-copilot-studio/04-preview-eval-suites-credits-and-publish.md` |
+| `8.5` | Extended | `labs/08-copilot-studio/05-optional-classic-harness-upgrade.md` |
+| `8.6` | Extended | `labs/08-copilot-studio/06-optional-msagent-cli-and-plugin.md` |
+| `8.7` | Extended | `labs/08-copilot-studio/07-optional-hybrid-mcp-and-msagent.md` |
 | `9.1` | Deep Dive | `labs/09-pro-dev-deep-dives/01-pcf-condition-gauge-control.md` |
 | `9.2` | Deep Dive | `labs/09-pro-dev-deep-dives/02-mcp-apps-tool-and-widget.md` |
 | `9.3` | Deep Dive | `labs/09-pro-dev-deep-dives/03-mobile-app-native-and-offline.md` |

@@ -67,7 +67,7 @@ Give me a crisp, read-only comparison tailored to my lab journey covering:
 
 - **Real cloud billing warning:** Authoring YAML/JSON files locally is free, but **`msagent agent deploy`**, **`msagent agent eval run`**, **`msagent test ask`**, and **`msagent test playground`** invoke the real Copilot Studio cloud runtime and **consume Copilot Credits**. Always use a non-Production environment and confirm before deploying or running evals.
 - **Public Preview disclaimer:** `msagent` is actively evolving — check `msagent --help` if a flag name shifts in a newer prerelease (`dotnet tool update --global Microsoft.Agents.Hosting.Cli --prerelease`).
-- **Compare with Section 8:** Once you reach **[Section 8 · Copilot Studio](../08-copilot-studio/README.md)**, you'll see the cloud-native MCP alternative side by side with `msagent`!
+- **Deep Dive in Section 8:** Want the full `msagent-assistant` plugin walkthrough (`add-knowledge`, `add-skill`, `add-channel`, Chat Canvas) AND the **Hybrid Copilot Studio MCP + `msagent` CLI** round-trip workflow? Continue to **[Lab 8.6](../08-copilot-studio/06-optional-msagent-cli-and-plugin.md)** and **[Lab 8.7](../08-copilot-studio/07-optional-hybrid-mcp-and-msagent.md)** inside **[Section 8 · Copilot Studio](../08-copilot-studio/README.md)**!
 
 ## Verify It Worked
 

@@ -1,35 +1,43 @@
 # Copilot Studio — Knowledge & Authoring Guide
 
-Copilot Studio supports **three distinct AI-assisted authoring families** today. Spend 2 minutes understanding when to use each one — plus how drafts, workflows, and Copilot Credits work — before running Section 8.
+Copilot Studio supports **three distinct AI-assisted authoring families** today — and you can even combine **MCP-first cloud authoring** with the **Public Preview `msagent` CLI** on the exact same agent! Spend 2 minutes scanning how the MCP toolset, workflows, evaluations, `msagent`, and harness boundaries fit together before starting Section 8.
 
 ## 1. Three Copilot Studio Authoring Families Compared
 
 | Authoring Path | Where Used in These Labs | How It Works | Best For |
 | --- | --- | --- | --- |
-| **MCP-First Cloud Authoring** (`@microsoft/copilot-studio-mcp`) | **Section 8** *(Labs 8.1–8.3)* | Authors agents & workflows directly in the cloud via MCP — **zero local YAML cloning required** | Fastest cloud iteration, natural-language agent & workflow creation, instant draft preview & credit checks |
-| **`msagent` CLI (Ignite Preview)** (`Microsoft.Agents.Hosting.Cli`) | **Section 6** *(Optional Lab 6.9)* | Local Git-backed YAML/JSON files, PR diffs, CSV/generated evaluations, named `dev` → `test` → `prod` deployments | Engineering teams wanting full Git SDLC, regression test sets, and multi-environment promotion |
-| **Classic Local YAML Plugin** (`agent.mcs.yml` + Manage/Advisor/Author/Test) | Legacy / existing cloned agents | Clones an existing cloud agent locally (`agent.mcs.yml`), edits YAML, pushes back, and tests via DirectLine/Kit | Maintaining existing classic-YAML repositories or migrating legacy topic trees |
+| **MCP-First Cloud Authoring** ([`@microsoft/copilot-studio-mcp`](https://github.com/microsoft/copilot-studio-mcp)) | **Section 8** *(Labs 8.1–8.5)* | Launches via `npx -y @microsoft/copilot-studio-mcp@latest` (stdio); authors modern-harness agents & workflows directly in the cloud with **zero local YAML required** | Fastest cloud iteration, live connection/model discovery, local knowledge file uploads, surgical `patch`ing, single-node draft tests, formal eval suites, credit analytics & classic upgrades |
+| **`msagent` CLI & `msagent-assistant` Plugin (Public Preview)** ([`microsoft/AgentHosting.Cli`](https://github.com/microsoft/AgentHosting.Cli)) | **Section 8** *(Optional Labs 8.6–8.7)* & **Lab 6.9** | `.NET 10` global tool (`dotnet tool install microsoft.agents.hosting.cli --prerelease -g`) + optional 9-skill plugin & in-app Chat Canvas; stores local Git-backed YAML/JSON & `SKILL.md` bundles | Engineering teams wanting Git PR diffs, `dev` → `test` → `prod` deployment slots, per-slot connection bindings, automated CSV CI/CD eval suites & local Playground testing |
+| **Classic Local YAML Plugin** (`agent.mcs.yml` + Manage/Advisor/Author/Test) | Legacy / existing cloned classic agents | Clones classic standard-harness agents locally, edits YAML, pushes back, and tests via DirectLine/Kit | Maintaining existing classic-YAML repositories (or use **Lab 8.5 `classic-upgrade`** to non-destructively copy them to the modern harness!) |
 
-> [!TIP] Why Section 8 Starts MCP-First
-> MCP-first authoring lets you go from plain English to a grounded cloud **Equipment Desk Agent** + **Agent Workflow** in minutes with zero local file drift — and you can combine it anytime with **`msagent` (Lab 6.9)** when you want Git-based multi-environment ALM!
+> [!TIP] Best Together — The Hybrid MCP + `msagent` Loop (Lab 8.7)
+> You don't have to pick only one! Prototype, upload knowledge files, wire workflows, and audit Copilot Credits in the cloud with **`copilot-studio` MCP** (`8.1`–`8.4`), then **clone** that exact agent into Git with **`msagent` CLI** (`8.7`) for PR reviews, reusable `SKILL.md` bundles, CSV regression suites, and multi-environment promotion — pulling cloud changes safely via `msagent agent pull`!
 
-## 2. Conversational Agents vs. Agent Workflows
+## 2. Full `copilot-studio` MCP Tool & Skill Catalog
 
-- **Agents (`agent-authoring` — Lab 8.1):** Open-ended conversational assistants combining system instructions, grounded knowledge sources (Dataverse, SharePoint, web), and callable tools/connectors.
-- **Agent Workflows (`workflow-design` → `workflow-authoring` — Lab 8.2):** Deterministic, repeatable multi-step routines (like a scheduled triage digest or structured escalation pipeline) where you design triggers, inputs, AI steps, and outputs upfront before authoring.
+Once signed in and bound to an environment, `@microsoft/copilot-studio-mcp@latest` exposes **5 core tools** and **6 guidance skills**:
 
-> [!IMPORTANT] Always Plan Workflows Before Authoring
-> Running `workflow-design` before `workflow-authoring` validates triggers, data sources, and connector references upfront so your saved workflow compiles cleanly on the first pass.
+| MCP Tool | Key Capabilities Explored in Section 8 |
+| --- | --- |
+| **`discover_resources`** | `describe_actions` (exact side-effect contracts), `list_connections` (verified Dataverse logical `connectionReference` names & `connectionId`s), `search_operations`, `get_operation_schema`, `callable_workflows`, `connectable_agents`, `foundry_knowledge_bases` |
+| **`manage_agents`** | `list`, `get_summary`, `get_definition` (`view: "outline"` & component reads), `validate`, `create`, `update`, **`patch`** (`dryRun: true` + `expectedRevision`), **`upload_knowledge_file`**, multi-turn **`test`** (`conversationId`), **`generate/create/start/get_evaluation_*`**, **`publish`** / `get_publish_status`, `set_channel`, sharing, and **`classic-upgrade`** (`list_classic` → `create_upgrade_copy`) |
+| **`manage_workflows`** | `list`, `get_summary`, `get_definition`, `validate`, `create`, `update`, **`test_node`** (test one AI/connector step on an *unpublished* draft!), **`generate/set/run_node_evaluation`** (judge-model grading on Inline Agent nodes), `publish`, `test`, `list_runs`, `inspect_run`, `list_run_actions`, and classic workflow upgrades |
+| **`get_consumption`** | `environment_capacity` (entitlements), `agent_usage`, `workflow_usage`, `workflow_inline_agent_node_usage` (includes nonbillable quantities), `agents_and_workflows_breakdown`, and `environment_insights` |
+| **`get_copilot_studio_skills`** | Loads authoritative guidance & schemas: `agent-authoring` (+ `configuration.md`, `models.json`, `resources/patch.md`), `workflow-design`, `workflow-authoring`, `workflow-troubleshooting`, `testing-and-credits`, and `classic-upgrade` |
 
-## 3. Draft Preview, Evaluations & Explicit Publishing Gate
+> [!IMPORTANT] Always Prefer MCP Tools & Surgical `patch` on Modern Agents
+> - When wiring M365 or Dataverse tools in `agent-authoring`, prefer **first-party MCP tools** (`shared_commondataserviceforapps` → `InvokeMCP`, Teams/Outlook/SharePoint/OneDrive MCP, or Work IQ MCP requiring **both** `shared_a365copilotchatmcp` + `shared_a365memcp`) over duplicating granular connector actions.
+> - Use **`manage_agents(action=patch)`** (with `view: "outline"` and `dryRun: true`) for day-2 edits — `update` replaces the whole definition and deletes omitted tools or knowledge sources!
 
-Editing an agent via MCP saves changes to a **cloud draft** — live users are unaffected until you explicitly publish!
-- Use **`testing-and-credits` (Lab 8.3)** to run preview conversations and verify grounded responses against your draft *before* publishing.
-- Once verified and published, your **Equipment Desk Agent** works natively in Copilot Studio, Microsoft 365 Copilot, Teams, and `Web app` / `MCP` / `A2A` channels!
+## 3. Drafts, Evaluations, Drift Protection & Explicit Gates
+
+- **Drafts vs. Published Versions:** Saving an agent or workflow via MCP writes a **cloud draft** only — live users are unaffected until you explicitly approve `publish` (and verify `get_publish_status` = `Finished`).
+- **Real Side Effects & Copilot Credits:** Draft previews (`manage_agents(action=test)`), single-node draft tests (`manage_workflows(action=test_node)`), formal evaluation runs, and `msagent` `deploy` / `eval run` / `test ask` / `playground` invoke real cloud services, can trigger connected tools, and **consume Copilot Credits**.
+- **Public Preview `msagent` Drift & Pull Safety (Labs 8.6–8.7):** When combining MCP cloud edits with local `msagent` Git workspaces, `msagent agent deploy` refuses if the cloud changed since your last sync. Always commit/back up local changes and run **`msagent agent pull`** to reconcile via `git diff` rather than blindly passing `--overwrite`.
 
 ## 4. Copilot Credits & Standard vs. Modern Harness Integration
 
-- **Live Consumption Visibility (`get_consumption`):** Before rolling an agent out to a team, inspect real Copilot Credits usage and remaining environment capacity directly through the MCP server.
+- **Live Consumption Visibility (`get_consumption`):** Inspect real Copilot Credits usage (UTC date ranges with reporting lag — `noRecords`/`unreported` is not measured zero!) and point-in-time `environment_capacity` (`unlimited`, `notEntitled`, `unknown`, `metered`) directly through MCP.
 - **Embedding inside Section 5 Code Apps & Section 6 CMR Apps:**
   - **Standard-harness agents** are easily supported out of the box via **`/add-mcscopilot`** (`shared_microsoftcopilotstudio` → `ExecuteCopilotAsyncV2`).
   - **Modern / GitHub Copilot harness agents** — including the **Contoso Equipment Desk Agent** created by `copilot-studio` MCP in Section 8 — cannot currently be invoked via `ExecuteCopilotAsyncV2` because `ExecuteCopilotAsyncV2OnAgenticRuntime` is internal-only (`microsoft/Copilot-Managed-Runtime#16`), and `@microsoft/agents-copilotstudio-client` currently supports standard-harness agents only.
@@ -39,8 +47,11 @@ Editing an agent via MCP saves changes to a **cloud draft** — live users are u
     3. **Standard-harness facade agent:** Invoke a standard-harness agent via `ExecuteCopilotAsyncV2`, optionally delegating to your modern-harness agent via **A2A connected agent** or a Power Automate flow.
 
 <details>
-<summary>See more: Expanding Section 8 Later</summary>
+<summary>See more: Official Documentation & Public Preview Links</summary>
 
-Section 8 is structured so additional optional deep-dive chapters (advanced knowledge grounding, MCP tool bindings, autonomous triggers, multi-agent orchestration, channel publishing to Teams/M365 Copilot, and evaluation suites) can plug straight in right after Lab 8.3!
+- [Connect to Microsoft Copilot Studio with MCP (Microsoft Learn)](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/copilot-studio-mcp)
+- [microsoft/copilot-studio-mcp on GitHub](https://github.com/microsoft/copilot-studio-mcp)
+- [microsoft/AgentHosting.Cli (`msagent` CLI — Public Preview)](https://github.com/microsoft/AgentHosting.Cli)
+- [`msagent-assistant` Copilot Studio CLI Plugin (Public Preview)](https://github.com/microsoft/AgentHosting.Cli/blob/main/.github/plugins/msagent-assistant/README.md)
 
 </details>
