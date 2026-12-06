@@ -7,14 +7,14 @@
 
 Preview your draft **Contoso Equipment Desk Agent**, test **Equipment Triage
 Digest Workflow**, inspect real **Copilot Credits** consumption and capacity
-with **`testing-and-credits`**, and (optionally) publish your agent so it can
-be called straight from your Section 5 Power Apps Code App (`/add-mcscopilot`)!
+with **`testing-and-credits`**, and (optionally) publish your agent so it is
+ready for Microsoft 365 Copilot, Teams, Web app embed, or MCP/A2A channels!
 
 ## How It Works (Step-by-Step & Skills Breakdown)
 
 1. **Draft preview & workflow testing (`copilot-studio` MCP `testing-and-credits`):** Runs 3 realistic conversation tests against the draft agent and executes a live test payload against the workflow.
 2. **Copilot Credits inspection (`get_consumption`):** Reports real Copilot Credits usage and capacity honestly without claiming zero consumption.
-3. **Optional publish (`agent-authoring`):** Publishes the agent only if you approve — immediately unlocking `/add-mcscopilot` inside your Section 5 Power Apps Code App.
+3. **Optional publish (`agent-authoring`):** Publishes the modern (GitHub Copilot) harness agent only if you approve — unlocking live channels (M365 Copilot, Teams, `Web app` iframe, `MCP`/`A2A` preview channels).
 
 ## Copy Prompt
 
@@ -26,20 +26,21 @@ Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, o
 1. Run 3 realistic preview test prompts against "Contoso Equipment Desk Agent" (for example: asking what to do for a Critical gas detector drift with estimated cost 1,450; asking for a low-cost 150 firmware update; and asking how warranty expiry risk is triaged).
 2. Test "Equipment Triage Digest Workflow" with a sample input (Asset Tag: EQ-1002, Estimated Cost: 1450, Issue: O2 sensor drift on cold storage test) and inspect the actual returned triage brief.
 3. Check environment Copilot Credits consumption and capacity (get_consumption) and explain the actual usage metrics clearly without assuming zero usage.
-4. Ask me whether I want to publish "Contoso Equipment Desk Agent" now (if yes, publish cleanly and remind me that I can now wire it into my Section 5 Code App with /add-mcscopilot!).
+4. Ask me whether I want to publish "Contoso Equipment Desk Agent" now (if yes, publish cleanly and briefly explain the harness boundary for embedding it in Section 5 Code Apps or Section 6 CMR Apps: standard-harness agents work directly via `/add-mcscopilot` `ExecuteCopilotAsyncV2`, while this modern GitHub Copilot harness agent embeds via `Web app` iframe + CSP `frame-src`, `MCP`/`A2A` preview channel + Custom Connector, or a standard-harness facade agent).
 ```
 
 ## What to Expect & Approvals
 
 - `testing-and-credits` distinguishes draft preview results from published runtime behavior and reports real Copilot Credits capacity/consumption accurately.
 - Publishing the agent requires your explicit approval.
+- **Embedding in Code Apps (Lab 5.4) or CMR Apps (Lab 6.7):** Because `copilot-studio` MCP authors **modern (GitHub Copilot) harness** agents, `/add-mcscopilot` (`ExecuteCopilotAsyncV2`) does **not** invoke this agent directly today (`microsoft/Copilot-Managed-Runtime#16` — `ExecuteCopilotAsyncV2` supports **standard-harness** agents out of the box, while `ExecuteCopilotAsyncV2OnAgenticRuntime` is internal-only). To embed or call this modern-harness agent from a Code App or CMR App, use its **`Web app` iframe channel** (with admin CSP `frame-src` in CMR), its **`MCP`/`A2A` client channel (Preview)** wrapped as a Power Platform Custom Connector/MCP server, or a **standard-harness facade agent** delegating via A2A.
 
 ## Verify It Worked
 
 - [ ] Preview conversations confirm the agent enforces the > 1,000 approval justification rule accurately.
 - [ ] Workflow test run returned a structured triage brief (or if any step failed, you can also exercise `workflow-troubleshooting`!).
 - [ ] Copilot Credits consumption & capacity were inspected and summarized.
-- [ ] *(Optional)* Agent published and added to `<YOUR_SOLUTION_NAME>` (ready for `/add-mcscopilot` in Lab 5.4!).
+- [ ] *(Optional)* Agent published and added to `<YOUR_SOLUTION_NAME>` (ready for Teams, M365 Copilot, `Web app` iframe, or `MCP`/`A2A` channels!).
 
 ## Troubleshooting
 

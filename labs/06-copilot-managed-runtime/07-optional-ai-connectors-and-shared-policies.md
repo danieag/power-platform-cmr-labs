@@ -15,7 +15,7 @@ DevOps**!
 ## How It Works (Step-by-Step & Skills Breakdown)
 
 1. **Work IQ Copilot Search (`/add-workiq`):** Wires `shared_a365copilotchatmcp` with the plugin's production `McpSession` wrapper for stateful JSON-RPC M365 search (emails, Teams, SharePoint manuals).
-2. **Copilot Studio Agent Invocation (`/add-mcscopilot`):** Connects `microsoftcopilotstudio` (`ExecuteCopilotAsyncV2`) so the Workbench can query a published **standard-harness** Copilot Studio agent (like your Section 8 Equipment Desk Agent).
+2. **Copilot Studio Agent Invocation (`/add-mcscopilot`):** Connects `microsoftcopilotstudio` (`ExecuteCopilotAsyncV2`) so the Workbench can query any published **standard-harness** Copilot Studio agent directly — and outlines the 3 supported integration patterns for **modern / GitHub Copilot harness** agents (like the Section 8 Equipment Desk Agent).
 3. **Power BI ACP Live Governance Lab (`/list-connectors`):** Compares `ms connector list-actions --connector shared_powerbi` between your Personal Developer Environment (Default Environment Group ACP) and a shared environment (`<YOUR_ENV_ALIAS>`) to see firsthand how ACP blocks DAX queries (`ExecuteDatasetQuery`) in default groups while allowing Scorecards/Goals/Refresh/Export!
 4. **Shared Connections (`allowedActions`) & CSP Audit (`/add-data-source`):** Inspects how CMR's connection proxy enforces least-privilege `allowedActions` on `sharedConnectionId` references and verifies default 15-directive CSP (`connect-src 'self'`, `frame-ancestors`).
 5. **Additional M365 & DevOps Connectors (`/add-sharepoint`, `/add-excel`, `/add-onedrive`, `/add-azuredevops`):** Demonstrates adding any extra tabular or action connector via the canonical `/add-data-source` flow.
@@ -39,13 +39,13 @@ Inside workspaces/technician-shift-workbench, use the copilot-managed-runtime `/
 
 ### Option 2 — Invoke a Published Copilot Studio Agent (`/add-mcscopilot`)
 
-Wire the Microsoft Copilot Studio connector so technicians can ask questions directly to a published standard-harness Copilot Studio agent (such as your Section 8 **Contoso Equipment Desk Agent**).
+Wire the Microsoft Copilot Studio connector so technicians can ask questions directly to a published **standard-harness** Copilot Studio agent *(see the Standard vs. Modern Harness note below if you want to embed the Section 8 GitHub Copilot harness agent instead)*.
 
 ```text
 Inside workspaces/technician-shift-workbench, use the copilot-managed-runtime `/add-mcscopilot` skill (`microsoftcopilotstudio`, action mode):
 
-1. Inspect allowed actions via `ms connector list-actions --connector shared_microsoftcopilotstudio` (confirming `ExecuteCopilot` / `ExecuteCopilotAsyncV2` — and noting GitHub Issue #16: standard-harness agents work via `ExecuteCopilotAsyncV2`, while new Agentic Runtime / GitHub Copilot harness `ExecuteCopilotAsyncV2OnAgenticRuntime` is currently internal-only).
-2. Ask me for the published standard-harness agent name/identifier I want to invoke (or if I haven't completed Section 8 yet, scaffold a clean "Ask Equipment Agent" panel wired to the generated service with a configurable agent selector so I can plug in my Section 8 agent right away).
+1. Inspect allowed actions via `ms connector list-actions --connector shared_microsoftcopilotstudio` (confirming `ExecuteCopilot` / `ExecuteCopilotAsyncV2` — noting that standard-harness agents work out of the box via `ExecuteCopilotAsyncV2`, while modern / GitHub Copilot harness agents like the Section 8 MCP agent cannot use `ExecuteCopilotAsyncV2OnAgenticRuntime` yet because it is internal-only per GitHub Issue #16).
+2. Ask me for the published standard-harness agent name/identifier I want to invoke (or if I want to embed a modern-harness agent from Section 8 instead, walk me through the 3 supported workarounds: Web app channel iframe + admin CSP `frame-src`, MCP/A2A client channel wrapped in a Custom Connector/MCP server, or a standard-harness facade agent — while scaffolding a clean "Ask Equipment Agent" panel wired to the generated service).
 3. Run `npm run build`, restart `ms app dev`, and print my Local App Player URL.
 ```
 
@@ -100,7 +100,13 @@ Wire my chosen connector using its dedicated `copilot-managed-runtime` skill, ad
 ## Troubleshooting
 
 - **`shared_workiqmcp` SSE response error (GitHub Issue #49):** Prefer `/add-workiq` (`shared_a365copilotchatmcp`) with the plugin's `McpSession` class; if your tenant routes to `shared_workiqmcp`, check the latest `@microsoft/cmr-cli` release or track `microsoft/Copilot-Managed-Runtime#49`.
-- **Copilot Studio agent doesn't respond via `/add-mcscopilot`:** Confirm the target agent is **published** and uses the **standard Copilot Studio harness** (see GitHub Issue #16).
+- **Standard harness vs. Modern (GitHub Copilot) harness (`microsoft/Copilot-Managed-Runtime#16`):**
+  - **Standard-harness Copilot Studio agents** work easily out of the box with `/add-mcscopilot` (`ExecuteCopilotAsyncV2`).
+  - **Modern / GitHub Copilot harness agents** (including the **Contoso Equipment Desk Agent** built with `copilot-studio` MCP in Section 8!) cannot currently be called via `ExecuteCopilotAsyncV2` because `ExecuteCopilotAsyncV2OnAgenticRuntime` is internal-only (and `@microsoft/agents-copilotstudio-client` currently supports standard-harness agents only). To embed or call a modern-harness agent in CMR today, use one of 3 workarounds:
+    1. **`Web app` channel `<iframe>` + CMR CSP:** Enable the agent's `Web app` iframe channel and have an admin add its origin to `frame-src` / `child-src` in **M365 Admin Center → Apps → Settings → Environment groups → Content security policy**.
+    2. **`MCP client` or `A2A client` channel (Preview) → Power Platform Custom Connector / MCP server:** Expose the agent via its Entra-authenticated MCP/A2A endpoint (`MCS.InvokeAsMCP` / `MCS.InvokeAsA2A`, app ID `6f46e6ed-07bf-4616-80f0-47546850f654`), wrap it in a Power Platform Custom Connector or MCP server, allow it in ACP, and bind it in CMR — zero CSP changes needed and full user identity passthrough!
+    3. **Standard-harness facade agent:** Invoke a standard-harness agent via `ExecuteCopilotAsyncV2` that delegates to your modern-harness agent via **A2A connected agent** or a Power Automate flow.
+- **Copilot Studio agent doesn't respond via `/add-mcscopilot`:** Confirm the target agent is **published** and uses the **standard Copilot Studio harness** (see above and GitHub Issue #16).
 
 ## Next Step
 

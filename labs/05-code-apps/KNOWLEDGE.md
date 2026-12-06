@@ -49,7 +49,7 @@ Running `pa app add data-source` introspects live schemas and generates strongly
 ## 4. AI & Agent Integration (`/add-workiq` & `/add-mcscopilot`)
 
 - **Work IQ Copilot Search (`/add-workiq`):** Connects `shared_a365copilotchatmcp` using the skill's stateless-tolerant JSON-RPC **`McpSession`** wrapper (omits `Mcp-Session-Id` on `initialize`, sequences request IDs, and auto-retries on `-32001 Session not found`).
-- **Copilot Studio (`/add-mcscopilot`):** Connects `microsoftcopilotstudio` so your Code App can invoke a published Copilot Studio agent directly (such as your **Section 8 Equipment Desk Agent**).
+- **Copilot Studio (`/add-mcscopilot`):** Connects `microsoftcopilotstudio` (`ExecuteCopilotAsyncV2`) so your Code App can invoke any published **standard-harness** Copilot Studio agent out of the box. *(Note: **modern / GitHub Copilot harness** agents — such as the Section 8 agent built via `copilot-studio` MCP — currently cannot be called directly via `ExecuteCopilotAsyncV2` because `ExecuteCopilotAsyncV2OnAgenticRuntime` is internal-only per `microsoft/Copilot-Managed-Runtime#16`. Use the agent's **MCP/A2A client channel (Preview)** wrapped as a Power Platform Custom Connector/MCP server, a **`Web app` iframe**, or a **standard-harness facade agent** until the agentic operation is public.)*
 
 ## 5. Unlimited Frontend Craft (Optional Lab 5.6)
 
