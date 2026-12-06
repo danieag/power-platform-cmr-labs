@@ -85,7 +85,7 @@ scratch?
   **[danieag.github.io/power-platform-cmr-labs](https://danieag.github.io/power-platform-cmr-labs/)**
   *(or open `docs/index.html` locally)*, enter your **Environment Alias**,
   **Solution Name**, and **Publisher Prefix** once in the top bar, and every
-  **Copy Prompt** button across all 49 chapters updates automatically with zero
+  **Copy Prompt** button across all 53 chapters updates automatically with zero
   placeholder editing.
 
 ---
@@ -128,7 +128,7 @@ flowchart TB
 | Power Pages Site (`power-pages`) | **Yes** (`/setup-solution`) | **Yes** |
 | PCF Custom Control (`pcf`) | **Yes** (`pac pcf push`) | **Yes** (bound to form) |
 | **Copilot Managed Runtime (`copilot-managed-runtime`, `ms`)** | **No** — separate personal dev environment (`ms auth login`) | **Yes** (via `/add-dataverse`) |
-| **Copilot Studio (`copilot-studio` MCP)** | Environment-scoped agent/workflow (can add to solution) | **Yes** (and callable from Code App) |
+| **Copilot Studio (`copilot-studio` MCP + optional `msagent` CLI)** | Environment-scoped modern-harness agent/workflow (can add to solution; optional Git ALM via `msagent`) | **Yes** (Teams / M365 Copilot / `Web app` / `MCP` / `A2A`) |
 
 ---
 
@@ -154,7 +154,7 @@ flowchart TB
 | --- | --- | --- | --- | --- |
 | **6 · Copilot Managed Runtime (CMR Apps)** | 9 *(Guide + 5 core + 4 opt.)* | ~55 min+ | `copilot-managed-runtime` (all 25 skills: `/create-app`, `/init-app`, `/add-dataverse`, `/add-backend` Fabric database, `/state`, `/play`, `/deploy`, `/share`, `/share-link`, `/troubleshoot`, `/delete-app`, `ms app clone`, GitHub Actions) + Ignite Preview `msagent` CLI | [Open Section 6](labs/06-copilot-managed-runtime/README.md) |
 | **7 · Power Pages** | 4 | ~50 min | `power-pages` (`/create-site`, `/setup-solution`, `/create-webroles`, `/integrate-webapi`, `/add-cloud-flow`, `/add-ai-webapi`, `/audit-permissions`, `/security-review`, `/deploy-site`, `/activate-site`, `/test-site`) | [Open Section 7](labs/07-power-pages/README.md) |
-| **8 · Copilot Studio** | 3 | ~30 min | `copilot-studio` MCP (`agent-authoring`, `workflow-design`, `workflow-authoring`, `testing-and-credits`) | [Open Section 8](labs/08-copilot-studio/README.md) |
+| **8 · Copilot Studio** | 7 | ~45–80 min | `copilot-studio` MCP (`agent-authoring`, `patch`, `workflow-design/authoring/troubleshooting`, `testing-and-credits`, `classic-upgrade`) + optional Public Preview `msagent` CLI & `msagent-assistant` | [Open Section 8](labs/08-copilot-studio/README.md) |
 | **9 · Pro-Dev & Preview Deep Dives** | 4 | Pick any | `pcf`, `mcp-apps`, `mobile-app` (Private Preview), `process-intelligence` | [Open Section 9](labs/09-pro-dev-deep-dives/README.md) |
 
 ---

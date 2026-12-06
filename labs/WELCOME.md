@@ -5,7 +5,7 @@ Test Microsoft's official AI coding plugins for **Power Platform**, **Dataverse*
 ## How It Works (4 Quick Steps)
 
 1. **Install prerequisites once:** Run [`danieag/power-platform-cmr-setup`](https://github.com/danieag/power-platform-cmr-setup) to install only the CLIs and plugins for the tracks you want.
-2. **Personalize the top bar:** Set your **Environment Alias**, **Solution Name** (`ContosoEquipmentHub`), and **Prefix** (`dny`) once — every **Copy Prompt** across all 49 labs updates automatically.
+2. **Personalize the top bar:** Set your **Environment Alias**, **Solution Name** (`ContosoEquipmentHub`), and **Prefix** (`dny`) once — every **Copy Prompt** across all 53 labs updates automatically.
 3. **Pick your pace in Lab 0.2:** Choose **Path A** to build the 4 Dataverse tables from scratch, or **Path B** (~1 min starter zip import) to jump straight into Apps, Flows, Portals, or Agents.
 4. **Paste, review & approve:** Every prompt previews plans and dry-runs before writing to your environment — and Lab 0.1 automatically blocks `Production` environments.
 
