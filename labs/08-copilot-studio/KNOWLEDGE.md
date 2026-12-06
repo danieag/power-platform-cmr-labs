@@ -25,12 +25,18 @@ Copilot Studio supports **three distinct AI-assisted authoring families** today.
 
 Editing an agent via MCP saves changes to a **cloud draft** — live users are unaffected until you explicitly publish!
 - Use **`testing-and-credits` (Lab 8.3)** to run preview conversations and verify grounded responses against your draft *before* publishing.
-- Once verified and published, your **Equipment Desk Agent** can also be invoked directly from your **Section 5 Code App** (`/add-mcscopilot`) and **Section 6 CMR App** (Lab 6.7)!
+- Once verified and published, your **Equipment Desk Agent** works natively in Copilot Studio, Microsoft 365 Copilot, Teams, and `Web app` / `MCP` / `A2A` channels!
 
-## 4. Copilot Credits & Harness Nuances
+## 4. Copilot Credits & Standard vs. Modern Harness Integration
 
 - **Live Consumption Visibility (`get_consumption`):** Before rolling an agent out to a team, inspect real Copilot Credits usage and remaining environment capacity directly through the MCP server.
-- **Standard vs. Agentic Harness Note:** When calling a published Copilot Studio agent from external apps via the `microsoftcopilotstudio` connector (`ExecuteCopilotAsyncV2`), **standard-harness** agents work out of the box *(new Agentic Runtime / GitHub Copilot harness invocation is currently internal-only per `microsoft/Copilot-Managed-Runtime#16`)*.
+- **Embedding inside Section 5 Code Apps & Section 6 CMR Apps:**
+  - **Standard-harness agents** are easily supported out of the box via **`/add-mcscopilot`** (`shared_microsoftcopilotstudio` → `ExecuteCopilotAsyncV2`).
+  - **Modern / GitHub Copilot harness agents** — including the **Contoso Equipment Desk Agent** created by `copilot-studio` MCP in Section 8 — cannot currently be invoked via `ExecuteCopilotAsyncV2` because `ExecuteCopilotAsyncV2OnAgenticRuntime` is internal-only (`microsoft/Copilot-Managed-Runtime#16`), and `@microsoft/agents-copilotstudio-client` currently supports standard-harness agents only.
+  - **Three working patterns for modern-harness agents today:**
+    1. **`Web app` channel `<iframe>` + CMR CSP:** Enable the agent's `Web app` channel and have an admin allow its origin in `frame-src` / `child-src` (**M365 Admin Center → Apps → Settings → Environment groups → Content security policy**).
+    2. **`MCP client` or `A2A client` channel (Preview) → Power Platform Custom Connector / MCP server:** Register Entra delegated permissions (`MCS.InvokeAsMCP` / `MCS.InvokeAsA2A`, app ID `6f46e6ed-07bf-4616-80f0-47546850f654`), wrap the endpoint in a Power Platform Custom Connector / MCP server, allow it in ACP, and call it programmatically from **both** Code Apps and CMR with full user identity passthrough and no CSP changes.
+    3. **Standard-harness facade agent:** Invoke a standard-harness agent via `ExecuteCopilotAsyncV2`, optionally delegating to your modern-harness agent via **A2A connected agent** or a Power Automate flow.
 
 <details>
 <summary>See more: Expanding Section 8 Later</summary>
