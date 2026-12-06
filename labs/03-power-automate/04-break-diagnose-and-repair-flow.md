@@ -47,4 +47,8 @@ Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, o
 
 ## Next Step
 
-- Section 3 complete! Continue to **[Section 4 · Canvas Apps](../04-canvas-apps/README.md)** → **[Lab 4.1 — Create App & Connect Live Studio Coauthoring](../04-canvas-apps/01-create-app-and-connect-coauthoring.md)** — open its Markdown guide to review the steps and copy the full prompt (your agent also prints the pre-filled prompt right in chat).
+- **Core Track:** Section 3 core complete! Continue directly to **[Section 4 · Canvas Apps](../04-canvas-apps/README.md)** → **[Lab 4.1 — Create App & Connect Live Studio Coauthoring](../04-canvas-apps/01-create-app-and-connect-coauthoring.md)** — open its Markdown guide to review the steps and copy the full prompt.
+- **Optional Deep Dives (explore more FlowAgent MCP powers!):**
+  - **[Lab 3.5 — Autonomous `/build-flow`, 19 Built-In Templates & Live Entity Resolution](05-optional-templates-build-flow-and-approvals.md)** *(Dataverse webhook or Approval flow with `UpdateOnlyRecord`)*
+  - **[Lab 3.6 — `Apply to each` Iteration Debugging, Replay & Resubmit](06-optional-loop-debugging-replay-and-resubmit.md)** *(`get_run_action_repetitions` + `resubmit_run`)*
+  - **[Lab 3.7 — Enterprise Ops: Health Audit, Rollback, Confirmation Forms & Desktop RPA](07-optional-enterprise-ops-rollback-and-rpa.md)** *(`doctor`, `copy_flow`, `restore_backup` & `/manage-desktop-flows`)*
