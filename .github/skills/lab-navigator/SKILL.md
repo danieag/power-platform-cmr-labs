@@ -148,6 +148,9 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 | `3.2` | Core | `labs/03-power-automate/02-build-and-publish-escalation-flow.md` |
 | `3.3` | Core | `labs/03-power-automate/03-test-surgical-edit-and-backups.md` |
 | `3.4` | Core | `labs/03-power-automate/04-break-diagnose-and-repair-flow.md` |
+| `3.5` | Extended | `labs/03-power-automate/05-optional-templates-build-flow-and-approvals.md` |
+| `3.6` | Extended | `labs/03-power-automate/06-optional-loop-debugging-replay-and-resubmit.md` |
+| `3.7` | Extended | `labs/03-power-automate/07-optional-enterprise-ops-rollback-and-rpa.md` |
 | `4.1` | Core | `labs/04-canvas-apps/01-create-app-and-connect-coauthoring.md` |
 | `4.2` | Core | `labs/04-canvas-apps/02-bind-dataverse-tables.md` |
 | `4.3` | Core | `labs/04-canvas-apps/03-generate-field-checkin-screens.md` |
