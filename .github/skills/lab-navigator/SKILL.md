@@ -171,6 +171,7 @@ Use this canonical order when resolving `"Next step"`, `"Lab status"`, or
 | `6.7` | Extended | `labs/06-copilot-managed-runtime/07-optional-ai-connectors-and-shared-policies.md` |
 | `6.8` | Extended | `labs/06-copilot-managed-runtime/08-optional-github-and-cicd-actions.md` |
 | `6.9` | Extended | `labs/06-copilot-managed-runtime/09-optional-msagent-cli-copilot-studio.md` |
+| `6.10` | Extended | `labs/06-copilot-managed-runtime/10-optional-maker-to-prodev-handoff.md` |
 | `7.1` | Extended | `labs/07-power-pages/01-scaffold-portal-and-solution.md` |
 | `7.2` | Extended | `labs/07-power-pages/02-webroles-webapi-and-permission-audit.md` |
 | `7.3` | Extended | `labs/07-power-pages/03-cloud-flow-and-ai-summarization.md` |

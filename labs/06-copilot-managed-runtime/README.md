@@ -5,7 +5,7 @@ Build, preview, deploy, share, and collaborate on a modern **Technician Shift Wo
 ## Quick Facts
 
 - **Plugin & CLI:** `copilot-managed-runtime` (`@microsoft/cmr-cli` / `ms` · Node.js `24.11+` & Git)
-- **Time:** ~55 min core journey (`Labs 6.1–6.5`) + pick-any optional tracks (`Labs 6.6–6.9`)
+- **Time:** ~55 min core journey (`Labs 6.1–6.5`) + pick-any optional tracks (`Labs 6.6–6.10`)
 - **Hosting vs. Data:** Hosted outside Dataverse solutions, yet connects live to your `<YOUR_SOLUTION_NAME>` tables in `<YOUR_ENV_ALIAS>`
 - **Before You Start:** Read the short **[Knowledge & Architecture Guide](KNOWLEDGE.md)** for a plain-English tour of environments, Git, previews, sharing, and governance
 
@@ -43,7 +43,7 @@ Build, preview, deploy, share, and collaborate on a modern **Technician Shift Wo
 | [6.4](04-sharing-cloning-and-collaboration.md) | Sharing (`play` vs. `edit`), Cloning Existing Apps, Share Links & Ownership | ~12 min | `/share`, `/share-link`, `/list-apps`, `ms app clone` |
 | [6.5](05-init-existing-app-troubleshoot-and-cleanup.md) | Bring an Existing Web App (`/init-app`), Troubleshooting & Safe Cleanup | ~10 min | `/init-app`, `/troubleshoot`, `/report-issue`, `/delete-app` |
 
-### Optional Deep Dives & Ignite Preview Tracks *(Labs 6.6–6.9 — Pick Any)*
+### Optional Deep Dives & Ignite Preview Tracks *(Labs 6.6–6.10 — Pick Any)*
 
 | Chapter | Topic | Time | Skills Exercised |
 | --- | --- | --- | --- |
@@ -51,6 +51,7 @@ Build, preview, deploy, share, and collaborate on a modern **Technician Shift Wo
 | [6.7](07-optional-ai-connectors-and-shared-policies.md) | **Optional:** AI & Connector Power Pack — Work IQ, Copilot Studio, Power BI & Shared Connections | ~5–15 min | `/add-workiq`, `/add-mcscopilot`, `/add-data-source` |
 | [6.8](08-optional-github-and-cicd-actions.md) | **Optional:** Enterprise GitHub Integration & GitHub Actions CI/CD | ~10 min | `ms app pack`, GitHub Actions (`--repo none` / GHEC) |
 | [6.9](09-optional-msagent-cli-copilot-studio.md) | **Optional (Ignite Preview):** Code-First Copilot Studio Agents (`msagent` CLI) | ~15 min | `msagent` CLI, `msagent-assistant` |
+| [6.10](10-optional-maker-to-prodev-handoff.md) | **Optional:** Maker-to-Pro-Dev Handoff — Create in Copilot Studio / Cowork / Code, Edit via `ms` CLI | ~10 min | `/list-apps`, `ms app clone`, `/dev`, `/play`, `/deploy` |
 
 ---
 

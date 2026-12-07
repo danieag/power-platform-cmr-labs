@@ -83,4 +83,5 @@ Give me a crisp, read-only comparison tailored to my lab journey covering:
 
 ## Next Step
 
-- **Section 6 · Copilot Managed Runtime complete!** Continue to **[Section 7 · Power Pages](../07-power-pages/README.md)** → **[Lab 7.1 — Scaffold Portal & Solution](../07-power-pages/01-scaffold-portal-and-solution.md)**, or jump to **[Section 8 · Copilot Studio](../08-copilot-studio/README.md)** to compare MCP-first cloud agent authoring!
+- Try optional **[Lab 6.10 — Maker-to-Pro-Dev Handoff: Create in Copilot Studio / Cowork / Code, Edit via `ms` CLI](10-optional-maker-to-prodev-handoff.md)** to pull a browser-created CMR app into VS Code / GitHub Copilot, polish it on a branch, and redeploy!
+- Or continue to **[Section 7 · Power Pages](../07-power-pages/README.md)** → **[Lab 7.1 — Scaffold Portal & Solution](../07-power-pages/01-scaffold-portal-and-solution.md)**, or jump to **[Section 8 · Copilot Studio](../08-copilot-studio/README.md)** to compare MCP-first cloud agent authoring!
