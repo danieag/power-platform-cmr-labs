@@ -61,4 +61,5 @@ Walk me through onboarding an existing web app onto Copilot Managed Runtime, pra
   - **[Lab 6.7 — Optional: Work IQ, Copilot Studio, Power BI ACP & Shared Connections](07-optional-ai-connectors-and-shared-policies.md)**
   - **[Lab 6.8 — Optional: Enterprise GitHub Integration & GitHub Actions CI/CD](08-optional-github-and-cicd-actions.md)**
   - **[Lab 6.9 — Optional (Ignite Preview): Code-First Copilot Studio Agents (`msagent`)](09-optional-msagent-cli-copilot-studio.md)**
+  - **[Lab 6.10 — Optional: Maker-to-Pro-Dev Handoff (Copilot Studio / Cowork / Code → `ms` CLI)](10-optional-maker-to-prodev-handoff.md)**
 - Or continue straight to **[Section 7 · Power Pages](../07-power-pages/README.md)** → **[Lab 7.1](../07-power-pages/01-scaffold-portal-and-solution.md)**!

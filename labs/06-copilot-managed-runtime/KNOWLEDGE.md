@@ -16,7 +16,7 @@ Spend 3 minutes scanning the key takeaways below before starting Lab 6.1 — or 
 <summary>See more: 8 Real-World Enterprise Use Cases</summary>
 
 1. **Zero-Ops Internal Micro-Apps:** Shift handoff boards, field workbenches, or event trackers shipped with Entra SSO and zero Azure infrastructure.
-2. **Maker → Pro-Dev Handoff:** A teammate drafts an app in **Copilot Cowork** or **Copilot Studio**, grants you `--access edit`, and you run `ms app clone --app <guid>` to polish it in VS Code / GitHub Copilot.
+2. **Maker → Pro-Dev Handoff (Lab 6.10):** A teammate drafts an app in **Copilot Studio → Create apps**, **Copilot Cowork**, or **Copilot Code**, grants you `--access edit`, and you run `ms app clone --app <guid>` to polish, branch-preview, and redeploy it from VS Code / GitHub Copilot.
 3. **Cross-Environment Dataverse Frontends:** Host your CMR App in a Dataverse-free Personal Developer Environment while binding live tables from `<YOUR_SOLUTION_NAME>` in `<YOUR_ENV_ALIAS>` (`--dataverse-environment-id`).
 4. **App-Owned Records via Fabric Database (Preview):** Add a managed relational database (`ms app add backend --provider fabric`) where sharing the app **automatically shares database access**.
 5. **Scoped Shared Connections:** Expose a shared SQL database via CMR's connection proxy with least-privilege `allowedActions` (e.g., `["get"]` only) — end users never need their own DB accounts.
