@@ -54,6 +54,7 @@ Approve the "Fleet Health & SLA Command Center" plan. Write genpage-plan.md, gen
 
 ## Troubleshooting
 
+- **Page compiles & deploys, then fails to load Dataverse data at runtime (HTTP 400 on `*idname` fields):** `RuntimeTypes.ts` exposes read-only virtual lookup display properties (such as `<YOUR_PREFIX>_sitelocationidname`, `<YOUR_PREFIX>_categoryidname`, or `<YOUR_PREFIX>_equipmentassetidname`), so TypeScript accepts them in `select: [...]` — but Dataverse Web API rejects virtual `*idname` columns inside `$select` with HTTP 400. Per **`model-apps` DataAPI Rule 12**, tell your agent: *"Remove virtual `*idname` lookup fields from `select: [...]`, select `_<lookup>_value` instead, read its display label from `_<lookup>_value@OData.Community.Display.V1.FormattedValue`, and redeploy."* (Also keep `model-apps` updated via `copilot plugin update model-apps@power-platform-skills` and use a strong reasoning model.)
 - **PAC CLI version error:** `/genpage` requires PAC CLI `> 2.10.0` (`pac help` check) and Node.js 22+. Re-run `.\Setup.cmd -CheckOnly -Plugins "model-apps" -Prerequisites FromPlugins` from `power-platform-cmr-setup` if needed.
 - **Wrong app selected:** Confirm the exact unique name of **Contoso Operations Console** during Phase 1 discovery before approving the plan.
 
