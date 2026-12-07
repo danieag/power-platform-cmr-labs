@@ -38,9 +38,9 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
+$labStatePath = Join-Path (Join-Path $HOME '.copilot') 'power-platform-cmr-labs-state.json'
 
-# 1. Resolve EnvironmentUrl & Prefix from .lab-state.json if omitted
-$labStatePath = Join-Path $repoRoot '.lab-state.json'
+# 1. Resolve EnvironmentUrl & Prefix from ~/.copilot/power-platform-cmr-labs-state.json if omitted
 if (Test-Path -LiteralPath $labStatePath) {
     try {
         $labState = Get-Content -LiteralPath $labStatePath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -51,7 +51,7 @@ if (Test-Path -LiteralPath $labStatePath) {
             $Prefix = [string]$labState.publisherPrefix
         }
     } catch {
-        Write-Warning "Could not parse .lab-state.json: $_"
+        Write-Warning "Could not parse ${labStatePath}: $_"
     }
 }
 
@@ -89,7 +89,7 @@ if ($EnvironmentUrl -notmatch '^https://[a-zA-Z0-9.-]+$') {
 
 if (-not $Prefix) {
     $Prefix = 'dny'
-    Write-Host "No -Prefix provided (and none in .lab-state.json); defaulting to '$Prefix' (starter solution prefix)." -ForegroundColor Yellow
+    Write-Host "No -Prefix provided (and none in ~/.copilot/power-platform-cmr-labs-state.json); defaulting to '$Prefix' (starter solution prefix)." -ForegroundColor Yellow
 }
 $Prefix = $Prefix.Trim().TrimEnd('_').ToLowerInvariant()
 if ($Prefix -notmatch '^[a-z][a-z0-9]{1,7}$') {

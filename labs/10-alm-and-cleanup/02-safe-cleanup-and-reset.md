@@ -35,7 +35,7 @@ Target environment <YOUR_ENV_ALIAS> and unmanaged solution <YOUR_SOLUTION_NAME> 
 2. Show me the complete output split clearly into:
    - WILL DELETE (ordered reverse-dependency plan across flows, apps, Generative Pages, Code App, Canvas App, topologically sorted custom tables, web resources, custom roles, and the solution wrapper).
    - PROTECTED / WILL NOT BE DELETED (confirming standard tables like contact, managed objects, and any connection references or components shared with other solutions are strictly skipped — and flagging if any components were mirrored into my Maker Portal Preferred Solution).
-   - OPTIONAL EXTRAS & EXTERNAL ITEMS: the 2 dedicated @contoso.example sample Contacts (alex.lind@contoso.example, priya.nair@contoso.example), custom publisher eligibility, Section 6 Managed App (ms app list), Section 8 Copilot Studio agent (if built), and local workspaces/ + .lab-state.json.
+   - OPTIONAL EXTRAS & EXTERNAL ITEMS: the 2 dedicated @contoso.example sample Contacts (alex.lind@contoso.example, priya.nair@contoso.example), custom publisher eligibility, Section 6 Managed App (ms app list), Section 8 Copilot Studio agent (if built), and local workspaces/ + ~/.copilot/power-platform-cmr-labs-state.json.
 3. Wait for my explicit decision on what (if anything) to delete before running any destructive command.
 ```
 

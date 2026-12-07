@@ -14,8 +14,8 @@ Set up your single unmanaged lab solution (`ContosoEquipmentHub`) in
 ## How It Works (Step-by-Step & Skills Breakdown)
 
 1. **Path A — Read-only live discovery (`dv-solution` / Dataverse MCP / CLI / `pac`):** Queries Dataverse for all existing non-Microsoft custom publishers (with exact prefixes) and visible unmanaged solutions (excluding `Default`, `Active`, `Basic`, and system `Cr*` containers), then presents clickable choices (`Create new solution: ContosoEquipmentHub`, existing solutions/publishers, or create custom on the spot) before an approval-gated write.
-2. **Path B — Fast-Track Unmanaged Solution Import (`pac solution import`):** Imports `assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip` (after your explicit approval), publishes customizations, waits for all 4 Alternate Keys (`dny_categorycodekey`, `dny_sitecodekey`, `dny_assettagkey`, `dny_requestcodekey`) to reach `Active`, records `solutionName="ContosoEquipmentHub"` & `publisherPrefix="dny"` in `.lab-state.json` (marking `0.2`, `1.1`, `1.2` complete), and hands off directly to **Lab 1.3**.
-3. **State persistence:** Both paths save `solutionName`, `publisherName`, and `publisherPrefix` to local gitignored `.lab-state.json` so every remaining lab prompt is pre-filled automatically.
+2. **Path B — Fast-Track Unmanaged Solution Import (`pac solution import`):** Imports `assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip` (after your explicit approval), publishes customizations, waits for all 4 Alternate Keys (`dny_categorycodekey`, `dny_sitecodekey`, `dny_assettagkey`, `dny_requestcodekey`) to reach `Active`, records `solutionName="ContosoEquipmentHub"` & `publisherPrefix="dny"` in `~/.copilot/power-platform-cmr-labs-state.json` (marking `0.2`, `1.1`, `1.2` complete), and hands off directly to **Lab 1.3**.
+3. **State persistence:** Both paths save `solutionName`, `publisherName`, and `publisherPrefix` to `~/.copilot/power-platform-cmr-labs-state.json` so every remaining lab prompt is pre-filled automatically across sessions and worktrees.
 
 ## Copy Prompt
 
@@ -29,7 +29,7 @@ Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, o
 2. Present me clickable choices (NOT a free-text placeholder saying "Default: ContosoEquipmentHub"):
    - For Publisher: clickable options for each discovered existing publisher (showing "<FriendlyName> (prefix: <prefix>_)"), PLUS "Create new publisher: Contoso Lab (prefix: clab_)", PLUS a custom option to create my own publisher name & 2-8 character prefix on the spot (never "new").
    - For Solution: clickable option #1 "Create new unmanaged solution: ContosoEquipmentHub" (recommended), PLUS clickable options for any discovered existing unmanaged solutions, PLUS a custom option to type a new solution unique name on the spot. (Never target the built-in Dataverse "Default" solution.)
-3. After my explicit approval, create the new publisher and/or unmanaged solution on the spot if I chose to create new (or verify the existing one I chose), and save solutionName, publisherName, and publisherPrefix into local gitignored .lab-state.json.
+3. After my explicit approval, create the new publisher and/or unmanaged solution on the spot if I chose to create new (or verify the existing one I chose), and save solutionName, publisherName, and publisherPrefix into ~/.copilot/power-platform-cmr-labs-state.json.
 When verified, confirm the active publisher prefix and solution unique name, and show me the full personalized Copy Prompt for Lab 1.1.
 ```
 
@@ -42,7 +42,7 @@ Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, o
 1. Confirm that assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip exists locally and ask my explicit approval to import this unmanaged solution (ContosoEquipmentHub v1.0.0.1, publisher dny, prefix dny_, containing 4 custom tables, 1:N lookups, N:N Authorized Operators, and 4 Alternate Keys) into <YOUR_ENV_ALIAS>.
 2. After my approval, run pac solution import --path assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip --publish-changes (scoped to <YOUR_ENV_ALIAS>).
 3. Verify that solution ContosoEquipmentHub exists and wait until all 4 Alternate Keys (dny_categorycodekey, dny_sitecodekey, dny_assettagkey, dny_requestcodekey) report EntityKeyIndexStatus = Active.
-4. Save solutionName="ContosoEquipmentHub", publisherName="dny", and publisherPrefix="dny" into local gitignored .lab-state.json, mark chapters 0.2, 1.1, and 1.2 complete with currentChapter="1.3", and present the full personalized Copy Prompt for Lab 1.3 (both Option 1 dv-data and Option 2 fast-track Seed-SampleData.ps1) so I can load sample data and jump straight into Apps & Flows.
+4. Save solutionName="ContosoEquipmentHub", publisherName="dny", and publisherPrefix="dny" into ~/.copilot/power-platform-cmr-labs-state.json, mark chapters 0.2, 1.1, and 1.2 complete with currentChapter="1.3", and present the full personalized Copy Prompt for Lab 1.3 (both Option 1 dv-data and Option 2 fast-track Seed-SampleData.ps1) so I can load sample data and jump straight into Apps & Flows.
 ```
 
 ## What to Expect & Approvals
@@ -55,7 +55,7 @@ Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, o
 
 - [ ] Unmanaged solution `<YOUR_SOLUTION_NAME>` (`ContosoEquipmentHub`) is listed under **Solutions** in `<YOUR_ENV_ALIAS>` with a non-`new` publisher (`<YOUR_PREFIX>_`, or `dny_` if you used Path B).
 - [ ] *(Path B only)* All 4 custom tables (`dny_assetcategory`, `dny_sitelocation`, `dny_equipmentasset`, `dny_servicerequest`), 4 × 1:N lookups, N:N `dny_AuthorizedOperators`, and 4 Alternate Keys (`Active`) are verified inside `ContosoEquipmentHub`.
-- [ ] Local `.lab-state.json` records `envAlias`, `solutionName`, and `publisherPrefix` for automatic substitution in all upcoming chapters.
+- [ ] `~/.copilot/power-platform-cmr-labs-state.json` records `envAlias`, `solutionName`, and `publisherPrefix` for automatic substitution in all upcoming chapters.
 
 ## Troubleshooting
 

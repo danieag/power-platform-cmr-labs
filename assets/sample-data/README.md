@@ -47,8 +47,9 @@ so **Lab 1.4 passes 100%** (safe to re-run anytime with zero duplicates!).
 .\scripts\Seed-SampleData.ps1 -EnvironmentUrl "https://<your-org>.crm.dynamics.com" -Prefix "dny" -CheckOnly
 ```
 
-*(If `.lab-state.json` exists from Lab 0.1/0.2, `-EnvironmentUrl` and `-Prefix`
-are auto-detected — just run `.\scripts\Seed-SampleData.ps1 -CheckOnly`!)*
+*(If `~/.copilot/power-platform-cmr-labs-state.json` exists from Lab 0.1/0.2,
+`-EnvironmentUrl` and `-Prefix` are auto-detected — just run
+`.\scripts\Seed-SampleData.ps1 -CheckOnly`!)*
 
 2. **Load all 30 records + 2 lab Contacts & N:N links (asks you to type `SEED` before writing):**
 

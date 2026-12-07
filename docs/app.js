@@ -1636,7 +1636,6 @@
 
   const resetModal = document.getElementById("resetModal");
   const resetCancelBtn = document.getElementById("resetCancelBtn");
-  const resetConfirmBtn = document.getElementById("resetConfirmBtn");
   const resetCopyAgentBtn = document.getElementById("resetCopyAgentBtn");
   const topbarResetBtn = document.getElementById("topbarResetBtn");
   const sidebarResetBtn = document.getElementById("resetProgressBtn");
@@ -1645,7 +1644,7 @@
     if (!resetModal) return;
     resetModal.classList.add("open");
     resetModal.setAttribute("aria-hidden", "false");
-    if (resetCancelBtn) resetCancelBtn.focus();
+    if (resetCopyAgentBtn) resetCopyAgentBtn.focus();
   }
 
   function closeResetModal() {
@@ -1654,39 +1653,13 @@
     resetModal.setAttribute("aria-hidden", "true");
   }
 
-  function performLabReset() {
-    state = { ...defaultState };
-    envInput.value = state.envAlias;
-    solInput.value = state.solutionName;
-    prefixInput.value = state.publisherPrefix;
-    searchInput.value = "";
-    document.querySelectorAll(".track-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.track === "all");
-    });
-    try {
-      const url = new URL(window.location.href);
-      ["reset", "done", "lab", "section", "guide", "view", "env", "sol", "prefix"].forEach((k) => url.searchParams.delete(k));
-      window.history.replaceState({}, "", url.toString());
-    } catch {
-      // Ignore history API restrictions
-    }
-    saveState();
-    closeResetModal();
-    setDrawerOpen(false);
-    updateProgress();
-    renderNav();
-    renderChapter();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    showToast("Lab progress reset.");
-  }
-
   if (topbarResetBtn) topbarResetBtn.addEventListener("click", openResetModal);
   if (sidebarResetBtn) sidebarResetBtn.addEventListener("click", openResetModal);
   if (resetCancelBtn) resetCancelBtn.addEventListener("click", closeResetModal);
-  if (resetConfirmBtn) resetConfirmBtn.addEventListener("click", performLabReset);
   if (resetCopyAgentBtn) {
     resetCopyAgentBtn.addEventListener("click", () => {
-      copyText("Reset lab", 'Copied "Reset lab" — paste in chat to clear agent state files too!');
+      copyText("Reset lab", 'Copied "Reset lab" — paste it into your AI agent session to reset!');
+      closeResetModal();
     });
   }
   if (resetModal) {

@@ -19,10 +19,10 @@ lab"*, *"Where am I?"*, *"Lab status"*, *"Reset lab"*, *"Run Lab 2.3"*, or
 *"Jump to Code Apps"*:
 
 1. Load and follow `skills/lab-navigator/SKILL.md` immediately.
-2. Check whether `.lab-state.json` exists in the repository root — and if
-   missing (e.g., in a new worktree), check the user-level fallback
-   `~/.copilot/power-platform-cmr-labs-state.json` and hydrate `.lab-state.json`
-   automatically (mirroring every non-sensitive state update to both files).
+2. Check whether `~/.copilot/power-platform-cmr-labs-state.json` exists
+   (Windows: `%USERPROFILE%\.copilot\power-platform-cmr-labs-state.json`) —
+   this is the single authoritative local state file shared across sessions and
+   worktrees (never mirror or create a separate `.lab-state.json` in the repo).
 3. **Immediately open the interactive guide in the Copilot side pane on Turn 1**
    *(before asking any preflight questions)* whenever the `open_canvas` tool
    (`canvasId: "browser"`) is available:
@@ -41,9 +41,10 @@ lab"*, *"Where am I?"*, *"Lab status"*, *"Reset lab"*, *"Run Lab 2.3"*, or
      Code), print the clickable URL instead.
 4. Proceed with the requested command:
    - If the user says **"Reset lab"**, ALWAYS ask for explicit confirmation
-     first (*"Progress from labs will be removed."*), then delete both local
-     state files (without touching cloud Power Platform resources) and refresh
-     `labs-guide-portal` with `?view=welcome&reset=1`.
+     first (*"Progress from labs will be removed."*), then delete
+     `~/.copilot/power-platform-cmr-labs-state.json` (plus any legacy
+     `.lab-state.json` if present, without touching cloud Power Platform
+     resources) and refresh `labs-guide-portal` with `?view=welcome&reset=1`.
    - If no saved state exists yet, start at **Section 0** (`labs/00-setup-and-solution/`) with a
      **lightweight, non-blocking** preflight:
      - `power-platform-router` and `power-platform-connect` are recommended,
@@ -61,7 +62,7 @@ lab"*, *"Where am I?"*, *"Lab status"*, *"Reset lab"*, *"Run Lab 2.3"*, or
        specific MCPs just in time when needed.
      - Keep **Lab 0.1** focused strictly on selecting and saving the target
        environment (`envAlias`, `environmentUrl`, `environmentId`, `routingMode`)
-       in gitignored `.lab-state.json`.
+       in `~/.copilot/power-platform-cmr-labs-state.json`.
      - In **Lab 0.2**, query the selected environment **first** for existing
        custom publishers (with prefixes) and existing unmanaged solutions, then
        present **clickable choices** (`Create new solution: ContosoEquipmentHub`,
@@ -71,9 +72,9 @@ lab"*, *"Where am I?"*, *"Lab status"*, *"Reset lab"*, *"Run Lab 2.3"*, or
        text that tricks learners into typing `Default`.
    - If saved state exists, read `envAlias`, `environmentUrl`, `environmentId`,
      `solutionName`, `publisherPrefix`, `routingMode`, and `completedChapters`
-     from `.lab-state.json` and substitute `<YOUR_ENV_ALIAS>`,
-     `<YOUR_SOLUTION_NAME>`, and `<YOUR_PREFIX>` automatically into the
-     chapter's prompt.
+     from `~/.copilot/power-platform-cmr-labs-state.json` and substitute
+     `<YOUR_ENV_ALIAS>`, `<YOUR_SOLUTION_NAME>`, and `<YOUR_PREFIX>`
+     automatically into the chapter's prompt.
 5. **Never bypass or reimplement the installed official plugins.** The entire
    point of these labs is to test the real installed skills (`dataverse`,
    `model-apps`, `power-automate`, `canvas-apps`, `code-apps-preview`,
@@ -91,13 +92,14 @@ lab"*, *"Where am I?"*, *"Lab status"*, *"Reset lab"*, *"Run Lab 2.3"*, or
    clearly while still connecting it to the lab's Dataverse tables.
 7. **Preserve all safety and approval gates.** Confirm before live Dataverse
    schema writes, bulk data loads, app/flow/site publishing, deployment,
-   sharing, or deletion. Never commit `.lab-state.json`, tokens, personal
+   sharing, or deletion. Never commit local state files, tokens, personal
    identities, tenant IDs, or private environment URLs into the repository.
 8. **Keep local build artifacts isolated.** When a lab scaffolds a local project
    (Code App, Managed App, Power Pages SPA, PCF control, Mobile App, MCP App, or
    unpacked solution), place it inside `workspaces/<lab-slug>/` (which is
    gitignored) so the lab documentation repo stays clean.
-9. **After each verified chapter:** update `.lab-state.json`, update the
+9. **After each verified chapter:** update
+   `~/.copilot/power-platform-cmr-labs-state.json`, update the
    side-pane `browser` canvas (`labs-guide-portal`) to the next chapter's URL
    (`https://danieag.github.io/power-platform-cmr-labs/?lab=<nextId>&env=...&sol=...&prefix=...&done=<completedIds>`)
    when `open_canvas` is available (auto-advancing the guide and checking off
@@ -121,4 +123,4 @@ lab"*, *"Where am I?"*, *"Lab status"*, *"Reset lab"*, *"Run Lab 2.3"*, or
   `.\scripts\Build-DocsManifest.ps1` and validate everything with
   `.\scripts\Test-Labs.ps1`.
 - Never commit real environment URLs, tenant IDs, account emails, tokens, or
-  `.lab-state.json`.
+  local state files.

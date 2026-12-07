@@ -25,7 +25,7 @@ series with minimal friction:
 1. **Soft check for routing skills (`lab-navigator` + optional `power-platform-router`):** Checks whether `power-platform-connect` / `power-platform-router` is installed; if not, recommends them gently and immediately lets you **Continue anyway**.
 2. **Sign-in & environment discovery (`pac` CLI / custom router):** Reuses an existing signed-in profile, or runs `pac auth create --deviceCode` (showing the login URL and code directly in chat) followed by `pac env list` displaying every environment with its exact `(Type)`.
 3. **Production-only safety guardrail:** Allows `Developer`, `Sandbox`, `Trial` / `SubscriptionBasedTrial`, and `Default` environments freely while blocking `Production` environments.
-4. **Local state handoff (`.lab-state.json`):** Selects the chosen environment via `pac env select` and saves non-sensitive `envAlias`, `environmentUrl`, `environmentId`, and `routingMode` locally (gitignored) without touching any cloud resources.
+4. **Local state handoff (`~/.copilot/power-platform-cmr-labs-state.json`):** Selects the chosen environment via `pac env select` and saves non-sensitive `envAlias`, `environmentUrl`, `environmentId`, and `routingMode` in your single user-level state file without touching any cloud resources.
 
 ## Copy Prompt
 
@@ -38,7 +38,7 @@ Run a lightweight, non-blocking preflight to pick my target lab environment <YOU
 2. Check for existing saved environments (from power-platform-router, my own custom router/registry, or existing pac auth list profiles).
    - If I am not signed into PAC CLI yet (or want a different account), ask for my sign-in email and run pac auth create --deviceCode, displaying BOTH the login URL (https://microsoft.com/devicelogin) and the exact device code directly inside your question so I can sign in and confirm.
 3. List ALL environments available to my signed-in account (for example via pac env list) with the environment Type shown right next to each name — e.g., "Contoso Demo (Trial)", "My Dev (Developer)", "Lab Env (Sandbox)", "Default (Default)". Allow Developer, Sandbox, Trial / Subscription-based Trial, and Default environments freely; block only Production environments as a safety guardrail.
-4. Select my chosen environment (pac env select when using PAC CLI), summarize briefly what CLIs/MCPs are already active (without forcing extra logins up front — later sections will handle Azure CLI or specific MCP sign-ins just in time), save envAlias, environmentUrl, environmentId, and routingMode to local gitignored .lab-state.json, and stop here to show me Lab 0.2 (do NOT ask for solution name or publisher prefix yet — Lab 0.2 will query existing publishers & solutions in this environment first).
+4. Select my chosen environment (pac env select when using PAC CLI), summarize briefly what CLIs/MCPs are already active (without forcing extra logins up front — later sections will handle Azure CLI or specific MCP sign-ins just in time), save envAlias, environmentUrl, environmentId, and routingMode to ~/.copilot/power-platform-cmr-labs-state.json, and stop here to show me Lab 0.2 (do NOT ask for solution name or publisher prefix yet — Lab 0.2 will query existing publishers & solutions in this environment first).
 ```
 
 ## What to Expect & Approvals
@@ -52,7 +52,7 @@ Run a lightweight, non-blocking preflight to pick my target lab environment <YOU
 
 - [ ] Your chosen target environment (`<YOUR_ENV_ALIAS>`) is confirmed and selected (and `pac env who` / your router reflects it).
 - [ ] You have a brief summary of active plugins/CLIs/MCPs without being blocked by unused workloads.
-- [ ] If running inside this repo, `.lab-state.json` exists locally (with `envAlias`, `environmentUrl`, `environmentId`, and `routingMode`) and is ignored by `git status`.
+- [ ] `~/.copilot/power-platform-cmr-labs-state.json` exists locally (with `envAlias`, `environmentUrl`, `environmentId`, and `routingMode`) and `git status` stays clean.
 
 ## Troubleshooting
 

@@ -15,7 +15,7 @@
       } catch {}
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261206b" />
+  <link rel="stylesheet" href="styles.css?v=20261207a" />
 </head>
 <body>
   <header class="topbar">
@@ -92,16 +92,15 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <div id="resetModal" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="resetModalTitle" aria-describedby="resetModalDesc" aria-hidden="true">
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" aria-describedby="resetModalDesc" aria-hidden="true">
     <div class="modal-card">
-      <h3 id="resetModalTitle">Reset lab?</h3>
+      <h3 id="resetModalTitle">Reset lab progress</h3>
       <p id="resetModalDesc" class="modal-lead"><strong>Progress from labs will be removed.</strong></p>
-      <p class="modal-note">This clears all checked chapters, returns to Welcome, and resets saved portal fields in this browser. Your Power Platform environment and Dataverse solution are <strong>not</strong> deleted.</p>
-      <p class="modal-note modal-tip">Using an AI agent? Also type <code>Reset lab</code> in chat to clear your saved local state files (<code>.lab-state.json</code> &amp; <code>~/.copilot/power-platform-cmr-labs-state.json</code>).</p>
+      <p class="modal-note">Paste the prompt below into your AI agent session to clear your saved state (<code>~/.copilot/power-platform-cmr-labs-state.json</code>) and reset this portal together. Your Power Platform environment and Dataverse solution are <strong>not</strong> deleted.</p>
+      <pre class="prompt-pre modal-prompt">Reset lab</pre>
       <div class="modal-actions">
-        <button id="resetCancelBtn" class="btn" type="button">Cancel</button>
-        <button id="resetCopyAgentBtn" class="btn" type="button" title="Copy 'Reset lab' command to clear agent state too">Copy "Reset lab"</button>
-        <button id="resetConfirmBtn" class="btn btn-danger" type="button">Reset lab</button>
+        <button id="resetCancelBtn" class="btn" type="button">Close</button>
+        <button id="resetCopyAgentBtn" class="btn btn-primary" type="button" title="Copy 'Reset lab' prompt for your AI agent session">Copy "Reset lab"</button>
       </div>
     </div>
   </div>
@@ -114,7 +113,7 @@
     </div>
   </div>
 
-  <script src="labs-data.js?v=20261206a"></script>
-  <script src="app.js?v=20261206a"></script>
+  <script src="labs-data.js?v=20261207a"></script>
+  <script src="app.js?v=20261207a"></script>
 </body>
 </html>

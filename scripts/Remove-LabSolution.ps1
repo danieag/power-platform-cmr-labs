@@ -46,8 +46,8 @@
            -DeletePublisher       : Also deletes the custom publisher if it is
                                     non-Microsoft and used by zero other
                                     solutions.
-           -CleanLocalState       : Also deletes local gitignored .lab-state.json
-                                    and ~/.copilot/power-platform-cmr-labs-state.json.
+           -CleanLocalState       : Also deletes ~/.copilot/power-platform-cmr-labs-state.json
+                                    (and any legacy .lab-state.json if present).
 
 .EXAMPLE
     # Safe read-only dry run (default — changes nothing!)
@@ -76,24 +76,22 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
-$userFallbackState = Join-Path (Join-Path $HOME '.copilot') 'power-platform-cmr-labs-state.json'
+$labStatePath = Join-Path (Join-Path $HOME '.copilot') 'power-platform-cmr-labs-state.json'
 
 # ---------------------------------------------------------------------------
-# 1. Resolve EnvironmentUrl & SolutionName from .lab-state.json / fallback
+# 1. Resolve EnvironmentUrl & SolutionName from ~/.copilot/power-platform-cmr-labs-state.json
 # ---------------------------------------------------------------------------
-foreach ($stateCandidate in @((Join-Path $repoRoot '.lab-state.json'), $userFallbackState)) {
-    if (Test-Path -LiteralPath $stateCandidate) {
-        try {
-            $ls = Get-Content -LiteralPath $stateCandidate -Raw -Encoding UTF8 | ConvertFrom-Json
-            if (-not $EnvironmentUrl -and $ls.PSObject.Properties['environmentUrl'] -and $ls.environmentUrl) {
-                $EnvironmentUrl = [string]$ls.environmentUrl
-            }
-            if (-not $SolutionName -and $ls.PSObject.Properties['solutionName'] -and $ls.solutionName) {
-                $SolutionName = [string]$ls.solutionName
-            }
-        } catch {
-            Write-Warning "Could not parse ${stateCandidate}: $_"
+if (Test-Path -LiteralPath $labStatePath) {
+    try {
+        $ls = Get-Content -LiteralPath $labStatePath -Raw -Encoding UTF8 | ConvertFrom-Json
+        if (-not $EnvironmentUrl -and $ls.PSObject.Properties['environmentUrl'] -and $ls.environmentUrl) {
+            $EnvironmentUrl = [string]$ls.environmentUrl
         }
+        if (-not $SolutionName -and $ls.PSObject.Properties['solutionName'] -and $ls.solutionName) {
+            $SolutionName = [string]$ls.solutionName
+        }
+    } catch {
+        Write-Warning "Could not parse ${labStatePath}: $_"
     }
 }
 
@@ -116,7 +114,7 @@ if (-not $EnvironmentUrl -and $pacCmd) {
 }
 
 if (-not $EnvironmentUrl) {
-    throw "EnvironmentUrl is required. Pass -EnvironmentUrl 'https://<org>.crm.dynamics.com' or ensure .lab-state.json exists."
+    throw "EnvironmentUrl is required. Pass -EnvironmentUrl 'https://<org>.crm.dynamics.com' or ensure ~/.copilot/power-platform-cmr-labs-state.json exists."
 }
 $EnvironmentUrl = $EnvironmentUrl.Trim().TrimEnd('/')
 if ($EnvironmentUrl -notmatch '^https://[a-zA-Z0-9.-]+$') {
@@ -912,7 +910,7 @@ if ($sampleContacts.Count -gt 0) {
     Write-Host "  Sample @contoso.example Contacts: None found."
 }
 Write-Host "  Custom Publisher '$pubUnique': $pubSkipReason"
-Write-Host "  Local state cleanup (-CleanLocalState): $(if ($CleanLocalState) { 'WILL DELETE .lab-state.json & user fallback state' } else { 'KEEPING (pass -CleanLocalState or run Reset lab)' })"
+Write-Host "  Local state cleanup (-CleanLocalState): $(if ($CleanLocalState) { 'WILL DELETE ~/.copilot/power-platform-cmr-labs-state.json' } else { 'KEEPING (pass -CleanLocalState or run Reset lab)' })"
 Write-Host "  Items outside Dataverse solutions (manage separately if created):"
 Write-Host "    - Section 6 Managed App (CMR): ms app list / ms app delete"
 Write-Host "    - Section 8 Copilot Studio Agent (if not added to solution): delete in Copilot Studio"
@@ -1033,7 +1031,7 @@ try {
 
 # Optional local state cleanup
 if ($CleanLocalState) {
-    foreach ($lf in @((Join-Path $repoRoot '.lab-state.json'), $userFallbackState)) {
+    foreach ($lf in @($labStatePath, (Join-Path $repoRoot '.lab-state.json'))) {
         if (Test-Path -LiteralPath $lf) {
             Remove-Item -LiteralPath $lf -Force
             Write-Host "Removed local state file: $lf" -ForegroundColor Green

@@ -29,7 +29,7 @@ You have two paths:
 ### Option 1 — Copy Prompt Into Your Agent (Recommended)
 
 ```text
-Import assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip as an unmanaged solution into my selected lab environment <YOUR_ENV_ALIAS> (after my approval) using pac solution import --publish-changes, wait for the 4 alternate keys on dny_assetcategory, dny_sitelocation, dny_equipmentasset, and dny_servicerequest to reach Active status, update local gitignored .lab-state.json with solutionName="ContosoEquipmentHub", publisherName="dny", and publisherPrefix="dny", and show me the full personalized Copy Prompt for Lab 1.3 (Sample Data) so I can seed the sample rows and jump straight to Section 2-7.
+Import assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip as an unmanaged solution into my selected lab environment <YOUR_ENV_ALIAS> (after my approval) using pac solution import --publish-changes, wait for the 4 alternate keys on dny_assetcategory, dny_sitelocation, dny_equipmentasset, and dny_servicerequest to reach Active status, update ~/.copilot/power-platform-cmr-labs-state.json with solutionName="ContosoEquipmentHub", publisherName="dny", and publisherPrefix="dny", and show me the full personalized Copy Prompt for Lab 1.3 (Sample Data) so I can seed the sample rows and jump straight to Section 2-7.
 ```
 
 ### Option 2 — Manual Import (PAC CLI or Maker Portal)

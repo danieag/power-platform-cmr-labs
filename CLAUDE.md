@@ -8,8 +8,8 @@ Treat short prompts (*"Start lab"*, *"Continue lab"*, *"Lab status"*,
 *"Reset lab"*, *"Run Lab X.Y"*) and pasted chapter prompts as immediate triggers
 for `lab-navigator`: open/link the active chapter Markdown guide so the learner
 can read what each step does and which installed skills run, resume saved
-progress across days/worktrees from `.lab-state.json` (with fallback
-`~/.copilot/power-platform-cmr-labs-state.json`), resolve the learner's single
+progress across days/worktrees from
+`~/.copilot/power-platform-cmr-labs-state.json`, resolve the learner's single
 target environment and unmanaged solution (soft check on
 `power-platform-router`, blocking only Production environments), delegate all
 real implementation work to the installed official Power Platform, Dataverse,
