@@ -48,6 +48,7 @@ Show me the edit plan for approval before modifying and redeploying the page.
 
 ## Troubleshooting
 
+- **HTTP 400 when loading Dataverse data after editing (virtual `*idname` lookup fields in `$select`):** Because `RuntimeTypes.ts` includes read-only virtual lookup name fields (e.g., `<YOUR_PREFIX>_categoryidname`, `<YOUR_PREFIX>_sitelocationidname`, `<YOUR_PREFIX>_equipmentassetidname`), a model can accidentally include them in `select: [...]`, which compiles cleanly but fails at runtime with HTTP 400. Ask your agent to follow **`model-apps` DataAPI Rule 12**: remove `*idname` fields from `select`, select `_<lookup>_value` instead, read `@OData.Community.Display.V1.FormattedValue`, and redeploy.
 - **Shared page warning:** If a Generative Page is referenced by multiple Model-Driven Apps, `/genpage` intentionally pauses to confirm that you want the edit to affect all referencing apps.
 - **DataAPI update fails on Choice value:** Ensure the generated code uses the exact Choice numeric value from `RuntimeTypes.ts` rather than a plain string label.
 

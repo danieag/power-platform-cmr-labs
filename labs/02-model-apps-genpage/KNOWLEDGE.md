@@ -42,7 +42,7 @@ Because `/app-builder`'s `forms[].genPages` automation is currently gated, Lab 2
 
 Generative Pages aren't isolated static dashboards — they participate directly in Model-Driven App navigation and external connectors:
 
-- **Verified Schema (`RuntimeTypes.ts`):** `/genpage` inspects live Dataverse metadata before generating TSX so column logical names and Choice numbers never mismatch.
+- **Verified Schema (`RuntimeTypes.ts`):** `/genpage` inspects live Dataverse metadata before generating TSX so column logical names and Choice numbers never mismatch. *(Watch out for virtual lookup `*idname` shadow fields like `<prefix>_sitelocationidname`: TypeScript allows them in `select: [...]`, but Dataverse Web API rejects them at runtime with HTTP 400 — always select `_<lookup>_value` and read `_<lookup>_value@OData.Community.Display.V1.FormattedValue` per `model-apps` DataAPI Rule 12.)*
 - **External Connectors (`genpage-connector-builder`):** Binds Power Platform connectors (like **MSN Weather** in Lab 2.6 Option 1) via a Dataverse connection reference recorded in `connectors.json`.
 - **Client API Side Panes (`Xrm.Navigation.navigateTo`):** Open any Generative Page in a right-hand 420px drawer from a form command button (`pageType: "generative"`, `target: 2, position: 2`), return data via `setPageOutput({ updated: true })`, and automatically refresh the parent form on close!
 
