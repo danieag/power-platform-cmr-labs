@@ -4,6 +4,8 @@
 
 > **Interactive Lab Guide:** The labs can be found here: **[https://danieag.github.io/power-platform-cmr-labs/](https://danieag.github.io/power-platform-cmr-labs/)**
 
+> **Only want to learn about Copilot Managed Runtime?** Check out the **[detailed CMR Lab](https://danieag.github.io/copilot-managed-runtime-lab/)** and its **[dedicated repository](https://github.com/danieag/copilot-managed-runtime-lab)**.
+
 Interactive, step-by-step labs for testing Microsoft's official
 [Power Platform plugins](https://github.com/microsoft/power-platform-skills),
 the Dataverse plugin,
