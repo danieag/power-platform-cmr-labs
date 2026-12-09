@@ -1,5 +1,7 @@
 # Power Platform & Copilot Managed Runtime — Hands-On Skills Labs
 
+[![Animated gallery of the lab guide, GitHub Copilot experience, and Power Platform apps](assets/power-platform-cmr-labs-gallery.webp)](https://danieag.github.io/power-platform-cmr-labs/)
+
 > **Interactive Lab Guide:** The labs can be found here: **[https://danieag.github.io/power-platform-cmr-labs/](https://danieag.github.io/power-platform-cmr-labs/)**
 
 Interactive, step-by-step labs for testing Microsoft's official
