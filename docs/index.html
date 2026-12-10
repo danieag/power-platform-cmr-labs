@@ -4,116 +4,154 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Power Platform &amp; CMR Hands-On Skills Labs</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b6c80'/%3E%3Crect x='7' y='8' width='18' height='16' rx='3' fill='none' stroke='%23ffffff' stroke-width='2.2'/%3E%3Cline x1='13' y1='8' x2='13' y2='24' stroke='%23ffffff' stroke-width='2.2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <script>
     (() => {
       try {
         const saved = localStorage.getItem("pp_cmr_labs_theme_v1");
-        const theme = saved === "light" || saved === "dark"
-          ? saved
-          : (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        const theme = saved === "dark" || saved === "light" ? saved : "light";
         document.documentElement.setAttribute("data-theme", theme);
-      } catch {}
+      } catch {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261207a" />
+  <link rel="stylesheet" href="styles.css?v=20261210a" />
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-row">
-      <div class="brand">
-        <button id="drawerToggle" class="drawer-toggle" type="button" aria-label="Open chapters menu" aria-expanded="false" aria-controls="sidebar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          <span>Chapters</span>
-        </button>
-        <div class="brand-badge">PP</div>
-        <div>
-          <h1>Power Platform &amp; CMR Skills Labs</h1>
-          <p class="subtitle">Contoso Equipment &amp; Service Hub · Copy personalized prompts &amp; auto-advance step by step</p>
-        </div>
-      </div>
-      <div class="topbar-actions">
-        <a class="author-credit" href="https://github.com/danieag" target="_blank" rel="noopener" title="Built by Daniel Aghajani (@danieag)">Built by <strong>Daniel Aghajani</strong></a>
-        <div class="progress-pill" title="Completed chapters stored locally in this browser">
-          <span id="progressText">0 / 0 done</span>
-          <div class="progress-bar"><div id="progressFill"></div></div>
-        </div>
-        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle light and dark theme" title="Switch light / dark theme">
-          <span id="themeIcon" class="theme-icon" aria-hidden="true"></span>
-          <span id="themeLabel">Light</span>
-        </button>
-        <button id="topbarResetBtn" class="reset-topbar-btn" type="button" title="Reset saved lab progress">Reset lab</button>
+    <div class="topbar-left">
+      <button id="drawerToggle" class="icon-btn drawer-toggle" type="button" aria-label="Open chapters menu" aria-expanded="false" aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        <span class="drawer-toggle-label">Chapters</span>
+      </button>
+      <button id="brandHomeBtn" class="brand-home" type="button" title="Return to lab overview">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.5" y="3.5" width="19" height="17" rx="3.5" stroke="currentColor" stroke-width="1.8"/>
+          <line x1="8.5" y1="3.5" x2="8.5" y2="20.5" stroke="currentColor" stroke-width="1.8"/>
+          <line x1="12" y1="9.5" x2="18" y2="9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="12" y1="14" x2="16" y2="14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name brand-name-full">Power Platform &amp; CMR Labs</span>
+        <span class="brand-name brand-name-short" aria-hidden="true">PP &amp; CMR</span>
+      </button>
+    </div>
+
+    <div class="topbar-center">
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+        <input id="searchInput" class="search-input" type="search" placeholder="Filter chapters or skills" aria-label="Filter chapters or skills" />
       </div>
     </div>
-    <div class="personalizer" aria-label="Prompt Personalizer">
-      <label class="field">
-        <span>Environment Alias</span>
-        <input id="envAlias" type="text" placeholder="my-lab-env" autocomplete="off" />
-      </label>
-      <label class="field">
-        <span>Solution Name</span>
-        <input id="solutionName" type="text" placeholder="ContosoEquipmentHub" autocomplete="off" />
-      </label>
-      <label class="field field-sm" title="Default: dny (matches the bundled unmanaged starter solution zip)">
-        <span>Prefix</span>
-        <input id="publisherPrefix" type="text" placeholder="dny" maxlength="8" autocomplete="off" />
-      </label>
+
+    <div class="topbar-right">
+      <div class="progress-meter" title="Completed chapters saved in this browser">
+        <span id="progressText" class="progress-text num">0 / 57</span>
+        <div class="progress-track" aria-hidden="true"><div id="progressFill" class="progress-fill"></div></div>
+      </div>
+
+      <div class="settings-wrap">
+        <button id="settingsToggle" class="topbar-btn" type="button" aria-label="Prompt settings" aria-haspopup="dialog" aria-expanded="false" aria-controls="settingsPopover">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span class="settings-label">Settings</span>
+          <span id="settingsDot" class="settings-dot" hidden aria-hidden="true"></span>
+        </button>
+
+        <div id="settingsPopover" class="settings-popover" role="dialog" aria-label="Prompt settings" hidden>
+          <div class="popover-head">
+            <h2 class="popover-title">Prompt values</h2>
+            <p class="popover-desc">Live-substituted into every prompt across all 57 labs (one non-Production environment and solution).</p>
+          </div>
+          <div class="popover-fields">
+            <label class="field">
+              <span>Environment alias</span>
+              <input id="envAlias" type="text" placeholder="my-lab-env" autocomplete="off" />
+            </label>
+            <label class="field">
+              <span>Solution name</span>
+              <input id="solutionName" type="text" placeholder="ContosoEquipmentHub" autocomplete="off" />
+            </label>
+            <label class="field" title="Default: dny (matches the bundled unmanaged starter solution zip)">
+              <span>Publisher prefix</span>
+              <input id="publisherPrefix" type="text" placeholder="dny" maxlength="8" autocomplete="off" />
+            </label>
+          </div>
+          <div class="popover-footer">
+            <button id="topbarResetBtn" class="text-danger-btn" type="button">Reset progress</button>
+            <button id="settingsDoneBtn" class="btn-subtle" type="button">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Switch light or dark theme" title="Switch light or dark theme">
+        <span id="themeIcon" class="theme-icon" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
 
   <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
 
-  <div class="layout">
-    <aside id="sidebar" class="sidebar" aria-label="Chapters Navigation">
-      <div class="sidebar-drawer-header">
-        <strong>All Lab Chapters</strong>
-        <button id="drawerClose" class="drawer-close" type="button" aria-label="Close chapters menu">✕</button>
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Lab chapters">
+      <div class="sidebar-head">
+        <span class="sidebar-heading">Chapters</span>
+        <button id="drawerClose" class="icon-btn" type="button" aria-label="Close chapters menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
       </div>
-      <div class="filter-bar">
-        <input id="searchInput" type="search" placeholder="Filter chapters or skills..." aria-label="Filter chapters or skills" />
-        <div class="track-tabs" role="tablist">
-          <button class="track-btn active" data-track="all" type="button">All</button>
-          <button class="track-btn" data-track="Core" type="button">Core</button>
-          <button class="track-btn" data-track="Extended" type="button">Extended</button>
-          <button class="track-btn" data-track="CMR" type="button" title="Sections 0, 1, and 6 (Copilot Managed Runtime)">CMR</button>
+      <div class="sidebar-search">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.65" y2="16.65"/></svg>
+          <input id="mobileSearchInput" class="search-input" type="search" placeholder="Filter chapters or skills" aria-label="Filter chapters or skills" />
         </div>
       </div>
-      <nav id="navTree" class="nav-tree" aria-label="Lab Chapters"></nav>
-      <div class="sidebar-footer">
-        <a id="setupLink" href="https://github.com/danieag/power-platform-cmr-setup" target="_blank" rel="noopener">Prerequisites Setup Repo ↗</a>
-        <button id="resetProgressBtn" class="link-btn" type="button">Reset lab</button>
+      <div class="sidebar-tracks" role="tablist" aria-label="Filter tracks">
+        <button class="track-filter-btn active" data-track="all" type="button" role="tab" aria-selected="true">All</button>
+        <button class="track-filter-btn" data-track="Core" type="button" role="tab" aria-selected="false">Core</button>
+        <button class="track-filter-btn" data-track="Extended" type="button" role="tab" aria-selected="false">Extended</button>
+        <button class="track-filter-btn" data-track="CMR" type="button" role="tab" aria-selected="false" title="Sections 0, 1, and 6 (Copilot Managed Runtime)">CMR</button>
       </div>
-      <div class="sidebar-author-footer">
-        <a href="https://github.com/danieag" target="_blank" rel="noopener">Built by <strong>Daniel Aghajani</strong></a>
+      <nav id="navTree" class="nav-tree" aria-label="Lab sections"></nav>
+      <div class="sidebar-footer">
+        <a id="setupLink" href="https://github.com/danieag/power-platform-cmr-setup" target="_blank" rel="noopener">Setup repo</a>
+        <a href="https://github.com/danieag" target="_blank" rel="noopener">By Daniel Aghajani</a>
       </div>
     </aside>
 
-    <main id="chapterView" class="content" aria-live="polite"></main>
+    <div class="sheet-wrap">
+      <main id="chapterView" class="sheet" aria-live="polite"></main>
+    </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
   <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle" aria-describedby="resetModalDesc" aria-hidden="true">
     <div class="modal-card">
-      <h3 id="resetModalTitle">Reset lab progress</h3>
-      <p id="resetModalDesc" class="modal-lead"><strong>Progress from labs will be removed.</strong></p>
-      <p class="modal-note">Paste the prompt below into your AI agent session to clear your saved state (<code>~/.copilot/power-platform-cmr-labs-state.json</code>) and reset this portal together. Your Power Platform environment and Dataverse solution are <strong>not</strong> deleted.</p>
+      <h2 id="resetModalTitle" class="modal-title">Reset lab progress</h2>
+      <p id="resetModalDesc" class="modal-lead">Progress from labs will be removed.</p>
+      <p class="modal-note">Paste the command below into your AI agent session to clear saved local state (<code>~/.copilot/power-platform-cmr-labs-state.json</code>) and reset this portal together. Your Power Platform environment, Dataverse solution, and cloud apps are not deleted.</p>
       <pre class="prompt-pre modal-prompt">Reset lab</pre>
       <div class="modal-actions">
-        <button id="resetCancelBtn" class="btn" type="button">Close</button>
-        <button id="resetCopyAgentBtn" class="btn btn-primary" type="button" title="Copy 'Reset lab' prompt for your AI agent session">Copy "Reset lab"</button>
+        <button id="resetCancelBtn" class="btn-subtle" type="button">Cancel</button>
+        <button id="resetCopyAgentBtn" class="btn-primary" type="button">Copy "Reset lab"</button>
       </div>
     </div>
   </div>
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview" aria-hidden="true">
     <div class="lightbox-inner">
-      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close preview">✕</button>
-      <img id="lightboxImg" src="" alt="" />
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Close preview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+      <div id="lightboxMedia" class="lightbox-media"></div>
       <p id="lightboxCaption" class="lightbox-caption"></p>
     </div>
   </div>
 
-  <script src="labs-data.js?v=20261207a"></script>
-  <script src="app.js?v=20261207a"></script>
+  <script src="labs-data.js?v=20261210a"></script>
+  <script src="app.js?v=20261210a"></script>
 </body>
 </html>

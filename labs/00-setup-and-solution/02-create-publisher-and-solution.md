@@ -35,7 +35,7 @@ When verified, confirm the active publisher prefix and solution unique name, and
 
 ## Alternative Copy Prompt (Path B — Fast-Track: Import Bundled Starter Solution & Jump to Lab 1.3)
 
-> **When to use this:** Choose Path B to skip creating the publisher, solution, 4 tables, lookups, N:N relationship, and 4 Alternate Keys manually (~10 min saved). Imports `assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip` (publisher `dny`, prefix `dny_`, zero external dependencies) and jumps straight to **Lab 1.3 (Sample Data)** — make sure your portal top-bar Prefix is set to **`dny`**!
+> **When to use this:** Choose Path B to skip creating the publisher, solution, 4 tables, lookups, N:N relationship, and 4 Alternate Keys manually (~10 min saved). Imports `assets/starter-solution/ContosoEquipmentHub_Starter_Unmanaged.zip` (publisher `dny`, prefix `dny_`, zero external dependencies) and jumps straight to **Lab 1.3 (Sample Data)** — make sure your portal **Settings** Prefix is set to **`dny`**!
 
 ```text
 Target environment <YOUR_ENV_ALIAS> (using power-platform-router if installed, or my active PAC/Dataverse CLI setup), and run Path B (Fast-Track Starter Solution Import) for Lab 0.2:

@@ -94,7 +94,7 @@ tables from scratch?
 - Open the live interactive portal at
   **[danieag.github.io/power-platform-cmr-labs](https://danieag.github.io/power-platform-cmr-labs/)**
   *(or open `docs/index.html` locally)*, enter your **Environment Alias**,
-  **Solution Name**, and **Publisher Prefix** once in the top bar, filter by
+  **Solution Name**, and **Publisher Prefix** once in **Settings** (top right), filter by
   **All**, **Core**, **Extended**, or **CMR**, and every **Copy Prompt** button
   across all **57 chapters** (plus 7 Knowledge Guides) updates automatically
   with zero placeholder editing.
