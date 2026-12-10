@@ -2241,7 +2241,8 @@
           stepNum: String(num),
           tabLabel,
           tooltip: rawAction,
-          optional: isOptional,
+          optional: ch.id === "0.2" && rawIdx === 1 ? false : isOptional,
+          badge: ch.id === "0.2" && rawIdx === 1 ? "Recommended" : (isOptional ? "Optional" : ""),
           isChoice: false,
           variants: [
             {
@@ -2250,7 +2251,7 @@
               title: rawAction,
               note: item.note,
               rawText: item.rawText,
-              optional: isOptional,
+              optional: ch.id === "0.2" && rawIdx === 1 ? false : isOptional,
             },
           ],
         });
@@ -2427,8 +2428,8 @@
         : /^Path\b/i.test(g.tabLabel)
           ? "Path"
           : "Prompt";
-    const counterLabel = g.optional
-      ? "Optional"
+    const counterLabel = g.badge
+      ? g.badge
       : multiGroup
         ? `${unitWord} ${gIdx + 1} of ${groups.length}`
         : "Prompt";
@@ -2523,7 +2524,7 @@
                   title="${escapeHtml(g.tooltip || g.tabLabel)}"
                 >
                   <span>${escapeHtml(g.tabLabel)}</span>
-                  ${g.optional ? '<span class="wb-tab-opt">Optional</span>' : ""}
+                  ${g.badge ? `<span class="${g.badge === "Recommended" ? "wb-tab-rec" : "wb-tab-opt"}">${escapeHtml(g.badge)}</span>` : ""}
                 </button>`;
             })
             .join("")}
